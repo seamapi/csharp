@@ -192,47 +192,38 @@ namespace Seam.Models
             [EnumMember(Value = "cielo_thermostat")]
             CieloThermostat = 46,
 
+            [EnumMember(Value = "honeywell_tcc_thermostat")]
+            HoneywellTccThermostat = 47,
+
             [EnumMember(Value = "smartthings_thermostat")]
-            SmartthingsThermostat = 47,
+            SmartthingsThermostat = 48,
 
             [EnumMember(Value = "ios_phone")]
-            IosPhone = 48,
+            IosPhone = 49,
 
             [EnumMember(Value = "android_phone")]
-            AndroidPhone = 49,
+            AndroidPhone = 50,
 
             [EnumMember(Value = "ring_camera")]
-            RingCamera = 50,
+            RingCamera = 51,
 
             [EnumMember(Value = "tapo_camera")]
-            TapoCamera = 51,
+            TapoCamera = 52,
 
             [EnumMember(Value = "arlo_camera")]
-            ArloCamera = 52,
+            ArloCamera = 53,
 
             [EnumMember(Value = "reolink_camera")]
-            ReolinkCamera = 53,
+            ReolinkCamera = 54,
 
             [EnumMember(Value = "unifi_protect_camera")]
-            UnifiProtectCamera = 54,
+            UnifiProtectCamera = 55,
 
             [EnumMember(Value = "sonos_speaker")]
-            SonosSpeaker = 55,
+            SonosSpeaker = 56,
 
             [EnumMember(Value = "alertify_sensor")]
-            AlertifySensor = 56,
-
-            [EnumMember(Value = "hayward_pool_controller")]
-            HaywardPoolController = 57,
-
-            [EnumMember(Value = "jandy_pool_controller")]
-            JandyPoolController = 58,
-
-            [EnumMember(Value = "hayward_pool")]
-            HaywardPool = 59,
-
-            [EnumMember(Value = "jandy_pool")]
-            JandyPool = 60,
+            AlertifySensor = 57,
         }
 
         [JsonConverter(typeof(SeamUnionConverter))]
@@ -593,7 +584,6 @@ namespace Seam.Models
             "hub_required_for_additional_capabilities",
             typeof(UnmanagedDeviceWarningsHubRequiredForAdditionalCapabilities)
         )]
-        [SeamUnionVariant("service_mode", typeof(UnmanagedDeviceWarningsServiceMode))]
         [SeamUnionVariant("provider_issue", typeof(UnmanagedDeviceWarningsProviderIssue))]
         [SeamUnionVariant(
             "keynest_unsupported_locker",
@@ -794,12 +784,6 @@ namespace Seam.Models
             [JsonPropertyName("warning_code")]
             public override string WarningCode { get; } =
                 "hub_required_for_additional_capabilities";
-        }
-
-        public sealed record UnmanagedDeviceWarningsServiceMode : UnmanagedDeviceWarnings
-        {
-            [JsonPropertyName("warning_code")]
-            public override string WarningCode { get; } = "service_mode";
         }
 
         public sealed record UnmanagedDeviceWarningsProviderIssue : UnmanagedDeviceWarnings

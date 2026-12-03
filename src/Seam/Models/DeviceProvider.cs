@@ -143,122 +143,125 @@ namespace Seam.Models
             [EnumMember(Value = "honeywell_resideo")]
             HoneywellResideo = 41,
 
+            [EnumMember(Value = "honeywell_tcc")]
+            HoneywellTcc = 42,
+
             [EnumMember(Value = "first_alert")]
-            FirstAlert = 42,
+            FirstAlert = 43,
 
             [EnumMember(Value = "latch")]
-            Latch = 43,
+            Latch = 44,
 
             [EnumMember(Value = "akiles")]
-            Akiles = 44,
+            Akiles = 45,
 
             [EnumMember(Value = "assa_abloy_vostio")]
-            AssaAbloyVostio = 45,
+            AssaAbloyVostio = 46,
 
             [EnumMember(Value = "assa_abloy_vostio_credential_service")]
-            AssaAbloyVostioCredentialService = 46,
+            AssaAbloyVostioCredentialService = 47,
 
             [EnumMember(Value = "tado")]
-            Tado = 47,
+            Tado = 48,
 
             [EnumMember(Value = "salto_space")]
-            SaltoSpace = 48,
+            SaltoSpace = 49,
 
             [EnumMember(Value = "sensi")]
-            Sensi = 49,
+            Sensi = 50,
 
             [EnumMember(Value = "sensibo")]
-            Sensibo = 50,
+            Sensibo = 51,
 
             [EnumMember(Value = "cielo")]
-            Cielo = 51,
+            Cielo = 52,
 
             [EnumMember(Value = "keynest")]
-            Keynest = 52,
+            Keynest = 53,
 
             [EnumMember(Value = "korelock")]
-            Korelock = 53,
+            Korelock = 54,
 
             [EnumMember(Value = "keyincode")]
-            Keyincode = 54,
+            Keyincode = 55,
 
             [EnumMember(Value = "dormakaba_ambiance")]
-            DormakabaAmbiance = 55,
+            DormakabaAmbiance = 56,
 
             [EnumMember(Value = "ultraloq")]
-            Ultraloq = 56,
+            Ultraloq = 57,
 
             [EnumMember(Value = "yacan")]
-            Yacan = 57,
+            Yacan = 58,
 
             [EnumMember(Value = "dusaw")]
-            Dusaw = 58,
+            Dusaw = 59,
 
             [EnumMember(Value = "sifely")]
-            Sifely = 59,
+            Sifely = 60,
 
             [EnumMember(Value = "thirty_three_lock")]
-            ThirtyThreeLock = 60,
+            ThirtyThreeLock = 61,
 
             [EnumMember(Value = "ring")]
-            Ring = 61,
+            Ring = 62,
 
             [EnumMember(Value = "tapo")]
-            Tapo = 62,
+            Tapo = 63,
 
             [EnumMember(Value = "arlo")]
-            Arlo = 63,
+            Arlo = 64,
 
             [EnumMember(Value = "reolink")]
-            Reolink = 64,
+            Reolink = 65,
 
             [EnumMember(Value = "unifi_protect")]
-            UnifiProtect = 65,
+            UnifiProtect = 66,
 
             [EnumMember(Value = "yale_connect")]
-            YaleConnect = 66,
+            YaleConnect = 67,
 
             [EnumMember(Value = "alertify")]
-            Alertify = 67,
+            Alertify = 68,
 
             [EnumMember(Value = "ical")]
-            Ical = 68,
+            Ical = 69,
 
             [EnumMember(Value = "lodgify")]
-            Lodgify = 69,
+            Lodgify = 70,
 
             [EnumMember(Value = "hostaway")]
-            Hostaway = 70,
+            Hostaway = 71,
 
             [EnumMember(Value = "guesty")]
-            Guesty = 71,
+            Guesty = 72,
 
             [EnumMember(Value = "acuity_scheduling")]
-            AcuityScheduling = 72,
+            AcuityScheduling = 73,
 
             [EnumMember(Value = "omnitec")]
-            Omnitec = 73,
+            Omnitec = 74,
 
             [EnumMember(Value = "kisi")]
-            Kisi = 74,
+            Kisi = 75,
 
             [EnumMember(Value = "aqara")]
-            Aqara = 75,
+            Aqara = 76,
 
             [EnumMember(Value = "eufy")]
-            Eufy = 76,
+            Eufy = 77,
 
             [EnumMember(Value = "sonos")]
-            Sonos = 77,
+            Sonos = 78,
 
             [EnumMember(Value = "hayward_omnilogic")]
-            HaywardOmnilogic = 78,
+            HaywardOmnilogic = 79,
 
             [EnumMember(Value = "jandy_iaqualink")]
-            JandyIaqualink = 79,
+            JandyIaqualink = 80,
 
             [EnumMember(Value = "tuya")]
-            Tuya = 80,
+            Tuya = 81,
         }
 
         /// <summary>
