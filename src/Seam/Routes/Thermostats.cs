@@ -608,8 +608,11 @@ namespace Seam.Routes
                 [EnumMember(Value = "cielo_thermostat")]
                 CieloThermostat = 7,
 
+                [EnumMember(Value = "honeywell_tcc_thermostat")]
+                HoneywellTccThermostat = 8,
+
                 [EnumMember(Value = "smartthings_thermostat")]
-                SmartthingsThermostat = 8,
+                SmartthingsThermostat = 9,
             }
 
             /// <summary>
@@ -642,8 +645,11 @@ namespace Seam.Routes
                 [EnumMember(Value = "cielo_thermostat")]
                 CieloThermostat = 7,
 
+                [EnumMember(Value = "honeywell_tcc_thermostat")]
+                HoneywellTccThermostat = 8,
+
                 [EnumMember(Value = "smartthings_thermostat")]
-                SmartthingsThermostat = 8,
+                SmartthingsThermostat = 9,
             }
 
             /// <summary>
@@ -661,23 +667,26 @@ namespace Seam.Routes
                 [EnumMember(Value = "honeywell_resideo")]
                 HoneywellResideo = 2,
 
+                [EnumMember(Value = "honeywell_tcc")]
+                HoneywellTcc = 3,
+
                 [EnumMember(Value = "cielo")]
-                Cielo = 3,
+                Cielo = 4,
 
                 [EnumMember(Value = "nest")]
-                Nest = 4,
+                Nest = 5,
 
                 [EnumMember(Value = "sensi")]
-                Sensi = 5,
+                Sensi = 6,
 
                 [EnumMember(Value = "sensibo")]
-                Sensibo = 6,
+                Sensibo = 7,
 
                 [EnumMember(Value = "smartthings")]
-                Smartthings = 7,
+                Smartthings = 8,
 
                 [EnumMember(Value = "tado")]
-                Tado = 8,
+                Tado = 9,
             }
 
             /// <summary>

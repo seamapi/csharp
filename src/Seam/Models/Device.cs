@@ -192,47 +192,38 @@ namespace Seam.Models
             [EnumMember(Value = "cielo_thermostat")]
             CieloThermostat = 46,
 
+            [EnumMember(Value = "honeywell_tcc_thermostat")]
+            HoneywellTccThermostat = 47,
+
             [EnumMember(Value = "smartthings_thermostat")]
-            SmartthingsThermostat = 47,
+            SmartthingsThermostat = 48,
 
             [EnumMember(Value = "ios_phone")]
-            IosPhone = 48,
+            IosPhone = 49,
 
             [EnumMember(Value = "android_phone")]
-            AndroidPhone = 49,
+            AndroidPhone = 50,
 
             [EnumMember(Value = "ring_camera")]
-            RingCamera = 50,
+            RingCamera = 51,
 
             [EnumMember(Value = "tapo_camera")]
-            TapoCamera = 51,
+            TapoCamera = 52,
 
             [EnumMember(Value = "arlo_camera")]
-            ArloCamera = 52,
+            ArloCamera = 53,
 
             [EnumMember(Value = "reolink_camera")]
-            ReolinkCamera = 53,
+            ReolinkCamera = 54,
 
             [EnumMember(Value = "unifi_protect_camera")]
-            UnifiProtectCamera = 54,
+            UnifiProtectCamera = 55,
 
             [EnumMember(Value = "sonos_speaker")]
-            SonosSpeaker = 55,
+            SonosSpeaker = 56,
 
             [EnumMember(Value = "alertify_sensor")]
-            AlertifySensor = 56,
-
-            [EnumMember(Value = "hayward_pool_controller")]
-            HaywardPoolController = 57,
-
-            [EnumMember(Value = "jandy_pool_controller")]
-            JandyPoolController = 58,
-
-            [EnumMember(Value = "hayward_pool")]
-            HaywardPool = 59,
-
-            [EnumMember(Value = "jandy_pool")]
-            JandyPool = 60,
+            AlertifySensor = 57,
         }
 
         [JsonConverter(typeof(SeamUnionConverter))]
@@ -572,7 +563,6 @@ namespace Seam.Models
             "hub_required_for_additional_capabilities",
             typeof(DeviceWarningsHubRequiredForAdditionalCapabilities)
         )]
-        [SeamUnionVariant("service_mode", typeof(DeviceWarningsServiceMode))]
         [SeamUnionVariant("provider_issue", typeof(DeviceWarningsProviderIssue))]
         [SeamUnionVariant(
             "keynest_unsupported_locker",
@@ -753,12 +743,6 @@ namespace Seam.Models
             [JsonPropertyName("warning_code")]
             public override string WarningCode { get; } =
                 "hub_required_for_additional_capabilities";
-        }
-
-        public sealed record DeviceWarningsServiceMode : DeviceWarnings
-        {
-            [JsonPropertyName("warning_code")]
-            public override string WarningCode { get; } = "service_mode";
         }
 
         public sealed record DeviceWarningsProviderIssue : DeviceWarnings
@@ -1605,6 +1589,12 @@ namespace Seam.Models
         /// </summary>
         [JsonPropertyName("honeywell_resideo_metadata")]
         public DevicePropertiesHoneywellResideoMetadata? HoneywellResideoMetadata { get; init; }
+
+        /// <summary>
+        /// Metadata for a Honeywell Total Connect Comfort thermostat.
+        /// </summary>
+        [JsonPropertyName("honeywell_tcc_metadata")]
+        public DevicePropertiesHoneywellTccMetadata? HoneywellTccMetadata { get; init; }
 
         /// <summary>
         /// Metadata for an igloo device.
@@ -2693,6 +2683,33 @@ namespace Seam.Models
         /// </summary>
         [JsonPropertyName("honeywell_resideo_device_id")]
         public string? HoneywellResideoDeviceId { get; init; }
+    }
+
+    public sealed record DevicePropertiesHoneywellTccMetadata
+    {
+        /// <summary>
+        /// Device ID of the thermostat in Honeywell Total Connect Comfort.
+        /// </summary>
+        [JsonPropertyName("device_id")]
+        public string? DeviceId { get; init; }
+
+        /// <summary>
+        /// Name of the thermostat in Honeywell Total Connect Comfort.
+        /// </summary>
+        [JsonPropertyName("device_name")]
+        public string? DeviceName { get; init; }
+
+        /// <summary>
+        /// ID of the Honeywell Total Connect Comfort location that the thermostat belongs to.
+        /// </summary>
+        [JsonPropertyName("location_id")]
+        public string? LocationId { get; init; }
+
+        /// <summary>
+        /// MAC address of the thermostat, as Honeywell Total Connect Comfort reports it.
+        /// </summary>
+        [JsonPropertyName("mac_address")]
+        public string? MacAddress { get; init; }
     }
 
     public sealed record DevicePropertiesIglooMetadata

@@ -198,6 +198,18 @@ namespace Seam.Models
     public sealed record ActionAttemptScanCredentialSuccessResult
     {
         /// <summary>
+        /// IDs of the [Access Grants](https://www.seam.co/docs/use-cases/granting-access/creating-an-access-grant) whose access methods use the credential on the scanned card. Use these to find the reservation or person the card belongs to. Empty when the card does not match a credential on Seam or the credential is not part of an Access Grant. A single card can belong to more than one Access Grant.
+        /// </summary>
+        [JsonPropertyName("access_grant_ids")]
+        public List<string>? AccessGrantIds { get; init; }
+
+        /// <summary>
+        /// IDs of the access methods that use the credential on the scanned card. Empty when the card does not match a credential on Seam or the credential is not used by an access method.
+        /// </summary>
+        [JsonPropertyName("access_method_ids")]
+        public List<string>? AccessMethodIds { get; init; }
+
+        /// <summary>
         /// Snapshot of credential data read from the physical encoder.
         /// </summary>
         [JsonPropertyName("acs_credential_on_encoder")]
@@ -1916,7 +1928,7 @@ namespace Seam.Models
         public string DisplayName { get; init; } = default!;
 
         /// <summary>
-        /// Human-readable sentence describing where the access method sits in its relationship with the device or access system, for example `Awaiting encoding`. For display only. The wording is not stable and is not an enumeration — it may change at any time, so never compare against or branch on it. To make decisions, read `is_issued`, `errors`, and `pending_mutations`.
+        /// Human-readable sentence describing where the access method sits in its relationship with the device or access system, for example `Ready for encoding`. For display only. The wording is not stable and is not an enumeration — it may change at any time, so never compare against or branch on it. To make decisions, read `is_issued`, `errors`, and `pending_mutations`.
         /// </summary>
         [JsonPropertyName("display_status")]
         public string DisplayStatus { get; init; } = default!;
