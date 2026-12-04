@@ -5899,6 +5899,12 @@ namespace Seam.Models
         public override string EventType { get; } = "lock.jammed";
 
         /// <summary>
+        /// ID of the Seam action attempt that failed because the lock jammed. Present only when the jam was reported in response to a `LOCK_DOOR` or `UNLOCK_DOOR` action attempt.
+        /// </summary>
+        [JsonPropertyName("action_attempt_id")]
+        public string? ActionAttemptId { get; init; }
+
+        /// <summary>
         /// Custom metadata of the connected account, present when connected_account_id is provided.
         /// </summary>
         [JsonPropertyName("connected_account_custom_metadata")]

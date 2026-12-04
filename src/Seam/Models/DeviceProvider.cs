@@ -260,8 +260,11 @@ namespace Seam.Models
             [EnumMember(Value = "jandy_iaqualink")]
             JandyIaqualink = 80,
 
+            [EnumMember(Value = "hikvision")]
+            Hikvision = 81,
+
             [EnumMember(Value = "tuya")]
-            Tuya = 81,
+            Tuya = 82,
         }
 
         /// <summary>

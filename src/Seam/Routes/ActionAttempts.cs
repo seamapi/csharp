@@ -131,56 +131,59 @@ namespace Seam.Routes
                 [EnumMember(Value = "PUSH_THERMOSTAT_PROGRAMS")]
                 PushThermostatPrograms = 14,
 
+                [EnumMember(Value = "SET_THERMOSTAT_WEEKLY_PROGRAM")]
+                SetThermostatWeeklyProgram = 15,
+
                 [EnumMember(Value = "CONFIGURE_AUTO_LOCK")]
-                ConfigureAutoLock = 15,
+                ConfigureAutoLock = 16,
 
                 [EnumMember(Value = "CONVERT_ACCESS_CODE_TO_MANAGED")]
-                ConvertAccessCodeToManaged = 16,
+                ConvertAccessCodeToManaged = 17,
 
                 [EnumMember(Value = "SET_SPEAKER_VOLUME")]
-                SetSpeakerVolume = 17,
+                SetSpeakerVolume = 18,
 
                 [EnumMember(Value = "SET_SPEAKER_MUTE")]
-                SetSpeakerMute = 18,
+                SetSpeakerMute = 19,
 
                 [EnumMember(Value = "PAUSE_SPEAKER_PLAYBACK")]
-                PauseSpeakerPlayback = 19,
+                PauseSpeakerPlayback = 20,
 
                 [EnumMember(Value = "RESUME_SPEAKER_PLAYBACK")]
-                ResumeSpeakerPlayback = 20,
+                ResumeSpeakerPlayback = 21,
 
                 [EnumMember(Value = "PLAY_SPEAKER_CHIME")]
-                PlaySpeakerChime = 21,
+                PlaySpeakerChime = 22,
 
                 [EnumMember(Value = "PLAY_SPEAKER_FAVORITE")]
-                PlaySpeakerFavorite = 22,
+                PlaySpeakerFavorite = 23,
 
                 [EnumMember(Value = "PLAY_SPEAKER_AUDIO_CLIP")]
-                PlaySpeakerAudioClip = 23,
+                PlaySpeakerAudioClip = 24,
 
                 [EnumMember(Value = "SET_TEMPERATURE_CONTROLLER_MODE")]
-                SetTemperatureControllerMode = 24,
+                SetTemperatureControllerMode = 25,
 
                 [EnumMember(Value = "SYNC_ACCESS_CODES")]
-                SyncAccessCodes = 25,
+                SyncAccessCodes = 26,
 
                 [EnumMember(Value = "CREATE_ACCESS_CODE")]
-                CreateAccessCode = 26,
+                CreateAccessCode = 27,
 
                 [EnumMember(Value = "DELETE_ACCESS_CODE")]
-                DeleteAccessCode = 27,
+                DeleteAccessCode = 28,
 
                 [EnumMember(Value = "UPDATE_ACCESS_CODE")]
-                UpdateAccessCode = 28,
+                UpdateAccessCode = 29,
 
                 [EnumMember(Value = "CREATE_NOISE_THRESHOLD")]
-                CreateNoiseThreshold = 29,
+                CreateNoiseThreshold = 30,
 
                 [EnumMember(Value = "DELETE_NOISE_THRESHOLD")]
-                DeleteNoiseThreshold = 30,
+                DeleteNoiseThreshold = 31,
 
                 [EnumMember(Value = "UPDATE_NOISE_THRESHOLD")]
-                UpdateNoiseThreshold = 31,
+                UpdateNoiseThreshold = 32,
             }
 
             /// <summary>
