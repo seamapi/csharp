@@ -811,8 +811,11 @@ namespace Seam.Routes
                 [EnumMember(Value = "jandy_iaqualink")]
                 JandyIaqualink = 67,
 
+                [EnumMember(Value = "hikvision")]
+                Hikvision = 68,
+
                 [EnumMember(Value = "tuya")]
-                Tuya = 68,
+                Tuya = 69,
             }
 
             /// <summary>

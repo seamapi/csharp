@@ -310,17 +310,20 @@ namespace Seam.Routes
                 [EnumMember(Value = "jandy_iaqualink")]
                 JandyIaqualink = 80,
 
+                [EnumMember(Value = "hikvision")]
+                Hikvision = 81,
+
                 [EnumMember(Value = "tuya")]
-                Tuya = 81,
+                Tuya = 82,
 
                 [EnumMember(Value = "hid_cm")]
-                HidCm = 82,
+                HidCm = 83,
 
                 [EnumMember(Value = "google_nest")]
-                GoogleNest = 83,
+                GoogleNest = 84,
 
                 [EnumMember(Value = "slack")]
-                Slack = 84,
+                Slack = 85,
             }
 
             /// <summary>
