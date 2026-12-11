@@ -90,6 +90,7 @@ namespace Seam.Models
     [SeamUnionVariant("access_method.created", typeof(EventAccessMethodCreated))]
     [SeamUnionVariant("access_method.delay_in_issuing", typeof(EventAccessMethodDelayInIssuing))]
     [SeamUnionVariant("access_method.failed_to_issue", typeof(EventAccessMethodFailedToIssue))]
+    [SeamUnionVariant("access_method.failed_to_delete", typeof(EventAccessMethodFailedToDelete))]
     [SeamUnionVariant("acs_system.connected", typeof(EventAcsSystemConnected))]
     [SeamUnionVariant("acs_system.added", typeof(EventAcsSystemAdded))]
     [SeamUnionVariant("acs_system.disconnected", typeof(EventAcsSystemDisconnected))]
@@ -320,6 +321,9 @@ namespace Seam.Models
     /// <summary>
     /// An [access code](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes) was changed.
     /// </summary>
+    [Obsolete(
+        "Stops being emitted when legacy access code lifecycle retirement and the new access code lifecycle are both enabled for the workspace. Use `access_code.code_changed`, `access_code.name_changed`, and `access_code.time_frame_changed` to confirm the corresponding property changes, not as one-to-one replacements."
+    )]
     public sealed record EventAccessCodeChanged : Event
     {
         [JsonPropertyName("event_type")]
@@ -1943,6 +1947,9 @@ namespace Seam.Models
     /// <summary>
     /// An [access code](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes) was modified outside of Seam.
     /// </summary>
+    [Obsolete(
+        "Use `access_code.code_changed`, `access_code.time_frame_changed`, and `access_code.failed_to_revert_external_modifications` instead. When a code does not allow external modifications and Seam sets it back in time, no event is emitted."
+    )]
     public sealed record EventAccessCodeModifiedExternalToSeam : Event
     {
         [JsonPropertyName("event_type")]
@@ -1982,6 +1989,9 @@ namespace Seam.Models
     /// <summary>
     /// An [access code](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes) was deleted outside of Seam.
     /// </summary>
+    [Obsolete(
+        "Use `access_code.deleted` and `access_code.failed_to_revert_external_modifications` instead. When a code does not allow external modifications and Seam sets it back in time, no event is emitted."
+    )]
     public sealed record EventAccessCodeDeletedExternalToSeam : Event
     {
         [JsonPropertyName("event_type")]
@@ -2541,6 +2551,28 @@ namespace Seam.Models
     /// </summary>
     public sealed record EventAccessMethodIssued : Event
     {
+        /// <summary>
+        /// Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.
+        /// </summary>
+        [JsonConverter(typeof(SeamStringEnumConverter))]
+        public enum ModeEnum
+        {
+            [EnumMember(Value = "unrecognized")]
+            Unrecognized = 0,
+
+            [EnumMember(Value = "code")]
+            Code = 1,
+
+            [EnumMember(Value = "card")]
+            Card = 2,
+
+            [EnumMember(Value = "mobile_key")]
+            MobileKey = 3,
+
+            [EnumMember(Value = "cloud_key")]
+            CloudKey = 4,
+        }
+
         [JsonPropertyName("event_type")]
         public override string EventType { get; } = "access_method.issued";
 
@@ -2573,6 +2605,12 @@ namespace Seam.Models
         /// </summary>
         [JsonPropertyName("is_backup_code")]
         public bool? IsBackupCode { get; init; }
+
+        /// <summary>
+        /// Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.
+        /// </summary>
+        [JsonPropertyName("mode")]
+        public EventAccessMethodIssued.ModeEnum? Mode { get; init; }
     }
 
     /// <summary>
@@ -2580,6 +2618,28 @@ namespace Seam.Models
     /// </summary>
     public sealed record EventAccessMethodRevoked : Event
     {
+        /// <summary>
+        /// Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.
+        /// </summary>
+        [JsonConverter(typeof(SeamStringEnumConverter))]
+        public enum ModeEnum
+        {
+            [EnumMember(Value = "unrecognized")]
+            Unrecognized = 0,
+
+            [EnumMember(Value = "code")]
+            Code = 1,
+
+            [EnumMember(Value = "card")]
+            Card = 2,
+
+            [EnumMember(Value = "mobile_key")]
+            MobileKey = 3,
+
+            [EnumMember(Value = "cloud_key")]
+            CloudKey = 4,
+        }
+
         [JsonPropertyName("event_type")]
         public override string EventType { get; } = "access_method.revoked";
 
@@ -2600,6 +2660,12 @@ namespace Seam.Models
         /// </summary>
         [JsonPropertyName("access_method_id")]
         public string AccessMethodId { get; init; } = default!;
+
+        /// <summary>
+        /// Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.
+        /// </summary>
+        [JsonPropertyName("mode")]
+        public EventAccessMethodRevoked.ModeEnum? Mode { get; init; }
     }
 
     /// <summary>
@@ -2607,6 +2673,28 @@ namespace Seam.Models
     /// </summary>
     public sealed record EventAccessMethodCardEncodingRequired : Event
     {
+        /// <summary>
+        /// Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.
+        /// </summary>
+        [JsonConverter(typeof(SeamStringEnumConverter))]
+        public enum ModeEnum
+        {
+            [EnumMember(Value = "unrecognized")]
+            Unrecognized = 0,
+
+            [EnumMember(Value = "code")]
+            Code = 1,
+
+            [EnumMember(Value = "card")]
+            Card = 2,
+
+            [EnumMember(Value = "mobile_key")]
+            MobileKey = 3,
+
+            [EnumMember(Value = "cloud_key")]
+            CloudKey = 4,
+        }
+
         [JsonPropertyName("event_type")]
         public override string EventType { get; } = "access_method.card_encoding_required";
 
@@ -2627,6 +2715,12 @@ namespace Seam.Models
         /// </summary>
         [JsonPropertyName("access_method_id")]
         public string AccessMethodId { get; init; } = default!;
+
+        /// <summary>
+        /// Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.
+        /// </summary>
+        [JsonPropertyName("mode")]
+        public EventAccessMethodCardEncodingRequired.ModeEnum? Mode { get; init; }
     }
 
     /// <summary>
@@ -2634,6 +2728,28 @@ namespace Seam.Models
     /// </summary>
     public sealed record EventAccessMethodDeleted : Event
     {
+        /// <summary>
+        /// Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.
+        /// </summary>
+        [JsonConverter(typeof(SeamStringEnumConverter))]
+        public enum ModeEnum
+        {
+            [EnumMember(Value = "unrecognized")]
+            Unrecognized = 0,
+
+            [EnumMember(Value = "code")]
+            Code = 1,
+
+            [EnumMember(Value = "card")]
+            Card = 2,
+
+            [EnumMember(Value = "mobile_key")]
+            MobileKey = 3,
+
+            [EnumMember(Value = "cloud_key")]
+            CloudKey = 4,
+        }
+
         [JsonPropertyName("event_type")]
         public override string EventType { get; } = "access_method.deleted";
 
@@ -2660,6 +2776,12 @@ namespace Seam.Models
         /// </summary>
         [JsonPropertyName("failed_to_delete_access_code_ids")]
         public List<string>? FailedToDeleteAccessCodeIds { get; init; }
+
+        /// <summary>
+        /// Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.
+        /// </summary>
+        [JsonPropertyName("mode")]
+        public EventAccessMethodDeleted.ModeEnum? Mode { get; init; }
     }
 
     /// <summary>
@@ -2667,6 +2789,28 @@ namespace Seam.Models
     /// </summary>
     public sealed record EventAccessMethodReissued : Event
     {
+        /// <summary>
+        /// Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.
+        /// </summary>
+        [JsonConverter(typeof(SeamStringEnumConverter))]
+        public enum ModeEnum
+        {
+            [EnumMember(Value = "unrecognized")]
+            Unrecognized = 0,
+
+            [EnumMember(Value = "code")]
+            Code = 1,
+
+            [EnumMember(Value = "card")]
+            Card = 2,
+
+            [EnumMember(Value = "mobile_key")]
+            MobileKey = 3,
+
+            [EnumMember(Value = "cloud_key")]
+            CloudKey = 4,
+        }
+
         [JsonPropertyName("event_type")]
         public override string EventType { get; } = "access_method.reissued";
 
@@ -2699,6 +2843,12 @@ namespace Seam.Models
         /// </summary>
         [JsonPropertyName("is_backup_code")]
         public bool? IsBackupCode { get; init; }
+
+        /// <summary>
+        /// Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.
+        /// </summary>
+        [JsonPropertyName("mode")]
+        public EventAccessMethodReissued.ModeEnum? Mode { get; init; }
     }
 
     /// <summary>
@@ -2706,6 +2856,28 @@ namespace Seam.Models
     /// </summary>
     public sealed record EventAccessMethodCreated : Event
     {
+        /// <summary>
+        /// Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.
+        /// </summary>
+        [JsonConverter(typeof(SeamStringEnumConverter))]
+        public enum ModeEnum
+        {
+            [EnumMember(Value = "unrecognized")]
+            Unrecognized = 0,
+
+            [EnumMember(Value = "code")]
+            Code = 1,
+
+            [EnumMember(Value = "card")]
+            Card = 2,
+
+            [EnumMember(Value = "mobile_key")]
+            MobileKey = 3,
+
+            [EnumMember(Value = "cloud_key")]
+            CloudKey = 4,
+        }
+
         [JsonPropertyName("event_type")]
         public override string EventType { get; } = "access_method.created";
 
@@ -2726,6 +2898,12 @@ namespace Seam.Models
         /// </summary>
         [JsonPropertyName("access_method_id")]
         public string AccessMethodId { get; init; } = default!;
+
+        /// <summary>
+        /// Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.
+        /// </summary>
+        [JsonPropertyName("mode")]
+        public EventAccessMethodCreated.ModeEnum? Mode { get; init; }
     }
 
     /// <summary>
@@ -2733,6 +2911,28 @@ namespace Seam.Models
     /// </summary>
     public sealed record EventAccessMethodDelayInIssuing : Event
     {
+        /// <summary>
+        /// Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.
+        /// </summary>
+        [JsonConverter(typeof(SeamStringEnumConverter))]
+        public enum ModeEnum
+        {
+            [EnumMember(Value = "unrecognized")]
+            Unrecognized = 0,
+
+            [EnumMember(Value = "code")]
+            Code = 1,
+
+            [EnumMember(Value = "card")]
+            Card = 2,
+
+            [EnumMember(Value = "mobile_key")]
+            MobileKey = 3,
+
+            [EnumMember(Value = "cloud_key")]
+            CloudKey = 4,
+        }
+
         [JsonPropertyName("event_type")]
         public override string EventType { get; } = "access_method.delay_in_issuing";
 
@@ -2753,6 +2953,12 @@ namespace Seam.Models
         /// </summary>
         [JsonPropertyName("access_method_id")]
         public string AccessMethodId { get; init; } = default!;
+
+        /// <summary>
+        /// Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.
+        /// </summary>
+        [JsonPropertyName("mode")]
+        public EventAccessMethodDelayInIssuing.ModeEnum? Mode { get; init; }
     }
 
     /// <summary>
@@ -2760,6 +2966,28 @@ namespace Seam.Models
     /// </summary>
     public sealed record EventAccessMethodFailedToIssue : Event
     {
+        /// <summary>
+        /// Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.
+        /// </summary>
+        [JsonConverter(typeof(SeamStringEnumConverter))]
+        public enum ModeEnum
+        {
+            [EnumMember(Value = "unrecognized")]
+            Unrecognized = 0,
+
+            [EnumMember(Value = "code")]
+            Code = 1,
+
+            [EnumMember(Value = "card")]
+            Card = 2,
+
+            [EnumMember(Value = "mobile_key")]
+            MobileKey = 3,
+
+            [EnumMember(Value = "cloud_key")]
+            CloudKey = 4,
+        }
+
         [JsonPropertyName("event_type")]
         public override string EventType { get; } = "access_method.failed_to_issue";
 
@@ -2780,6 +3008,67 @@ namespace Seam.Models
         /// </summary>
         [JsonPropertyName("access_method_id")]
         public string AccessMethodId { get; init; } = default!;
+
+        /// <summary>
+        /// Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.
+        /// </summary>
+        [JsonPropertyName("mode")]
+        public EventAccessMethodFailedToIssue.ModeEnum? Mode { get; init; }
+    }
+
+    /// <summary>
+    /// Seam has not removed this access method from every device and access system in time after its access grant ended or the access method was deleted, so the recipient may still have access. This usually points to an offline or disconnected device. Seam keeps trying to remove it, and the accompanying `failed_to_delete` error clears automatically once the access method is removed.
+    /// </summary>
+    public sealed record EventAccessMethodFailedToDelete : Event
+    {
+        /// <summary>
+        /// Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.
+        /// </summary>
+        [JsonConverter(typeof(SeamStringEnumConverter))]
+        public enum ModeEnum
+        {
+            [EnumMember(Value = "unrecognized")]
+            Unrecognized = 0,
+
+            [EnumMember(Value = "code")]
+            Code = 1,
+
+            [EnumMember(Value = "card")]
+            Card = 2,
+
+            [EnumMember(Value = "mobile_key")]
+            MobileKey = 3,
+
+            [EnumMember(Value = "cloud_key")]
+            CloudKey = 4,
+        }
+
+        [JsonPropertyName("event_type")]
+        public override string EventType { get; } = "access_method.failed_to_delete";
+
+        /// <summary>
+        /// IDs of the access grants associated with this access method.
+        /// </summary>
+        [JsonPropertyName("access_grant_ids")]
+        public List<string> AccessGrantIds { get; init; } = default!;
+
+        /// <summary>
+        /// Keys of the access grants associated with this access method (if present).
+        /// </summary>
+        [JsonPropertyName("access_grant_keys")]
+        public List<string>? AccessGrantKeys { get; init; }
+
+        /// <summary>
+        /// ID of the affected access method.
+        /// </summary>
+        [JsonPropertyName("access_method_id")]
+        public string AccessMethodId { get; init; } = default!;
+
+        /// <summary>
+        /// Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.
+        /// </summary>
+        [JsonPropertyName("mode")]
+        public EventAccessMethodFailedToDelete.ModeEnum? Mode { get; init; }
     }
 
     /// <summary>
@@ -5575,6 +5864,43 @@ namespace Seam.Models
     public sealed record EventLockLocked : Event
     {
         /// <summary>
+        /// Labels describing how the lock was locked, based on what the provider reports. They can name the physical control used for a `manual` lock (`thumbturn`, `inside_button`, `keypad_lock_button`, `mechanical_key`, `interior_handle`, `exterior_handle`, `request_to_exit`) and the side of the door it came from (`inside` or `outside`). For example, an access code is labeled `outside`. Omitted when there are no labels, including for `remote` and `automatic` locks.
+        /// </summary>
+        [JsonConverter(typeof(SeamStringEnumConverter))]
+        public enum ActuationLabelsEnum
+        {
+            [EnumMember(Value = "unrecognized")]
+            Unrecognized = 0,
+
+            [EnumMember(Value = "thumbturn")]
+            Thumbturn = 1,
+
+            [EnumMember(Value = "inside_button")]
+            InsideButton = 2,
+
+            [EnumMember(Value = "keypad_lock_button")]
+            KeypadLockButton = 3,
+
+            [EnumMember(Value = "mechanical_key")]
+            MechanicalKey = 4,
+
+            [EnumMember(Value = "interior_handle")]
+            InteriorHandle = 5,
+
+            [EnumMember(Value = "exterior_handle")]
+            ExteriorHandle = 6,
+
+            [EnumMember(Value = "request_to_exit")]
+            RequestToExit = 7,
+
+            [EnumMember(Value = "inside")]
+            Inside = 8,
+
+            [EnumMember(Value = "outside")]
+            Outside = 9,
+        }
+
+        /// <summary>
         /// Method by which the lock was locked. `keycode`: an access code was used (see `access_code_id`). `manual`: a physical action such as a thumbturn or button press. `remote`: a remote action via an app, Bluetooth, or the Seam API (see `action_attempt_id` if Seam-initiated; see `is_via_bluetooth` or `is_via_nfc` for the transport). `automatic`: triggered automatically, for example by an auto-relock timer. `unknown`: could not be determined.
         /// </summary>
         [JsonConverter(typeof(SeamStringEnumConverter))]
@@ -5625,6 +5951,12 @@ namespace Seam.Models
         /// </summary>
         [JsonPropertyName("action_attempt_id")]
         public string? ActionAttemptId { get; init; }
+
+        /// <summary>
+        /// Labels describing how the lock was locked, based on what the provider reports. They can name the physical control used for a `manual` lock (`thumbturn`, `inside_button`, `keypad_lock_button`, `mechanical_key`, `interior_handle`, `exterior_handle`, `request_to_exit`) and the side of the door it came from (`inside` or `outside`). For example, an access code is labeled `outside`. Omitted when there are no labels, including for `remote` and `automatic` locks.
+        /// </summary>
+        [JsonPropertyName("actuation_labels")]
+        public List<EventLockLocked.ActuationLabelsEnum>? ActuationLabels { get; init; }
 
         /// <summary>
         /// Code (PIN) that was used to lock the device, if known. Taken from the matched managed or unmanaged access code, or from the code reported by the provider when no access code matched.
@@ -5687,6 +6019,43 @@ namespace Seam.Models
     public sealed record EventLockUnlocked : Event
     {
         /// <summary>
+        /// Labels describing how the lock was unlocked, based on what the provider reports. They can name the physical control used for a `manual` unlock (`thumbturn`, `inside_button`, `keypad_lock_button`, `mechanical_key`, `interior_handle`, `exterior_handle`, `request_to_exit`) and the side of the door it came from (`inside` or `outside`). For example, an access code is labeled `outside`. Omitted when there are no labels, including for `remote` and `automatic` unlocks.
+        /// </summary>
+        [JsonConverter(typeof(SeamStringEnumConverter))]
+        public enum ActuationLabelsEnum
+        {
+            [EnumMember(Value = "unrecognized")]
+            Unrecognized = 0,
+
+            [EnumMember(Value = "thumbturn")]
+            Thumbturn = 1,
+
+            [EnumMember(Value = "inside_button")]
+            InsideButton = 2,
+
+            [EnumMember(Value = "keypad_lock_button")]
+            KeypadLockButton = 3,
+
+            [EnumMember(Value = "mechanical_key")]
+            MechanicalKey = 4,
+
+            [EnumMember(Value = "interior_handle")]
+            InteriorHandle = 5,
+
+            [EnumMember(Value = "exterior_handle")]
+            ExteriorHandle = 6,
+
+            [EnumMember(Value = "request_to_exit")]
+            RequestToExit = 7,
+
+            [EnumMember(Value = "inside")]
+            Inside = 8,
+
+            [EnumMember(Value = "outside")]
+            Outside = 9,
+        }
+
+        /// <summary>
         /// Method by which the lock was unlocked. `keycode`: an [access code](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes) was used (see `access_code_id`). `manual`: a physical action such as a thumbturn or handle press. `remote`: a remote action via an app, Bluetooth, or the Seam API (see `action_attempt_id` if Seam-initiated; see `is_via_bluetooth` or `is_via_nfc` for the transport). `automatic`: triggered automatically, for example by a time-based schedule. `unknown`: could not be determined.
         /// </summary>
         [JsonConverter(typeof(SeamStringEnumConverter))]
@@ -5737,6 +6106,12 @@ namespace Seam.Models
         /// </summary>
         [JsonPropertyName("action_attempt_id")]
         public string? ActionAttemptId { get; init; }
+
+        /// <summary>
+        /// Labels describing how the lock was unlocked, based on what the provider reports. They can name the physical control used for a `manual` unlock (`thumbturn`, `inside_button`, `keypad_lock_button`, `mechanical_key`, `interior_handle`, `exterior_handle`, `request_to_exit`) and the side of the door it came from (`inside` or `outside`). For example, an access code is labeled `outside`. Omitted when there are no labels, including for `remote` and `automatic` unlocks.
+        /// </summary>
+        [JsonPropertyName("actuation_labels")]
+        public List<EventLockUnlocked.ActuationLabelsEnum>? ActuationLabels { get; init; }
 
         /// <summary>
         /// Code (PIN) that was used to unlock the affected device, if known. Taken from the matched managed or unmanaged access code, or from the code reported by the provider when no access code matched.
@@ -5897,6 +6272,12 @@ namespace Seam.Models
     {
         [JsonPropertyName("event_type")]
         public override string EventType { get; } = "lock.jammed";
+
+        /// <summary>
+        /// ID of the Seam action attempt that failed because the lock jammed. Present only when the jam was reported in response to a `LOCK_DOOR` or `UNLOCK_DOOR` action attempt.
+        /// </summary>
+        [JsonPropertyName("action_attempt_id")]
+        public string? ActionAttemptId { get; init; }
 
         /// <summary>
         /// Custom metadata of the connected account, present when connected_account_id is provided.
@@ -6691,7 +7072,26 @@ namespace Seam.Models
     public sealed record EventCameraActivated : Event
     {
         /// <summary>
-        /// Sub-type of motion detected, if available.
+        /// Unique objects detected by the camera. Omitted when no recognized object type was detected.
+        /// </summary>
+        [JsonConverter(typeof(SeamStringEnumConverter))]
+        public enum DetectedObjectsEnum
+        {
+            [EnumMember(Value = "unrecognized")]
+            Unrecognized = 0,
+
+            [EnumMember(Value = "human")]
+            Human = 1,
+
+            [EnumMember(Value = "vehicle")]
+            Vehicle = 2,
+
+            [EnumMember(Value = "package")]
+            Package = 3,
+        }
+
+        /// <summary>
+        /// deprecated: Use `detected_objects` for new camera activations.
         /// </summary>
         [JsonConverter(typeof(SeamStringEnumConverter))]
         public enum MotionSubTypeEnum
@@ -6734,6 +7134,12 @@ namespace Seam.Models
         public string? CustomerKey { get; init; }
 
         /// <summary>
+        /// Unique objects detected by the camera. Omitted when no recognized object type was detected.
+        /// </summary>
+        [JsonPropertyName("detected_objects")]
+        public List<EventCameraActivated.DetectedObjectsEnum>? DetectedObjects { get; init; }
+
+        /// <summary>
         /// Custom metadata of the device, present when device_id is provided.
         /// </summary>
         [JsonPropertyName("device_custom_metadata")]
@@ -6764,7 +7170,7 @@ namespace Seam.Models
         public List<string>? MediaIds { get; init; }
 
         /// <summary>
-        /// Sub-type of motion detected, if available.
+        /// deprecated: Use `detected_objects` for new camera activations.
         /// </summary>
         [JsonPropertyName("motion_sub_type")]
         public EventCameraActivated.MotionSubTypeEnum? MotionSubType { get; init; }

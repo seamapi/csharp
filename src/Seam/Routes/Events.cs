@@ -209,233 +209,236 @@ namespace Seam.Routes
                 [EnumMember(Value = "access_method.failed_to_issue")]
                 AccessMethodFailedToIssue = 37,
 
+                [EnumMember(Value = "access_method.failed_to_delete")]
+                AccessMethodFailedToDelete = 38,
+
                 [EnumMember(Value = "acs_system.connected")]
-                AcsSystemConnected = 38,
+                AcsSystemConnected = 39,
 
                 [EnumMember(Value = "acs_system.added")]
-                AcsSystemAdded = 39,
+                AcsSystemAdded = 40,
 
                 [EnumMember(Value = "acs_system.disconnected")]
-                AcsSystemDisconnected = 40,
+                AcsSystemDisconnected = 41,
 
                 [EnumMember(Value = "acs_credential.deleted")]
-                AcsCredentialDeleted = 41,
+                AcsCredentialDeleted = 42,
 
                 [EnumMember(Value = "acs_credential.issued")]
-                AcsCredentialIssued = 42,
+                AcsCredentialIssued = 43,
 
                 [EnumMember(Value = "acs_credential.reissued")]
-                AcsCredentialReissued = 43,
+                AcsCredentialReissued = 44,
 
                 [EnumMember(Value = "acs_credential.invalidated")]
-                AcsCredentialInvalidated = 44,
+                AcsCredentialInvalidated = 45,
 
                 [EnumMember(Value = "acs_user.created")]
-                AcsUserCreated = 45,
+                AcsUserCreated = 46,
 
                 [EnumMember(Value = "acs_user.deleted")]
-                AcsUserDeleted = 46,
+                AcsUserDeleted = 47,
 
                 [EnumMember(Value = "acs_encoder.added")]
-                AcsEncoderAdded = 47,
+                AcsEncoderAdded = 48,
 
                 [EnumMember(Value = "acs_encoder.removed")]
-                AcsEncoderRemoved = 48,
+                AcsEncoderRemoved = 49,
 
                 [EnumMember(Value = "acs_access_group.deleted")]
-                AcsAccessGroupDeleted = 49,
+                AcsAccessGroupDeleted = 50,
 
                 [EnumMember(Value = "acs_entrance.added")]
-                AcsEntranceAdded = 50,
+                AcsEntranceAdded = 51,
 
                 [EnumMember(Value = "acs_entrance.removed")]
-                AcsEntranceRemoved = 51,
+                AcsEntranceRemoved = 52,
 
                 [EnumMember(Value = "client_session.deleted")]
-                ClientSessionDeleted = 52,
+                ClientSessionDeleted = 53,
 
                 [EnumMember(Value = "connected_account.connected")]
-                ConnectedAccountConnected = 53,
+                ConnectedAccountConnected = 54,
 
                 [EnumMember(Value = "connected_account.created")]
-                ConnectedAccountCreated = 54,
+                ConnectedAccountCreated = 55,
 
                 [EnumMember(Value = "connected_account.disconnected")]
-                ConnectedAccountDisconnected = 55,
+                ConnectedAccountDisconnected = 56,
 
                 [EnumMember(Value = "connected_account.completed_first_sync")]
-                ConnectedAccountCompletedFirstSync = 56,
+                ConnectedAccountCompletedFirstSync = 57,
 
                 [EnumMember(Value = "connected_account.deleted")]
-                ConnectedAccountDeleted = 57,
+                ConnectedAccountDeleted = 58,
 
                 [EnumMember(Value = "connected_account.completed_first_sync_after_reconnection")]
-                ConnectedAccountCompletedFirstSyncAfterReconnection = 58,
+                ConnectedAccountCompletedFirstSyncAfterReconnection = 59,
 
                 [EnumMember(Value = "connected_account.reauthorization_requested")]
-                ConnectedAccountReauthorizationRequested = 59,
+                ConnectedAccountReauthorizationRequested = 60,
 
                 [EnumMember(Value = "action_attempt.lock_door.succeeded")]
-                ActionAttemptLockDoorSucceeded = 60,
+                ActionAttemptLockDoorSucceeded = 61,
 
                 [EnumMember(Value = "action_attempt.lock_door.failed")]
-                ActionAttemptLockDoorFailed = 61,
+                ActionAttemptLockDoorFailed = 62,
 
                 [EnumMember(Value = "action_attempt.unlock_door.succeeded")]
-                ActionAttemptUnlockDoorSucceeded = 62,
+                ActionAttemptUnlockDoorSucceeded = 63,
 
                 [EnumMember(Value = "action_attempt.unlock_door.failed")]
-                ActionAttemptUnlockDoorFailed = 63,
+                ActionAttemptUnlockDoorFailed = 64,
 
                 [EnumMember(Value = "action_attempt.simulate_keypad_code_entry.succeeded")]
-                ActionAttemptSimulateKeypadCodeEntrySucceeded = 64,
+                ActionAttemptSimulateKeypadCodeEntrySucceeded = 65,
 
                 [EnumMember(Value = "action_attempt.simulate_keypad_code_entry.failed")]
-                ActionAttemptSimulateKeypadCodeEntryFailed = 65,
+                ActionAttemptSimulateKeypadCodeEntryFailed = 66,
 
                 [EnumMember(Value = "action_attempt.simulate_manual_lock_via_keypad.succeeded")]
-                ActionAttemptSimulateManualLockViaKeypadSucceeded = 66,
+                ActionAttemptSimulateManualLockViaKeypadSucceeded = 67,
 
                 [EnumMember(Value = "action_attempt.simulate_manual_lock_via_keypad.failed")]
-                ActionAttemptSimulateManualLockViaKeypadFailed = 67,
+                ActionAttemptSimulateManualLockViaKeypadFailed = 68,
 
                 [EnumMember(Value = "connect_webview.login_succeeded")]
-                ConnectWebviewLoginSucceeded = 68,
+                ConnectWebviewLoginSucceeded = 69,
 
                 [EnumMember(Value = "connect_webview.login_failed")]
-                ConnectWebviewLoginFailed = 69,
+                ConnectWebviewLoginFailed = 70,
 
                 [EnumMember(Value = "device.connected")]
-                DeviceConnected = 70,
+                DeviceConnected = 71,
 
                 [EnumMember(Value = "device.added")]
-                DeviceAdded = 71,
+                DeviceAdded = 72,
 
                 [EnumMember(Value = "device.converted_to_unmanaged")]
-                DeviceConvertedToUnmanaged = 72,
+                DeviceConvertedToUnmanaged = 73,
 
                 [EnumMember(Value = "device.unmanaged.converted_to_managed")]
-                DeviceUnmanagedConvertedToManaged = 73,
+                DeviceUnmanagedConvertedToManaged = 74,
 
                 [EnumMember(Value = "device.unmanaged.connected")]
-                DeviceUnmanagedConnected = 74,
+                DeviceUnmanagedConnected = 75,
 
                 [EnumMember(Value = "device.disconnected")]
-                DeviceDisconnected = 75,
+                DeviceDisconnected = 76,
 
                 [EnumMember(Value = "device.unmanaged.disconnected")]
-                DeviceUnmanagedDisconnected = 76,
+                DeviceUnmanagedDisconnected = 77,
 
                 [EnumMember(Value = "device.tampered")]
-                DeviceTampered = 77,
+                DeviceTampered = 78,
 
                 [EnumMember(Value = "sensor.smoking_detected")]
-                SensorSmokingDetected = 78,
+                SensorSmokingDetected = 79,
 
                 [EnumMember(Value = "device.low_battery")]
-                DeviceLowBattery = 79,
+                DeviceLowBattery = 80,
 
                 [EnumMember(Value = "device.battery_status_changed")]
-                DeviceBatteryStatusChanged = 80,
+                DeviceBatteryStatusChanged = 81,
 
                 [EnumMember(Value = "device.removed")]
-                DeviceRemoved = 81,
+                DeviceRemoved = 82,
 
                 [EnumMember(Value = "device.deleted")]
-                DeviceDeleted = 82,
+                DeviceDeleted = 83,
 
                 [EnumMember(Value = "device.third_party_integration_detected")]
-                DeviceThirdPartyIntegrationDetected = 83,
+                DeviceThirdPartyIntegrationDetected = 84,
 
                 [EnumMember(Value = "device.third_party_integration_no_longer_detected")]
-                DeviceThirdPartyIntegrationNoLongerDetected = 84,
+                DeviceThirdPartyIntegrationNoLongerDetected = 85,
 
                 [EnumMember(Value = "device.salto.privacy_mode_activated")]
-                DeviceSaltoPrivacyModeActivated = 85,
+                DeviceSaltoPrivacyModeActivated = 86,
 
                 [EnumMember(Value = "device.salto.privacy_mode_deactivated")]
-                DeviceSaltoPrivacyModeDeactivated = 86,
+                DeviceSaltoPrivacyModeDeactivated = 87,
 
                 [EnumMember(Value = "device.connection_became_flaky")]
-                DeviceConnectionBecameFlaky = 87,
+                DeviceConnectionBecameFlaky = 88,
 
                 [EnumMember(Value = "device.connection_stabilized")]
-                DeviceConnectionStabilized = 88,
+                DeviceConnectionStabilized = 89,
 
                 [EnumMember(Value = "device.error.subscription_required")]
-                DeviceErrorSubscriptionRequired = 89,
+                DeviceErrorSubscriptionRequired = 90,
 
                 [EnumMember(Value = "device.error.subscription_required.resolved")]
-                DeviceErrorSubscriptionRequiredResolved = 90,
+                DeviceErrorSubscriptionRequiredResolved = 91,
 
                 [EnumMember(Value = "device.accessory_keypad_connected")]
-                DeviceAccessoryKeypadConnected = 91,
+                DeviceAccessoryKeypadConnected = 92,
 
                 [EnumMember(Value = "device.accessory_keypad_disconnected")]
-                DeviceAccessoryKeypadDisconnected = 92,
+                DeviceAccessoryKeypadDisconnected = 93,
 
                 [EnumMember(Value = "noise_sensor.noise_threshold_triggered")]
-                NoiseSensorNoiseThresholdTriggered = 93,
+                NoiseSensorNoiseThresholdTriggered = 94,
 
                 [EnumMember(Value = "lock.locked")]
-                LockLocked = 94,
+                LockLocked = 95,
 
                 [EnumMember(Value = "lock.unlocked")]
-                LockUnlocked = 95,
+                LockUnlocked = 96,
 
                 [EnumMember(Value = "lock.access_denied")]
-                LockAccessDenied = 96,
+                LockAccessDenied = 97,
 
                 [EnumMember(Value = "lock.jammed")]
-                LockJammed = 97,
+                LockJammed = 98,
 
                 [EnumMember(Value = "lock.door_opened")]
-                LockDoorOpened = 98,
+                LockDoorOpened = 99,
 
                 [EnumMember(Value = "lock.door_closed")]
-                LockDoorClosed = 99,
+                LockDoorClosed = 100,
 
                 [EnumMember(Value = "thermostat.climate_preset_activated")]
-                ThermostatClimatePresetActivated = 100,
+                ThermostatClimatePresetActivated = 101,
 
                 [EnumMember(Value = "thermostat.manually_adjusted")]
-                ThermostatManuallyAdjusted = 101,
+                ThermostatManuallyAdjusted = 102,
 
                 [EnumMember(Value = "thermostat_schedule.climate_preset_activation_may_fail")]
-                ThermostatScheduleClimatePresetActivationMayFail = 102,
+                ThermostatScheduleClimatePresetActivationMayFail = 103,
 
                 [EnumMember(Value = "thermostat.temperature_threshold_exceeded")]
-                ThermostatTemperatureThresholdExceeded = 103,
+                ThermostatTemperatureThresholdExceeded = 104,
 
                 [EnumMember(Value = "thermostat.temperature_threshold_no_longer_exceeded")]
-                ThermostatTemperatureThresholdNoLongerExceeded = 104,
+                ThermostatTemperatureThresholdNoLongerExceeded = 105,
 
                 [EnumMember(Value = "thermostat.temperature_reached_set_point")]
-                ThermostatTemperatureReachedSetPoint = 105,
+                ThermostatTemperatureReachedSetPoint = 106,
 
                 [EnumMember(Value = "thermostat.temperature_changed")]
-                ThermostatTemperatureChanged = 106,
+                ThermostatTemperatureChanged = 107,
 
                 [EnumMember(Value = "device.name_changed")]
-                DeviceNameChanged = 107,
+                DeviceNameChanged = 108,
 
                 [EnumMember(Value = "camera.activated")]
-                CameraActivated = 108,
+                CameraActivated = 109,
 
                 [EnumMember(Value = "device.doorbell_rang")]
-                DeviceDoorbellRang = 109,
+                DeviceDoorbellRang = 110,
 
                 [EnumMember(Value = "phone.deactivated")]
-                PhoneDeactivated = 110,
+                PhoneDeactivated = 111,
 
                 [EnumMember(Value = "space.device_membership_changed")]
-                SpaceDeviceMembershipChanged = 111,
+                SpaceDeviceMembershipChanged = 112,
 
                 [EnumMember(Value = "space.created")]
-                SpaceCreated = 112,
+                SpaceCreated = 113,
 
                 [EnumMember(Value = "space.deleted")]
-                SpaceDeleted = 113,
+                SpaceDeleted = 114,
             }
 
             /// <summary>
@@ -558,233 +561,236 @@ namespace Seam.Routes
                 [EnumMember(Value = "access_method.failed_to_issue")]
                 AccessMethodFailedToIssue = 37,
 
+                [EnumMember(Value = "access_method.failed_to_delete")]
+                AccessMethodFailedToDelete = 38,
+
                 [EnumMember(Value = "acs_system.connected")]
-                AcsSystemConnected = 38,
+                AcsSystemConnected = 39,
 
                 [EnumMember(Value = "acs_system.added")]
-                AcsSystemAdded = 39,
+                AcsSystemAdded = 40,
 
                 [EnumMember(Value = "acs_system.disconnected")]
-                AcsSystemDisconnected = 40,
+                AcsSystemDisconnected = 41,
 
                 [EnumMember(Value = "acs_credential.deleted")]
-                AcsCredentialDeleted = 41,
+                AcsCredentialDeleted = 42,
 
                 [EnumMember(Value = "acs_credential.issued")]
-                AcsCredentialIssued = 42,
+                AcsCredentialIssued = 43,
 
                 [EnumMember(Value = "acs_credential.reissued")]
-                AcsCredentialReissued = 43,
+                AcsCredentialReissued = 44,
 
                 [EnumMember(Value = "acs_credential.invalidated")]
-                AcsCredentialInvalidated = 44,
+                AcsCredentialInvalidated = 45,
 
                 [EnumMember(Value = "acs_user.created")]
-                AcsUserCreated = 45,
+                AcsUserCreated = 46,
 
                 [EnumMember(Value = "acs_user.deleted")]
-                AcsUserDeleted = 46,
+                AcsUserDeleted = 47,
 
                 [EnumMember(Value = "acs_encoder.added")]
-                AcsEncoderAdded = 47,
+                AcsEncoderAdded = 48,
 
                 [EnumMember(Value = "acs_encoder.removed")]
-                AcsEncoderRemoved = 48,
+                AcsEncoderRemoved = 49,
 
                 [EnumMember(Value = "acs_access_group.deleted")]
-                AcsAccessGroupDeleted = 49,
+                AcsAccessGroupDeleted = 50,
 
                 [EnumMember(Value = "acs_entrance.added")]
-                AcsEntranceAdded = 50,
+                AcsEntranceAdded = 51,
 
                 [EnumMember(Value = "acs_entrance.removed")]
-                AcsEntranceRemoved = 51,
+                AcsEntranceRemoved = 52,
 
                 [EnumMember(Value = "client_session.deleted")]
-                ClientSessionDeleted = 52,
+                ClientSessionDeleted = 53,
 
                 [EnumMember(Value = "connected_account.connected")]
-                ConnectedAccountConnected = 53,
+                ConnectedAccountConnected = 54,
 
                 [EnumMember(Value = "connected_account.created")]
-                ConnectedAccountCreated = 54,
+                ConnectedAccountCreated = 55,
 
                 [EnumMember(Value = "connected_account.disconnected")]
-                ConnectedAccountDisconnected = 55,
+                ConnectedAccountDisconnected = 56,
 
                 [EnumMember(Value = "connected_account.completed_first_sync")]
-                ConnectedAccountCompletedFirstSync = 56,
+                ConnectedAccountCompletedFirstSync = 57,
 
                 [EnumMember(Value = "connected_account.deleted")]
-                ConnectedAccountDeleted = 57,
+                ConnectedAccountDeleted = 58,
 
                 [EnumMember(Value = "connected_account.completed_first_sync_after_reconnection")]
-                ConnectedAccountCompletedFirstSyncAfterReconnection = 58,
+                ConnectedAccountCompletedFirstSyncAfterReconnection = 59,
 
                 [EnumMember(Value = "connected_account.reauthorization_requested")]
-                ConnectedAccountReauthorizationRequested = 59,
+                ConnectedAccountReauthorizationRequested = 60,
 
                 [EnumMember(Value = "action_attempt.lock_door.succeeded")]
-                ActionAttemptLockDoorSucceeded = 60,
+                ActionAttemptLockDoorSucceeded = 61,
 
                 [EnumMember(Value = "action_attempt.lock_door.failed")]
-                ActionAttemptLockDoorFailed = 61,
+                ActionAttemptLockDoorFailed = 62,
 
                 [EnumMember(Value = "action_attempt.unlock_door.succeeded")]
-                ActionAttemptUnlockDoorSucceeded = 62,
+                ActionAttemptUnlockDoorSucceeded = 63,
 
                 [EnumMember(Value = "action_attempt.unlock_door.failed")]
-                ActionAttemptUnlockDoorFailed = 63,
+                ActionAttemptUnlockDoorFailed = 64,
 
                 [EnumMember(Value = "action_attempt.simulate_keypad_code_entry.succeeded")]
-                ActionAttemptSimulateKeypadCodeEntrySucceeded = 64,
+                ActionAttemptSimulateKeypadCodeEntrySucceeded = 65,
 
                 [EnumMember(Value = "action_attempt.simulate_keypad_code_entry.failed")]
-                ActionAttemptSimulateKeypadCodeEntryFailed = 65,
+                ActionAttemptSimulateKeypadCodeEntryFailed = 66,
 
                 [EnumMember(Value = "action_attempt.simulate_manual_lock_via_keypad.succeeded")]
-                ActionAttemptSimulateManualLockViaKeypadSucceeded = 66,
+                ActionAttemptSimulateManualLockViaKeypadSucceeded = 67,
 
                 [EnumMember(Value = "action_attempt.simulate_manual_lock_via_keypad.failed")]
-                ActionAttemptSimulateManualLockViaKeypadFailed = 67,
+                ActionAttemptSimulateManualLockViaKeypadFailed = 68,
 
                 [EnumMember(Value = "connect_webview.login_succeeded")]
-                ConnectWebviewLoginSucceeded = 68,
+                ConnectWebviewLoginSucceeded = 69,
 
                 [EnumMember(Value = "connect_webview.login_failed")]
-                ConnectWebviewLoginFailed = 69,
+                ConnectWebviewLoginFailed = 70,
 
                 [EnumMember(Value = "device.connected")]
-                DeviceConnected = 70,
+                DeviceConnected = 71,
 
                 [EnumMember(Value = "device.added")]
-                DeviceAdded = 71,
+                DeviceAdded = 72,
 
                 [EnumMember(Value = "device.converted_to_unmanaged")]
-                DeviceConvertedToUnmanaged = 72,
+                DeviceConvertedToUnmanaged = 73,
 
                 [EnumMember(Value = "device.unmanaged.converted_to_managed")]
-                DeviceUnmanagedConvertedToManaged = 73,
+                DeviceUnmanagedConvertedToManaged = 74,
 
                 [EnumMember(Value = "device.unmanaged.connected")]
-                DeviceUnmanagedConnected = 74,
+                DeviceUnmanagedConnected = 75,
 
                 [EnumMember(Value = "device.disconnected")]
-                DeviceDisconnected = 75,
+                DeviceDisconnected = 76,
 
                 [EnumMember(Value = "device.unmanaged.disconnected")]
-                DeviceUnmanagedDisconnected = 76,
+                DeviceUnmanagedDisconnected = 77,
 
                 [EnumMember(Value = "device.tampered")]
-                DeviceTampered = 77,
+                DeviceTampered = 78,
 
                 [EnumMember(Value = "sensor.smoking_detected")]
-                SensorSmokingDetected = 78,
+                SensorSmokingDetected = 79,
 
                 [EnumMember(Value = "device.low_battery")]
-                DeviceLowBattery = 79,
+                DeviceLowBattery = 80,
 
                 [EnumMember(Value = "device.battery_status_changed")]
-                DeviceBatteryStatusChanged = 80,
+                DeviceBatteryStatusChanged = 81,
 
                 [EnumMember(Value = "device.removed")]
-                DeviceRemoved = 81,
+                DeviceRemoved = 82,
 
                 [EnumMember(Value = "device.deleted")]
-                DeviceDeleted = 82,
+                DeviceDeleted = 83,
 
                 [EnumMember(Value = "device.third_party_integration_detected")]
-                DeviceThirdPartyIntegrationDetected = 83,
+                DeviceThirdPartyIntegrationDetected = 84,
 
                 [EnumMember(Value = "device.third_party_integration_no_longer_detected")]
-                DeviceThirdPartyIntegrationNoLongerDetected = 84,
+                DeviceThirdPartyIntegrationNoLongerDetected = 85,
 
                 [EnumMember(Value = "device.salto.privacy_mode_activated")]
-                DeviceSaltoPrivacyModeActivated = 85,
+                DeviceSaltoPrivacyModeActivated = 86,
 
                 [EnumMember(Value = "device.salto.privacy_mode_deactivated")]
-                DeviceSaltoPrivacyModeDeactivated = 86,
+                DeviceSaltoPrivacyModeDeactivated = 87,
 
                 [EnumMember(Value = "device.connection_became_flaky")]
-                DeviceConnectionBecameFlaky = 87,
+                DeviceConnectionBecameFlaky = 88,
 
                 [EnumMember(Value = "device.connection_stabilized")]
-                DeviceConnectionStabilized = 88,
+                DeviceConnectionStabilized = 89,
 
                 [EnumMember(Value = "device.error.subscription_required")]
-                DeviceErrorSubscriptionRequired = 89,
+                DeviceErrorSubscriptionRequired = 90,
 
                 [EnumMember(Value = "device.error.subscription_required.resolved")]
-                DeviceErrorSubscriptionRequiredResolved = 90,
+                DeviceErrorSubscriptionRequiredResolved = 91,
 
                 [EnumMember(Value = "device.accessory_keypad_connected")]
-                DeviceAccessoryKeypadConnected = 91,
+                DeviceAccessoryKeypadConnected = 92,
 
                 [EnumMember(Value = "device.accessory_keypad_disconnected")]
-                DeviceAccessoryKeypadDisconnected = 92,
+                DeviceAccessoryKeypadDisconnected = 93,
 
                 [EnumMember(Value = "noise_sensor.noise_threshold_triggered")]
-                NoiseSensorNoiseThresholdTriggered = 93,
+                NoiseSensorNoiseThresholdTriggered = 94,
 
                 [EnumMember(Value = "lock.locked")]
-                LockLocked = 94,
+                LockLocked = 95,
 
                 [EnumMember(Value = "lock.unlocked")]
-                LockUnlocked = 95,
+                LockUnlocked = 96,
 
                 [EnumMember(Value = "lock.access_denied")]
-                LockAccessDenied = 96,
+                LockAccessDenied = 97,
 
                 [EnumMember(Value = "lock.jammed")]
-                LockJammed = 97,
+                LockJammed = 98,
 
                 [EnumMember(Value = "lock.door_opened")]
-                LockDoorOpened = 98,
+                LockDoorOpened = 99,
 
                 [EnumMember(Value = "lock.door_closed")]
-                LockDoorClosed = 99,
+                LockDoorClosed = 100,
 
                 [EnumMember(Value = "thermostat.climate_preset_activated")]
-                ThermostatClimatePresetActivated = 100,
+                ThermostatClimatePresetActivated = 101,
 
                 [EnumMember(Value = "thermostat.manually_adjusted")]
-                ThermostatManuallyAdjusted = 101,
+                ThermostatManuallyAdjusted = 102,
 
                 [EnumMember(Value = "thermostat_schedule.climate_preset_activation_may_fail")]
-                ThermostatScheduleClimatePresetActivationMayFail = 102,
+                ThermostatScheduleClimatePresetActivationMayFail = 103,
 
                 [EnumMember(Value = "thermostat.temperature_threshold_exceeded")]
-                ThermostatTemperatureThresholdExceeded = 103,
+                ThermostatTemperatureThresholdExceeded = 104,
 
                 [EnumMember(Value = "thermostat.temperature_threshold_no_longer_exceeded")]
-                ThermostatTemperatureThresholdNoLongerExceeded = 104,
+                ThermostatTemperatureThresholdNoLongerExceeded = 105,
 
                 [EnumMember(Value = "thermostat.temperature_reached_set_point")]
-                ThermostatTemperatureReachedSetPoint = 105,
+                ThermostatTemperatureReachedSetPoint = 106,
 
                 [EnumMember(Value = "thermostat.temperature_changed")]
-                ThermostatTemperatureChanged = 106,
+                ThermostatTemperatureChanged = 107,
 
                 [EnumMember(Value = "device.name_changed")]
-                DeviceNameChanged = 107,
+                DeviceNameChanged = 108,
 
                 [EnumMember(Value = "camera.activated")]
-                CameraActivated = 108,
+                CameraActivated = 109,
 
                 [EnumMember(Value = "device.doorbell_rang")]
-                DeviceDoorbellRang = 109,
+                DeviceDoorbellRang = 110,
 
                 [EnumMember(Value = "phone.deactivated")]
-                PhoneDeactivated = 110,
+                PhoneDeactivated = 111,
 
                 [EnumMember(Value = "space.device_membership_changed")]
-                SpaceDeviceMembershipChanged = 111,
+                SpaceDeviceMembershipChanged = 112,
 
                 [EnumMember(Value = "space.created")]
-                SpaceCreated = 112,
+                SpaceCreated = 113,
 
                 [EnumMember(Value = "space.deleted")]
-                SpaceDeleted = 113,
+                SpaceDeleted = 114,
             }
 
             /// <summary>

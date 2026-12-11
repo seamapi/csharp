@@ -44,8 +44,8 @@ namespace Seam.Models
             typeof(UnmanagedAccessCodeErrorsNoSpaceForAccessCodeOnDevice)
         )]
         [SeamUnionVariant(
-            "conflicting_external_modification",
-            typeof(UnmanagedAccessCodeErrorsConflictingExternalModification)
+            "conflicting_external_modifications",
+            typeof(UnmanagedAccessCodeErrorsConflictingExternalModifications)
         )]
         [SeamUnionVariant(
             "access_code_inactive",
@@ -223,7 +223,7 @@ namespace Seam.Models
             public bool IsAccessCodeError { get; init; } = default!;
         }
 
-        public sealed record UnmanagedAccessCodeErrorsConflictingExternalModification
+        public sealed record UnmanagedAccessCodeErrorsConflictingExternalModifications
             : UnmanagedAccessCodeErrors
         {
             /// <summary>
@@ -246,13 +246,13 @@ namespace Seam.Models
             }
 
             [JsonPropertyName("error_code")]
-            public override string ErrorCode { get; } = "conflicting_external_modification";
+            public override string ErrorCode { get; } = "conflicting_external_modifications";
 
             /// <summary>
             /// Indicates the type of external modification. `modified` means the code&apos;s PIN or schedule was changed. `removed` means the code was deleted from the device. `deactivated` means the code is still on the device but was disabled or suspended.
             /// </summary>
             [JsonPropertyName("change_type")]
-            public UnmanagedAccessCodeErrorsConflictingExternalModification.ChangeTypeEnum? ChangeType { get; init; }
+            public UnmanagedAccessCodeErrorsConflictingExternalModifications.ChangeTypeEnum? ChangeType { get; init; }
 
             /// <summary>
             /// Date and time at which Seam created the error.
@@ -270,10 +270,10 @@ namespace Seam.Models
             /// List of fields that were changed externally, with their previous and new values.
             /// </summary>
             [JsonPropertyName("modified_fields")]
-            public List<UnmanagedAccessCodeErrorsConflictingExternalModificationModifiedFields>? ModifiedFields { get; init; }
+            public List<UnmanagedAccessCodeErrorsConflictingExternalModificationsModifiedFields>? ModifiedFields { get; init; }
         }
 
-        public sealed record UnmanagedAccessCodeErrorsConflictingExternalModificationModifiedFields
+        public sealed record UnmanagedAccessCodeErrorsConflictingExternalModificationsModifiedFields
         {
             /// <summary>
             /// The name of the field that was changed (e.g. `code`, `starts_at`, `ends_at`).

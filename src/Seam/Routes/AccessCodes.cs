@@ -58,11 +58,15 @@ namespace Seam.Routes
                 _1d = 4,
             }
 
-            /// <summary>
-            /// Indicates whether [external modification](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes#external-modification) of the code is allowed. Default: `false`.
-            /// </summary>
+            [Obsolete("Use `allow_external_modifications` instead.")]
             [JsonPropertyName("allow_external_modification")]
             public bool? AllowExternalModification { get; init; }
+
+            /// <summary>
+            /// Indicates whether [external modifications](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes/external-modifications) of the code are allowed. Default: `false`.
+            /// </summary>
+            [JsonPropertyName("allow_external_modifications")]
+            public bool? AllowExternalModifications { get; init; }
 
             [JsonPropertyName("attempt_for_offline_device")]
             public bool? AttemptForOfflineDevice { get; init; }
@@ -91,9 +95,7 @@ namespace Seam.Routes
             [JsonPropertyName("ends_at")]
             public string? EndsAt { get; init; }
 
-            /// <summary>
-            /// Indicates whether [external modification](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes#external-modification) of the code is allowed. Default: `false`.
-            /// </summary>
+            [Obsolete("Use `allow_external_modifications` instead.")]
             [JsonPropertyName("is_external_modification_allowed")]
             public bool? IsExternalModificationAllowed { get; init; }
 
@@ -202,11 +204,15 @@ namespace Seam.Routes
                 CreateRandomCode = 2,
             }
 
-            /// <summary>
-            /// Indicates whether [external modification](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes#external-modification) of the code is allowed. Default: `false`.
-            /// </summary>
+            [Obsolete("Use `allow_external_modifications` instead.")]
             [JsonPropertyName("allow_external_modification")]
             public bool? AllowExternalModification { get; init; }
+
+            /// <summary>
+            /// Indicates whether [external modifications](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes/external-modifications) of the code are allowed. Default: `false`.
+            /// </summary>
+            [JsonPropertyName("allow_external_modifications")]
+            public bool? AllowExternalModifications { get; init; }
 
             [JsonPropertyName("attempt_for_offline_device")]
             public bool? AttemptForOfflineDevice { get; init; }
@@ -235,9 +241,7 @@ namespace Seam.Routes
             [JsonPropertyName("ends_at")]
             public string? EndsAt { get; init; }
 
-            /// <summary>
-            /// Indicates whether [external modification](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes#external-modification) of the code is allowed. Default: `false`.
-            /// </summary>
+            [Obsolete("Use `allow_external_modifications` instead.")]
             [JsonPropertyName("is_external_modification_allowed")]
             public bool? IsExternalModificationAllowed { get; init; }
 
@@ -720,11 +724,15 @@ namespace Seam.Routes
             [JsonPropertyName("access_code_id")]
             public required string AccessCodeId { get; init; }
 
-            /// <summary>
-            /// Indicates whether [external modification](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes#external-modification) of the code is allowed. Default: `false`.
-            /// </summary>
+            [Obsolete("Use `allow_external_modifications` instead.")]
             [JsonPropertyName("allow_external_modification")]
             public bool? AllowExternalModification { get; init; }
+
+            /// <summary>
+            /// Indicates whether [external modifications](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes/external-modifications) of the code are allowed. Default: `false`.
+            /// </summary>
+            [JsonPropertyName("allow_external_modifications")]
+            public bool? AllowExternalModifications { get; init; }
 
             [JsonPropertyName("attempt_for_offline_device")]
             public bool? AttemptForOfflineDevice { get; init; }
@@ -747,9 +755,7 @@ namespace Seam.Routes
             [JsonPropertyName("ends_at")]
             public string? EndsAt { get; init; }
 
-            /// <summary>
-            /// Indicates whether [external modification](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes#external-modification) of the code is allowed. Default: `false`.
-            /// </summary>
+            [Obsolete("Use `allow_external_modifications` instead.")]
             [JsonPropertyName("is_external_modification_allowed")]
             public bool? IsExternalModificationAllowed { get; init; }
 

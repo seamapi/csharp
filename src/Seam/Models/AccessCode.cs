@@ -39,8 +39,8 @@ namespace Seam.Models
             typeof(AccessCodeErrorsNoSpaceForAccessCodeOnDevice)
         )]
         [SeamUnionVariant(
-            "conflicting_external_modification",
-            typeof(AccessCodeErrorsConflictingExternalModification)
+            "conflicting_external_modifications",
+            typeof(AccessCodeErrorsConflictingExternalModifications)
         )]
         [SeamUnionVariant("access_code_inactive", typeof(AccessCodeErrorsAccessCodeInactive))]
         [SeamUnionVariant(
@@ -196,7 +196,7 @@ namespace Seam.Models
             public bool IsAccessCodeError { get; init; } = default!;
         }
 
-        public sealed record AccessCodeErrorsConflictingExternalModification : AccessCodeErrors
+        public sealed record AccessCodeErrorsConflictingExternalModifications : AccessCodeErrors
         {
             /// <summary>
             /// Indicates the type of external modification. `modified` means the code&apos;s PIN or schedule was changed. `removed` means the code was deleted from the device. `deactivated` means the code is still on the device but was disabled or suspended.
@@ -218,13 +218,13 @@ namespace Seam.Models
             }
 
             [JsonPropertyName("error_code")]
-            public override string ErrorCode { get; } = "conflicting_external_modification";
+            public override string ErrorCode { get; } = "conflicting_external_modifications";
 
             /// <summary>
             /// Indicates the type of external modification. `modified` means the code&apos;s PIN or schedule was changed. `removed` means the code was deleted from the device. `deactivated` means the code is still on the device but was disabled or suspended.
             /// </summary>
             [JsonPropertyName("change_type")]
-            public AccessCodeErrorsConflictingExternalModification.ChangeTypeEnum? ChangeType { get; init; }
+            public AccessCodeErrorsConflictingExternalModifications.ChangeTypeEnum? ChangeType { get; init; }
 
             /// <summary>
             /// Date and time at which Seam created the error.
@@ -242,10 +242,10 @@ namespace Seam.Models
             /// List of fields that were changed externally, with their previous and new values.
             /// </summary>
             [JsonPropertyName("modified_fields")]
-            public List<AccessCodeErrorsConflictingExternalModificationModifiedFields>? ModifiedFields { get; init; }
+            public List<AccessCodeErrorsConflictingExternalModificationsModifiedFields>? ModifiedFields { get; init; }
         }
 
-        public sealed record AccessCodeErrorsConflictingExternalModificationModifiedFields
+        public sealed record AccessCodeErrorsConflictingExternalModificationsModifiedFields
         {
             /// <summary>
             /// The name of the field that was changed (e.g. `code`, `starts_at`, `ends_at`).
@@ -1090,6 +1090,12 @@ namespace Seam.Models
         public string AccessCodeId { get; init; } = default!;
 
         /// <summary>
+        /// Indicates whether [external modifications](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes/external-modifications) of the access code are allowed.
+        /// </summary>
+        [JsonPropertyName("allow_external_modifications")]
+        public bool AllowExternalModifications { get; init; } = default!;
+
+        /// <summary>
         /// Code used for access. Typically, a numeric or alphanumeric string.
         /// </summary>
         [JsonPropertyName("code")]
@@ -1149,11 +1155,9 @@ namespace Seam.Models
         [JsonPropertyName("is_backup_access_code_available")]
         public bool IsBackupAccessCodeAvailable { get; init; } = default!;
 
-        /// <summary>
-        /// Indicates whether changes to the access code from external sources are permitted.
-        /// </summary>
+        [Obsolete("Use `allow_external_modifications` instead.")]
         [JsonPropertyName("is_external_modification_allowed")]
-        public bool IsExternalModificationAllowed { get; init; } = default!;
+        public bool? IsExternalModificationAllowed { get; init; }
 
         /// <summary>
         /// Indicates whether Seam manages the access code.

@@ -46,6 +46,12 @@ namespace Seam.Routes
             public List<string>? AcsEntranceIds { get; init; }
 
             /// <summary>
+            /// Customer key of the customer that owns the new Access Grant. The spaces, devices, and entrances must belong to this customer or to no customer. Not allowed with a client session that already belongs to a customer.
+            /// </summary>
+            [JsonPropertyName("customer_key")]
+            public string? CustomerKey { get; init; }
+
+            /// <summary>
             /// ID of the customization profile to apply to the Access Grant and its access methods.
             /// </summary>
             [JsonPropertyName("customization_profile_id")]
@@ -107,6 +113,12 @@ namespace Seam.Routes
             /// </summary>
             [JsonPropertyName("user_identity_id")]
             public string? UserIdentityId { get; init; }
+
+            /// <summary>
+            /// Your key for the workflow this Access Grant belongs to, for example a guest stay and the cleaning and inspection visits that serve it. Access codes that Access Grants with the same `workflow_key` place on the same device use credits once, for Access Grants created within 30 days of the first one with that key. Access Grants created from reservations you push with `/customers/push_data` are billed by reservation and do not share credits with Access Grants created here.
+            /// </summary>
+            [JsonPropertyName("workflow_key")]
+            public string? WorkflowKey { get; init; }
         }
 
         public sealed record CreateRequestRequestedAccessMethods

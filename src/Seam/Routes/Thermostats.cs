@@ -611,8 +611,11 @@ namespace Seam.Routes
                 [EnumMember(Value = "honeywell_tcc_thermostat")]
                 HoneywellTccThermostat = 8,
 
+                [EnumMember(Value = "nexia_thermostat")]
+                NexiaThermostat = 9,
+
                 [EnumMember(Value = "smartthings_thermostat")]
-                SmartthingsThermostat = 9,
+                SmartthingsThermostat = 10,
             }
 
             /// <summary>
@@ -648,8 +651,11 @@ namespace Seam.Routes
                 [EnumMember(Value = "honeywell_tcc_thermostat")]
                 HoneywellTccThermostat = 8,
 
+                [EnumMember(Value = "nexia_thermostat")]
+                NexiaThermostat = 9,
+
                 [EnumMember(Value = "smartthings_thermostat")]
-                SmartthingsThermostat = 9,
+                SmartthingsThermostat = 10,
             }
 
             /// <summary>
@@ -661,32 +667,41 @@ namespace Seam.Routes
                 [EnumMember(Value = "unrecognized")]
                 Unrecognized = 0,
 
+                [EnumMember(Value = "trane")]
+                Trane = 1,
+
+                [EnumMember(Value = "american_standard")]
+                AmericanStandard = 2,
+
                 [EnumMember(Value = "ecobee")]
-                Ecobee = 1,
+                Ecobee = 3,
 
                 [EnumMember(Value = "honeywell_resideo")]
-                HoneywellResideo = 2,
+                HoneywellResideo = 4,
 
                 [EnumMember(Value = "honeywell_tcc")]
-                HoneywellTcc = 3,
+                HoneywellTcc = 5,
+
+                [EnumMember(Value = "nexia")]
+                Nexia = 6,
 
                 [EnumMember(Value = "cielo")]
-                Cielo = 4,
+                Cielo = 7,
 
                 [EnumMember(Value = "nest")]
-                Nest = 5,
+                Nest = 8,
 
                 [EnumMember(Value = "sensi")]
-                Sensi = 6,
+                Sensi = 9,
 
                 [EnumMember(Value = "sensibo")]
-                Sensibo = 7,
+                Sensibo = 10,
 
                 [EnumMember(Value = "smartthings")]
-                Smartthings = 8,
+                Smartthings = 11,
 
                 [EnumMember(Value = "tado")]
-                Tado = 9,
+                Tado = 12,
             }
 
             /// <summary>

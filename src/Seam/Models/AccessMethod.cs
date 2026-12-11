@@ -18,6 +18,7 @@ namespace Seam.Models
         [SeamUnion("error_code")]
         [SeamUnionVariant("failed_to_issue", typeof(AccessMethodErrorsFailedToIssue))]
         [SeamUnionVariant("access_not_provisioned", typeof(AccessMethodErrorsAccessNotProvisioned))]
+        [SeamUnionVariant("failed_to_delete", typeof(AccessMethodErrorsFailedToDelete))]
         [SeamUnionFallback(typeof(AccessMethodErrorsUnrecognized))]
         public abstract record AccessMethodErrors
         {
@@ -47,6 +48,12 @@ namespace Seam.Models
         {
             [JsonPropertyName("error_code")]
             public override string ErrorCode { get; } = "access_not_provisioned";
+        }
+
+        public sealed record AccessMethodErrorsFailedToDelete : AccessMethodErrors
+        {
+            [JsonPropertyName("error_code")]
+            public override string ErrorCode { get; } = "failed_to_delete";
         }
 
         public sealed record AccessMethodErrorsUnrecognized

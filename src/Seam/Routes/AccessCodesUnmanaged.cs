@@ -36,11 +36,15 @@ namespace Seam.Routes
             [JsonPropertyName("access_code_id")]
             public required string AccessCodeId { get; init; }
 
-            /// <summary>
-            /// Indicates whether [external modification](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes#external-modification) of the access code is allowed.
-            /// </summary>
+            [Obsolete("Use `allow_external_modifications` instead.")]
             [JsonPropertyName("allow_external_modification")]
             public bool? AllowExternalModification { get; init; }
+
+            /// <summary>
+            /// Indicates whether [external modifications](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes/external-modifications) of the access code are allowed.
+            /// </summary>
+            [JsonPropertyName("allow_external_modifications")]
+            public bool? AllowExternalModifications { get; init; }
 
             /// <summary>
             /// Indicates whether to force the access code conversion. To switch management of an access code from one Seam workspace to another, set `force` to `true`.
@@ -48,9 +52,7 @@ namespace Seam.Routes
             [JsonPropertyName("force")]
             public bool? Force { get; init; }
 
-            /// <summary>
-            /// Indicates whether [external modification](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes#external-modification) of the access code is allowed.
-            /// </summary>
+            [Obsolete("Use `allow_external_modifications` instead.")]
             [JsonPropertyName("is_external_modification_allowed")]
             public bool? IsExternalModificationAllowed { get; init; }
         }
@@ -286,11 +288,15 @@ namespace Seam.Routes
             [JsonPropertyName("access_code_id")]
             public required string AccessCodeId { get; init; }
 
-            /// <summary>
-            /// Indicates whether [external modification](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes#external-modification) of the code is allowed.
-            /// </summary>
+            [Obsolete("Use `allow_external_modifications` instead.")]
             [JsonPropertyName("allow_external_modification")]
             public bool? AllowExternalModification { get; init; }
+
+            /// <summary>
+            /// Indicates whether [external modifications](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes/external-modifications) of the code are allowed.
+            /// </summary>
+            [JsonPropertyName("allow_external_modifications")]
+            public bool? AllowExternalModifications { get; init; }
 
             /// <summary>
             /// Indicates whether to force the unmanaged access code update.
@@ -298,9 +304,7 @@ namespace Seam.Routes
             [JsonPropertyName("force")]
             public bool? Force { get; init; }
 
-            /// <summary>
-            /// Indicates whether [external modification](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes#external-modification) of the code is allowed.
-            /// </summary>
+            [Obsolete("Use `allow_external_modifications` instead.")]
             [JsonPropertyName("is_external_modification_allowed")]
             public bool? IsExternalModificationAllowed { get; init; }
 

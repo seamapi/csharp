@@ -205,6 +205,9 @@ namespace Seam.Models
 
             [EnumMember(Value = "akiles_organization")]
             AkilesOrganization = 17,
+
+            [EnumMember(Value = "hikvision_terminal")]
+            HikvisionTerminal = 18,
         }
 
         [JsonConverter(typeof(SeamUnionConverter))]
