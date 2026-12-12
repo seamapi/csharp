@@ -169,6 +169,7 @@ namespace Seam.Models
         /// <summary>
         /// Device selection mode of the Connect Webview. Supported values: `none`, `single`, `multiple`.
         /// </summary>
+        [Obsolete("Has no effect. Will be removed.")]
         [JsonPropertyName("device_selection_mode")]
         public ConnectWebview.DeviceSelectionModeEnum DeviceSelectionMode { get; init; } = default!;
 

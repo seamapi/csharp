@@ -172,155 +172,173 @@ namespace Seam.Routes
                 [EnumMember(Value = "dormakaba_oracode_iho")]
                 DormakabaOracodeIho = 34,
 
+                [EnumMember(Value = "dormakaba_lyazon")]
+                DormakabaLyazon = 35,
+
                 [EnumMember(Value = "pti")]
-                Pti = 35,
+                Pti = 36,
 
                 [EnumMember(Value = "wyze")]
-                Wyze = 36,
+                Wyze = 37,
 
                 [EnumMember(Value = "seam_passport")]
-                SeamPassport = 37,
+                SeamPassport = 38,
 
                 [EnumMember(Value = "visionline")]
-                Visionline = 38,
+                Visionline = 39,
 
                 [EnumMember(Value = "assa_abloy_credential_service")]
-                AssaAbloyCredentialService = 39,
+                AssaAbloyCredentialService = 40,
 
                 [EnumMember(Value = "tedee")]
-                Tedee = 40,
+                Tedee = 41,
 
                 [EnumMember(Value = "honeywell_resideo")]
-                HoneywellResideo = 41,
+                HoneywellResideo = 42,
 
                 [EnumMember(Value = "honeywell_tcc")]
-                HoneywellTcc = 42,
+                HoneywellTcc = 43,
+
+                [EnumMember(Value = "nexia")]
+                Nexia = 44,
+
+                [EnumMember(Value = "trane_home")]
+                TraneHome = 45,
+
+                [EnumMember(Value = "american_standard_home")]
+                AmericanStandardHome = 46,
 
                 [EnumMember(Value = "first_alert")]
-                FirstAlert = 43,
+                FirstAlert = 47,
 
                 [EnumMember(Value = "latch")]
-                Latch = 44,
+                Latch = 48,
 
                 [EnumMember(Value = "akiles")]
-                Akiles = 45,
+                Akiles = 49,
 
                 [EnumMember(Value = "assa_abloy_vostio")]
-                AssaAbloyVostio = 46,
+                AssaAbloyVostio = 50,
 
                 [EnumMember(Value = "assa_abloy_vostio_credential_service")]
-                AssaAbloyVostioCredentialService = 47,
+                AssaAbloyVostioCredentialService = 51,
 
                 [EnumMember(Value = "tado")]
-                Tado = 48,
+                Tado = 52,
 
                 [EnumMember(Value = "salto_space")]
-                SaltoSpace = 49,
+                SaltoSpace = 53,
 
                 [EnumMember(Value = "sensi")]
-                Sensi = 50,
+                Sensi = 54,
 
                 [EnumMember(Value = "sensibo")]
-                Sensibo = 51,
+                Sensibo = 55,
 
                 [EnumMember(Value = "cielo")]
-                Cielo = 52,
+                Cielo = 56,
 
                 [EnumMember(Value = "keynest")]
-                Keynest = 53,
+                Keynest = 57,
 
                 [EnumMember(Value = "korelock")]
-                Korelock = 54,
+                Korelock = 58,
 
                 [EnumMember(Value = "keyincode")]
-                Keyincode = 55,
+                Keyincode = 59,
 
                 [EnumMember(Value = "dormakaba_ambiance")]
-                DormakabaAmbiance = 56,
+                DormakabaAmbiance = 60,
 
                 [EnumMember(Value = "ultraloq")]
-                Ultraloq = 57,
+                Ultraloq = 61,
 
                 [EnumMember(Value = "yacan")]
-                Yacan = 58,
+                Yacan = 62,
 
                 [EnumMember(Value = "dusaw")]
-                Dusaw = 59,
+                Dusaw = 63,
 
                 [EnumMember(Value = "sifely")]
-                Sifely = 60,
+                Sifely = 64,
 
                 [EnumMember(Value = "thirty_three_lock")]
-                ThirtyThreeLock = 61,
+                ThirtyThreeLock = 65,
 
                 [EnumMember(Value = "ring")]
-                Ring = 62,
+                Ring = 66,
 
                 [EnumMember(Value = "tapo")]
-                Tapo = 63,
+                Tapo = 67,
 
                 [EnumMember(Value = "arlo")]
-                Arlo = 64,
+                Arlo = 68,
 
                 [EnumMember(Value = "reolink")]
-                Reolink = 65,
+                Reolink = 69,
 
                 [EnumMember(Value = "unifi_protect")]
-                UnifiProtect = 66,
+                UnifiProtect = 70,
 
                 [EnumMember(Value = "yale_connect")]
-                YaleConnect = 67,
+                YaleConnect = 71,
 
                 [EnumMember(Value = "alertify")]
-                Alertify = 68,
+                Alertify = 72,
 
                 [EnumMember(Value = "ical")]
-                Ical = 69,
+                Ical = 73,
 
                 [EnumMember(Value = "lodgify")]
-                Lodgify = 70,
+                Lodgify = 74,
 
                 [EnumMember(Value = "hostaway")]
-                Hostaway = 71,
+                Hostaway = 75,
 
                 [EnumMember(Value = "guesty")]
-                Guesty = 72,
+                Guesty = 76,
 
                 [EnumMember(Value = "acuity_scheduling")]
-                AcuityScheduling = 73,
+                AcuityScheduling = 77,
 
                 [EnumMember(Value = "omnitec")]
-                Omnitec = 74,
+                Omnitec = 78,
 
                 [EnumMember(Value = "kisi")]
-                Kisi = 75,
+                Kisi = 79,
 
                 [EnumMember(Value = "aqara")]
-                Aqara = 76,
+                Aqara = 80,
 
                 [EnumMember(Value = "eufy")]
-                Eufy = 77,
+                Eufy = 81,
 
                 [EnumMember(Value = "sonos")]
-                Sonos = 78,
+                Sonos = 82,
 
                 [EnumMember(Value = "hayward_omnilogic")]
-                HaywardOmnilogic = 79,
+                HaywardOmnilogic = 83,
 
                 [EnumMember(Value = "jandy_iaqualink")]
-                JandyIaqualink = 80,
+                JandyIaqualink = 84,
+
+                [EnumMember(Value = "pentair_intellicenter")]
+                PentairIntellicenter = 85,
+
+                [EnumMember(Value = "hikvision")]
+                Hikvision = 86,
 
                 [EnumMember(Value = "tuya")]
-                Tuya = 81,
+                Tuya = 87,
 
                 [EnumMember(Value = "hid_cm")]
-                HidCm = 82,
+                HidCm = 88,
 
                 [EnumMember(Value = "google_nest")]
-                GoogleNest = 83,
+                GoogleNest = 89,
 
                 [EnumMember(Value = "slack")]
-                Slack = 84,
+                Slack = 90,
             }
 
             /// <summary>

@@ -132,98 +132,104 @@ namespace Seam.Models
             [EnumMember(Value = "dormakaba_oracode_door")]
             DormakabaOracodeDoor = 26,
 
+            [EnumMember(Value = "dormakaba_lyazon_lock")]
+            DormakabaLyazonLock = 27,
+
             [EnumMember(Value = "tedee_lock")]
-            TedeeLock = 27,
+            TedeeLock = 28,
 
             [EnumMember(Value = "akiles_lock")]
-            AkilesLock = 28,
+            AkilesLock = 29,
 
             [EnumMember(Value = "ultraloq_lock")]
-            UltraloqLock = 29,
+            UltraloqLock = 30,
 
             [EnumMember(Value = "yacan_lock")]
-            YacanLock = 30,
+            YacanLock = 31,
 
             [EnumMember(Value = "keyincode_lock")]
-            KeyincodeLock = 31,
+            KeyincodeLock = 32,
 
             [EnumMember(Value = "omnitec_lock")]
-            OmnitecLock = 32,
+            OmnitecLock = 33,
 
             [EnumMember(Value = "kisi_lock")]
-            KisiLock = 33,
+            KisiLock = 34,
 
             [EnumMember(Value = "aqara_lock")]
-            AqaraLock = 34,
+            AqaraLock = 35,
 
             [EnumMember(Value = "tuya_lock")]
-            TuyaLock = 35,
+            TuyaLock = 36,
 
             [EnumMember(Value = "eufy_lock")]
-            EufyLock = 36,
+            EufyLock = 37,
 
             [EnumMember(Value = "keynest_key")]
-            KeynestKey = 37,
+            KeynestKey = 38,
 
             [EnumMember(Value = "noiseaware_activity_zone")]
-            NoiseawareActivityZone = 38,
+            NoiseawareActivityZone = 39,
 
             [EnumMember(Value = "minut_sensor")]
-            MinutSensor = 39,
+            MinutSensor = 40,
 
             [EnumMember(Value = "ecobee_thermostat")]
-            EcobeeThermostat = 40,
+            EcobeeThermostat = 41,
 
             [EnumMember(Value = "nest_thermostat")]
-            NestThermostat = 41,
+            NestThermostat = 42,
 
             [EnumMember(Value = "honeywell_resideo_thermostat")]
-            HoneywellResideoThermostat = 42,
+            HoneywellResideoThermostat = 43,
 
             [EnumMember(Value = "tado_thermostat")]
-            TadoThermostat = 43,
+            TadoThermostat = 44,
 
             [EnumMember(Value = "sensi_thermostat")]
-            SensiThermostat = 44,
+            SensiThermostat = 45,
 
             [EnumMember(Value = "sensibo_thermostat")]
-            SensiboThermostat = 45,
+            SensiboThermostat = 46,
 
             [EnumMember(Value = "cielo_thermostat")]
-            CieloThermostat = 46,
+            CieloThermostat = 47,
 
             [EnumMember(Value = "honeywell_tcc_thermostat")]
-            HoneywellTccThermostat = 47,
+            HoneywellTccThermostat = 48,
+
+            [EnumMember(Value = "nexia_thermostat")]
+            NexiaThermostat = 49,
 
             [EnumMember(Value = "smartthings_thermostat")]
-            SmartthingsThermostat = 48,
+            SmartthingsThermostat = 50,
 
             [EnumMember(Value = "ios_phone")]
-            IosPhone = 49,
+            IosPhone = 51,
 
             [EnumMember(Value = "android_phone")]
-            AndroidPhone = 50,
+            AndroidPhone = 52,
 
             [EnumMember(Value = "ring_camera")]
-            RingCamera = 51,
+            RingCamera = 53,
 
             [EnumMember(Value = "tapo_camera")]
-            TapoCamera = 52,
+            TapoCamera = 54,
 
             [EnumMember(Value = "arlo_camera")]
-            ArloCamera = 53,
+            ArloCamera = 55,
 
             [EnumMember(Value = "reolink_camera")]
-            ReolinkCamera = 54,
+            ReolinkCamera = 56,
 
             [EnumMember(Value = "unifi_protect_camera")]
-            UnifiProtectCamera = 55,
+            UnifiProtectCamera = 57,
 
             [EnumMember(Value = "sonos_speaker")]
-            SonosSpeaker = 56,
+            SonosSpeaker = 58,
 
             [EnumMember(Value = "alertify_sensor")]
-            AlertifySensor = 57,
+            AlertifySensor = 59,
         }
 
         [JsonConverter(typeof(SeamUnionConverter))]

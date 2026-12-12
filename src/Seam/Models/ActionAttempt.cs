@@ -2025,6 +2025,9 @@ namespace Seam.Models
 
             [EnumMember(Value = "access_not_provisioned")]
             AccessNotProvisioned = 2,
+
+            [EnumMember(Value = "failed_to_delete")]
+            FailedToDelete = 3,
         }
 
         /// <summary>

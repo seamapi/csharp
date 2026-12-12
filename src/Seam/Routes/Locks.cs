@@ -237,35 +237,38 @@ namespace Seam.Routes
                 [EnumMember(Value = "dormakaba_oracode_door")]
                 DormakabaOracodeDoor = 26,
 
+                [EnumMember(Value = "dormakaba_lyazon_lock")]
+                DormakabaLyazonLock = 27,
+
                 [EnumMember(Value = "tedee_lock")]
-                TedeeLock = 27,
+                TedeeLock = 28,
 
                 [EnumMember(Value = "akiles_lock")]
-                AkilesLock = 28,
+                AkilesLock = 29,
 
                 [EnumMember(Value = "ultraloq_lock")]
-                UltraloqLock = 29,
+                UltraloqLock = 30,
 
                 [EnumMember(Value = "yacan_lock")]
-                YacanLock = 30,
+                YacanLock = 31,
 
                 [EnumMember(Value = "keyincode_lock")]
-                KeyincodeLock = 31,
+                KeyincodeLock = 32,
 
                 [EnumMember(Value = "omnitec_lock")]
-                OmnitecLock = 32,
+                OmnitecLock = 33,
 
                 [EnumMember(Value = "kisi_lock")]
-                KisiLock = 33,
+                KisiLock = 34,
 
                 [EnumMember(Value = "aqara_lock")]
-                AqaraLock = 34,
+                AqaraLock = 35,
 
                 [EnumMember(Value = "tuya_lock")]
-                TuyaLock = 35,
+                TuyaLock = 36,
 
                 [EnumMember(Value = "eufy_lock")]
-                EufyLock = 36,
+                EufyLock = 37,
             }
 
             /// <summary>
@@ -355,35 +358,38 @@ namespace Seam.Routes
                 [EnumMember(Value = "dormakaba_oracode_door")]
                 DormakabaOracodeDoor = 26,
 
+                [EnumMember(Value = "dormakaba_lyazon_lock")]
+                DormakabaLyazonLock = 27,
+
                 [EnumMember(Value = "tedee_lock")]
-                TedeeLock = 27,
+                TedeeLock = 28,
 
                 [EnumMember(Value = "akiles_lock")]
-                AkilesLock = 28,
+                AkilesLock = 29,
 
                 [EnumMember(Value = "ultraloq_lock")]
-                UltraloqLock = 29,
+                UltraloqLock = 30,
 
                 [EnumMember(Value = "yacan_lock")]
-                YacanLock = 30,
+                YacanLock = 31,
 
                 [EnumMember(Value = "keyincode_lock")]
-                KeyincodeLock = 31,
+                KeyincodeLock = 32,
 
                 [EnumMember(Value = "omnitec_lock")]
-                OmnitecLock = 32,
+                OmnitecLock = 33,
 
                 [EnumMember(Value = "kisi_lock")]
-                KisiLock = 33,
+                KisiLock = 34,
 
                 [EnumMember(Value = "aqara_lock")]
-                AqaraLock = 34,
+                AqaraLock = 35,
 
                 [EnumMember(Value = "tuya_lock")]
-                TuyaLock = 35,
+                TuyaLock = 36,
 
                 [EnumMember(Value = "eufy_lock")]
-                EufyLock = 36,
+                EufyLock = 37,
             }
 
             /// <summary>
@@ -497,14 +503,17 @@ namespace Seam.Routes
                 [EnumMember(Value = "omnitec")]
                 Omnitec = 34,
 
+                [EnumMember(Value = "dormakaba_lyazon")]
+                DormakabaLyazon = 35,
+
                 [EnumMember(Value = "kisi")]
-                Kisi = 35,
+                Kisi = 36,
 
                 [EnumMember(Value = "yacan")]
-                Yacan = 36,
+                Yacan = 37,
 
                 [EnumMember(Value = "tuya")]
-                Tuya = 37,
+                Tuya = 38,
             }
 
             /// <summary>

@@ -132,98 +132,104 @@ namespace Seam.Models
             [EnumMember(Value = "dormakaba_oracode_door")]
             DormakabaOracodeDoor = 26,
 
+            [EnumMember(Value = "dormakaba_lyazon_lock")]
+            DormakabaLyazonLock = 27,
+
             [EnumMember(Value = "tedee_lock")]
-            TedeeLock = 27,
+            TedeeLock = 28,
 
             [EnumMember(Value = "akiles_lock")]
-            AkilesLock = 28,
+            AkilesLock = 29,
 
             [EnumMember(Value = "ultraloq_lock")]
-            UltraloqLock = 29,
+            UltraloqLock = 30,
 
             [EnumMember(Value = "yacan_lock")]
-            YacanLock = 30,
+            YacanLock = 31,
 
             [EnumMember(Value = "keyincode_lock")]
-            KeyincodeLock = 31,
+            KeyincodeLock = 32,
 
             [EnumMember(Value = "omnitec_lock")]
-            OmnitecLock = 32,
+            OmnitecLock = 33,
 
             [EnumMember(Value = "kisi_lock")]
-            KisiLock = 33,
+            KisiLock = 34,
 
             [EnumMember(Value = "aqara_lock")]
-            AqaraLock = 34,
+            AqaraLock = 35,
 
             [EnumMember(Value = "tuya_lock")]
-            TuyaLock = 35,
+            TuyaLock = 36,
 
             [EnumMember(Value = "eufy_lock")]
-            EufyLock = 36,
+            EufyLock = 37,
 
             [EnumMember(Value = "keynest_key")]
-            KeynestKey = 37,
+            KeynestKey = 38,
 
             [EnumMember(Value = "noiseaware_activity_zone")]
-            NoiseawareActivityZone = 38,
+            NoiseawareActivityZone = 39,
 
             [EnumMember(Value = "minut_sensor")]
-            MinutSensor = 39,
+            MinutSensor = 40,
 
             [EnumMember(Value = "ecobee_thermostat")]
-            EcobeeThermostat = 40,
+            EcobeeThermostat = 41,
 
             [EnumMember(Value = "nest_thermostat")]
-            NestThermostat = 41,
+            NestThermostat = 42,
 
             [EnumMember(Value = "honeywell_resideo_thermostat")]
-            HoneywellResideoThermostat = 42,
+            HoneywellResideoThermostat = 43,
 
             [EnumMember(Value = "tado_thermostat")]
-            TadoThermostat = 43,
+            TadoThermostat = 44,
 
             [EnumMember(Value = "sensi_thermostat")]
-            SensiThermostat = 44,
+            SensiThermostat = 45,
 
             [EnumMember(Value = "sensibo_thermostat")]
-            SensiboThermostat = 45,
+            SensiboThermostat = 46,
 
             [EnumMember(Value = "cielo_thermostat")]
-            CieloThermostat = 46,
+            CieloThermostat = 47,
 
             [EnumMember(Value = "honeywell_tcc_thermostat")]
-            HoneywellTccThermostat = 47,
+            HoneywellTccThermostat = 48,
+
+            [EnumMember(Value = "nexia_thermostat")]
+            NexiaThermostat = 49,
 
             [EnumMember(Value = "smartthings_thermostat")]
-            SmartthingsThermostat = 48,
+            SmartthingsThermostat = 50,
 
             [EnumMember(Value = "ios_phone")]
-            IosPhone = 49,
+            IosPhone = 51,
 
             [EnumMember(Value = "android_phone")]
-            AndroidPhone = 50,
+            AndroidPhone = 52,
 
             [EnumMember(Value = "ring_camera")]
-            RingCamera = 51,
+            RingCamera = 53,
 
             [EnumMember(Value = "tapo_camera")]
-            TapoCamera = 52,
+            TapoCamera = 54,
 
             [EnumMember(Value = "arlo_camera")]
-            ArloCamera = 53,
+            ArloCamera = 55,
 
             [EnumMember(Value = "reolink_camera")]
-            ReolinkCamera = 54,
+            ReolinkCamera = 56,
 
             [EnumMember(Value = "unifi_protect_camera")]
-            UnifiProtectCamera = 55,
+            UnifiProtectCamera = 57,
 
             [EnumMember(Value = "sonos_speaker")]
-            SonosSpeaker = 56,
+            SonosSpeaker = 58,
 
             [EnumMember(Value = "alertify_sensor")]
-            AlertifySensor = 57,
+            AlertifySensor = 59,
         }
 
         [JsonConverter(typeof(SeamUnionConverter))]
@@ -1549,6 +1555,12 @@ namespace Seam.Models
         public DevicePropertiesControlbywebMetadata? ControlbywebMetadata { get; init; }
 
         /// <summary>
+        /// Metadata for a dormakaba Lyazon device.
+        /// </summary>
+        [JsonPropertyName("dormakaba_lyazon_metadata")]
+        public DevicePropertiesDormakabaLyazonMetadata? DormakabaLyazonMetadata { get; init; }
+
+        /// <summary>
         /// Metadata for a dormakaba Oracode Homeowner&apos;s Portal device.
         /// </summary>
         [JsonPropertyName("dormakaba_oracode_iho_metadata")]
@@ -2452,6 +2464,69 @@ namespace Seam.Models
         /// </summary>
         [JsonPropertyName("relay_name")]
         public string? RelayName { get; init; }
+    }
+
+    public sealed record DevicePropertiesDormakabaLyazonMetadata
+    {
+        /// <summary>
+        /// Whether the dormakaba Lyazon device has been commissioned.
+        /// </summary>
+        [JsonPropertyName("commissioned")]
+        public bool? Commissioned { get; init; }
+
+        /// <summary>
+        /// Credential operation mode of the dormakaba Lyazon device, either `online` or `offline`.
+        /// </summary>
+        [JsonPropertyName("credential_operation_mode")]
+        public string? CredentialOperationMode { get; init; }
+
+        /// <summary>
+        /// Device ID for a dormakaba Lyazon access device.
+        /// </summary>
+        [JsonPropertyName("device_id")]
+        public string? DeviceId { get; init; }
+
+        /// <summary>
+        /// Firmware version of the dormakaba Lyazon device.
+        /// </summary>
+        [JsonPropertyName("firmware_version")]
+        public string? FirmwareVersion { get; init; }
+
+        /// <summary>
+        /// Model of the dormakaba Lyazon device, for example `EVO-LZ-D` or `EVO-LZ-M`.
+        /// </summary>
+        [JsonPropertyName("model")]
+        public string? Model { get; init; }
+
+        /// <summary>
+        /// Name of the dormakaba Lyazon access device.
+        /// </summary>
+        [JsonPropertyName("name")]
+        public string? Name { get; init; }
+
+        /// <summary>
+        /// Operation mode of the dormakaba Lyazon device, either `online` or `offline`.
+        /// </summary>
+        [JsonPropertyName("operation_mode")]
+        public string? OperationMode { get; init; }
+
+        /// <summary>
+        /// ID of the site that contains the dormakaba Lyazon device.
+        /// </summary>
+        [JsonPropertyName("site_id")]
+        public string? SiteId { get; init; }
+
+        /// <summary>
+        /// Name of the site that contains the dormakaba Lyazon device.
+        /// </summary>
+        [JsonPropertyName("site_name")]
+        public string? SiteName { get; init; }
+
+        /// <summary>
+        /// Wi-Fi signal strength state reported by the dormakaba Lyazon device.
+        /// </summary>
+        [JsonPropertyName("wifi_rssi_state")]
+        public string? WifiRssiState { get; init; }
     }
 
     public sealed record DevicePropertiesDormakabaOracodeIhoMetadata

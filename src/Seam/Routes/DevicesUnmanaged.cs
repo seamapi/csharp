@@ -177,98 +177,104 @@ namespace Seam.Routes
                 [EnumMember(Value = "dormakaba_oracode_door")]
                 DormakabaOracodeDoor = 26,
 
+                [EnumMember(Value = "dormakaba_lyazon_lock")]
+                DormakabaLyazonLock = 27,
+
                 [EnumMember(Value = "tedee_lock")]
-                TedeeLock = 27,
+                TedeeLock = 28,
 
                 [EnumMember(Value = "akiles_lock")]
-                AkilesLock = 28,
+                AkilesLock = 29,
 
                 [EnumMember(Value = "ultraloq_lock")]
-                UltraloqLock = 29,
+                UltraloqLock = 30,
 
                 [EnumMember(Value = "yacan_lock")]
-                YacanLock = 30,
+                YacanLock = 31,
 
                 [EnumMember(Value = "keyincode_lock")]
-                KeyincodeLock = 31,
+                KeyincodeLock = 32,
 
                 [EnumMember(Value = "omnitec_lock")]
-                OmnitecLock = 32,
+                OmnitecLock = 33,
 
                 [EnumMember(Value = "kisi_lock")]
-                KisiLock = 33,
+                KisiLock = 34,
 
                 [EnumMember(Value = "aqara_lock")]
-                AqaraLock = 34,
+                AqaraLock = 35,
 
                 [EnumMember(Value = "tuya_lock")]
-                TuyaLock = 35,
+                TuyaLock = 36,
 
                 [EnumMember(Value = "eufy_lock")]
-                EufyLock = 36,
+                EufyLock = 37,
 
                 [EnumMember(Value = "keynest_key")]
-                KeynestKey = 37,
+                KeynestKey = 38,
 
                 [EnumMember(Value = "noiseaware_activity_zone")]
-                NoiseawareActivityZone = 38,
+                NoiseawareActivityZone = 39,
 
                 [EnumMember(Value = "minut_sensor")]
-                MinutSensor = 39,
+                MinutSensor = 40,
 
                 [EnumMember(Value = "ecobee_thermostat")]
-                EcobeeThermostat = 40,
+                EcobeeThermostat = 41,
 
                 [EnumMember(Value = "nest_thermostat")]
-                NestThermostat = 41,
+                NestThermostat = 42,
 
                 [EnumMember(Value = "honeywell_resideo_thermostat")]
-                HoneywellResideoThermostat = 42,
+                HoneywellResideoThermostat = 43,
 
                 [EnumMember(Value = "tado_thermostat")]
-                TadoThermostat = 43,
+                TadoThermostat = 44,
 
                 [EnumMember(Value = "sensi_thermostat")]
-                SensiThermostat = 44,
+                SensiThermostat = 45,
 
                 [EnumMember(Value = "sensibo_thermostat")]
-                SensiboThermostat = 45,
+                SensiboThermostat = 46,
 
                 [EnumMember(Value = "cielo_thermostat")]
-                CieloThermostat = 46,
+                CieloThermostat = 47,
 
                 [EnumMember(Value = "honeywell_tcc_thermostat")]
-                HoneywellTccThermostat = 47,
+                HoneywellTccThermostat = 48,
+
+                [EnumMember(Value = "nexia_thermostat")]
+                NexiaThermostat = 49,
 
                 [EnumMember(Value = "smartthings_thermostat")]
-                SmartthingsThermostat = 48,
+                SmartthingsThermostat = 50,
 
                 [EnumMember(Value = "ios_phone")]
-                IosPhone = 49,
+                IosPhone = 51,
 
                 [EnumMember(Value = "android_phone")]
-                AndroidPhone = 50,
+                AndroidPhone = 52,
 
                 [EnumMember(Value = "ring_camera")]
-                RingCamera = 51,
+                RingCamera = 53,
 
                 [EnumMember(Value = "tapo_camera")]
-                TapoCamera = 52,
+                TapoCamera = 54,
 
                 [EnumMember(Value = "arlo_camera")]
-                ArloCamera = 53,
+                ArloCamera = 55,
 
                 [EnumMember(Value = "reolink_camera")]
-                ReolinkCamera = 54,
+                ReolinkCamera = 56,
 
                 [EnumMember(Value = "unifi_protect_camera")]
-                UnifiProtectCamera = 55,
+                UnifiProtectCamera = 57,
 
                 [EnumMember(Value = "sonos_speaker")]
-                SonosSpeaker = 56,
+                SonosSpeaker = 58,
 
                 [EnumMember(Value = "alertify_sensor")]
-                AlertifySensor = 57,
+                AlertifySensor = 59,
             }
 
             /// <summary>
@@ -358,98 +364,104 @@ namespace Seam.Routes
                 [EnumMember(Value = "dormakaba_oracode_door")]
                 DormakabaOracodeDoor = 26,
 
+                [EnumMember(Value = "dormakaba_lyazon_lock")]
+                DormakabaLyazonLock = 27,
+
                 [EnumMember(Value = "tedee_lock")]
-                TedeeLock = 27,
+                TedeeLock = 28,
 
                 [EnumMember(Value = "akiles_lock")]
-                AkilesLock = 28,
+                AkilesLock = 29,
 
                 [EnumMember(Value = "ultraloq_lock")]
-                UltraloqLock = 29,
+                UltraloqLock = 30,
 
                 [EnumMember(Value = "yacan_lock")]
-                YacanLock = 30,
+                YacanLock = 31,
 
                 [EnumMember(Value = "keyincode_lock")]
-                KeyincodeLock = 31,
+                KeyincodeLock = 32,
 
                 [EnumMember(Value = "omnitec_lock")]
-                OmnitecLock = 32,
+                OmnitecLock = 33,
 
                 [EnumMember(Value = "kisi_lock")]
-                KisiLock = 33,
+                KisiLock = 34,
 
                 [EnumMember(Value = "aqara_lock")]
-                AqaraLock = 34,
+                AqaraLock = 35,
 
                 [EnumMember(Value = "tuya_lock")]
-                TuyaLock = 35,
+                TuyaLock = 36,
 
                 [EnumMember(Value = "eufy_lock")]
-                EufyLock = 36,
+                EufyLock = 37,
 
                 [EnumMember(Value = "keynest_key")]
-                KeynestKey = 37,
+                KeynestKey = 38,
 
                 [EnumMember(Value = "noiseaware_activity_zone")]
-                NoiseawareActivityZone = 38,
+                NoiseawareActivityZone = 39,
 
                 [EnumMember(Value = "minut_sensor")]
-                MinutSensor = 39,
+                MinutSensor = 40,
 
                 [EnumMember(Value = "ecobee_thermostat")]
-                EcobeeThermostat = 40,
+                EcobeeThermostat = 41,
 
                 [EnumMember(Value = "nest_thermostat")]
-                NestThermostat = 41,
+                NestThermostat = 42,
 
                 [EnumMember(Value = "honeywell_resideo_thermostat")]
-                HoneywellResideoThermostat = 42,
+                HoneywellResideoThermostat = 43,
 
                 [EnumMember(Value = "tado_thermostat")]
-                TadoThermostat = 43,
+                TadoThermostat = 44,
 
                 [EnumMember(Value = "sensi_thermostat")]
-                SensiThermostat = 44,
+                SensiThermostat = 45,
 
                 [EnumMember(Value = "sensibo_thermostat")]
-                SensiboThermostat = 45,
+                SensiboThermostat = 46,
 
                 [EnumMember(Value = "cielo_thermostat")]
-                CieloThermostat = 46,
+                CieloThermostat = 47,
 
                 [EnumMember(Value = "honeywell_tcc_thermostat")]
-                HoneywellTccThermostat = 47,
+                HoneywellTccThermostat = 48,
+
+                [EnumMember(Value = "nexia_thermostat")]
+                NexiaThermostat = 49,
 
                 [EnumMember(Value = "smartthings_thermostat")]
-                SmartthingsThermostat = 48,
+                SmartthingsThermostat = 50,
 
                 [EnumMember(Value = "ios_phone")]
-                IosPhone = 49,
+                IosPhone = 51,
 
                 [EnumMember(Value = "android_phone")]
-                AndroidPhone = 50,
+                AndroidPhone = 52,
 
                 [EnumMember(Value = "ring_camera")]
-                RingCamera = 51,
+                RingCamera = 53,
 
                 [EnumMember(Value = "tapo_camera")]
-                TapoCamera = 52,
+                TapoCamera = 54,
 
                 [EnumMember(Value = "arlo_camera")]
-                ArloCamera = 53,
+                ArloCamera = 55,
 
                 [EnumMember(Value = "reolink_camera")]
-                ReolinkCamera = 54,
+                ReolinkCamera = 56,
 
                 [EnumMember(Value = "unifi_protect_camera")]
-                UnifiProtectCamera = 55,
+                UnifiProtectCamera = 57,
 
                 [EnumMember(Value = "sonos_speaker")]
-                SonosSpeaker = 56,
+                SonosSpeaker = 58,
 
                 [EnumMember(Value = "alertify_sensor")]
-                AlertifySensor = 57,
+                AlertifySensor = 59,
             }
 
             /// <summary>
@@ -545,125 +557,143 @@ namespace Seam.Routes
                 [EnumMember(Value = "ubiquiti")]
                 Ubiquiti = 28,
 
+                [EnumMember(Value = "trane")]
+                Trane = 29,
+
+                [EnumMember(Value = "american_standard")]
+                AmericanStandard = 30,
+
                 [EnumMember(Value = "akiles")]
-                Akiles = 29,
+                Akiles = 31,
 
                 [EnumMember(Value = "aqara")]
-                Aqara = 30,
+                Aqara = 32,
 
                 [EnumMember(Value = "ecobee")]
-                Ecobee = 31,
+                Ecobee = 33,
 
                 [EnumMember(Value = "eufy")]
-                Eufy = 32,
+                Eufy = 34,
 
                 [EnumMember(Value = "dormakaba_oracode")]
-                DormakabaOracode = 33,
+                DormakabaOracode = 35,
 
                 [EnumMember(Value = "dormakaba_oracode_iho")]
-                DormakabaOracodeIho = 34,
+                DormakabaOracodeIho = 36,
 
                 [EnumMember(Value = "honeywell_resideo")]
-                HoneywellResideo = 35,
+                HoneywellResideo = 37,
 
                 [EnumMember(Value = "honeywell_tcc")]
-                HoneywellTcc = 36,
+                HoneywellTcc = 38,
+
+                [EnumMember(Value = "nexia")]
+                Nexia = 39,
 
                 [EnumMember(Value = "keynest")]
-                Keynest = 37,
+                Keynest = 40,
 
                 [EnumMember(Value = "korelock")]
-                Korelock = 38,
+                Korelock = 41,
 
                 [EnumMember(Value = "lockly")]
-                Lockly = 39,
+                Lockly = 42,
 
                 [EnumMember(Value = "minut")]
-                Minut = 40,
+                Minut = 43,
 
                 [EnumMember(Value = "cielo")]
-                Cielo = 41,
+                Cielo = 44,
 
                 [EnumMember(Value = "nest")]
-                Nest = 42,
+                Nest = 45,
 
                 [EnumMember(Value = "noiseaware")]
-                Noiseaware = 43,
+                Noiseaware = 46,
 
                 [EnumMember(Value = "sensi")]
-                Sensi = 44,
+                Sensi = 47,
 
                 [EnumMember(Value = "sensibo")]
-                Sensibo = 45,
+                Sensibo = 48,
 
                 [EnumMember(Value = "smartthings")]
-                Smartthings = 46,
+                Smartthings = 49,
 
                 [EnumMember(Value = "tado")]
-                Tado = 47,
+                Tado = 50,
 
                 [EnumMember(Value = "ultraloq")]
-                Ultraloq = 48,
+                Ultraloq = 51,
 
                 [EnumMember(Value = "ring")]
-                Ring = 49,
+                Ring = 52,
 
                 [EnumMember(Value = "tapo")]
-                Tapo = 50,
+                Tapo = 53,
 
                 [EnumMember(Value = "arlo")]
-                Arlo = 51,
+                Arlo = 54,
 
                 [EnumMember(Value = "reolink")]
-                Reolink = 52,
+                Reolink = 55,
 
                 [EnumMember(Value = "unifi_protect")]
-                UnifiProtect = 53,
+                UnifiProtect = 56,
 
                 [EnumMember(Value = "yale_connect")]
-                YaleConnect = 54,
+                YaleConnect = 57,
 
                 [EnumMember(Value = "alertify")]
-                Alertify = 55,
+                Alertify = 58,
 
                 [EnumMember(Value = "ical")]
-                Ical = 56,
+                Ical = 59,
 
                 [EnumMember(Value = "lodgify")]
-                Lodgify = 57,
+                Lodgify = 60,
 
                 [EnumMember(Value = "hostaway")]
-                Hostaway = 58,
+                Hostaway = 61,
 
                 [EnumMember(Value = "guesty")]
-                Guesty = 59,
+                Guesty = 62,
 
                 [EnumMember(Value = "acuity_scheduling")]
-                AcuityScheduling = 60,
+                AcuityScheduling = 63,
 
                 [EnumMember(Value = "omnitec")]
-                Omnitec = 61,
+                Omnitec = 64,
+
+                [EnumMember(Value = "dormakaba_lyazon")]
+                DormakabaLyazon = 65,
 
                 [EnumMember(Value = "kisi")]
-                Kisi = 62,
+                Kisi = 66,
 
                 [EnumMember(Value = "slack")]
-                Slack = 63,
+                Slack = 67,
 
                 [EnumMember(Value = "yacan")]
-                Yacan = 64,
+                Yacan = 68,
 
                 [EnumMember(Value = "sonos")]
-                Sonos = 65,
+                Sonos = 69,
 
                 [EnumMember(Value = "hayward_omnilogic")]
-                HaywardOmnilogic = 66,
+                HaywardOmnilogic = 70,
 
                 [EnumMember(Value = "jandy_iaqualink")]
-                JandyIaqualink = 67,
+                JandyIaqualink = 71,
+
+                [EnumMember(Value = "pentair_intellicenter")]
+                PentairIntellicenter = 72,
+
+                [EnumMember(Value = "hikvision")]
+                Hikvision = 73,
 
                 [EnumMember(Value = "tuya")]
-                Tuya = 68,
+                Tuya = 74,
             }
 
             /// <summary>
