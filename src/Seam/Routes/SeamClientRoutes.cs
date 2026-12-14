@@ -84,6 +84,10 @@ namespace Seam
 
         /// <summary>The Phones route client.</summary>
         public Routes.Phones Phones => _phones ??= new(Transport, WaitForActionAttemptDefault);
+        private Routes.Pools? _pools;
+
+        /// <summary>The Pools route client.</summary>
+        public Routes.Pools Pools => _pools ??= new(Transport, WaitForActionAttemptDefault);
         private Routes.Spaces? _spaces;
 
         /// <summary>The Spaces route client.</summary>

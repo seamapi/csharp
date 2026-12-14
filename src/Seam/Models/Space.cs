@@ -81,7 +81,7 @@ namespace Seam.Models
         public string CreatedAt { get; init; } = default!;
 
         /// <summary>
-        /// Reservation/stay-related defaults for the space. Also carries the provider/PMS-supplied name under a `&lt;connector_type&gt;_name` key (e.g. `guesty_name`), which Seam preserves when you rename the space (read-only — managed by Seam).
+        /// Reservation/stay-related defaults for the space. Also carries the connector-supplied name under a `&lt;connector_type&gt;_name` key, which Seam preserves when you rename the space (read-only — managed by Seam).
         /// </summary>
         [JsonPropertyName("customer_data")]
         public SpaceCustomerData? CustomerData { get; init; }

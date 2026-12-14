@@ -28,6 +28,14 @@ namespace Seam.Models
         "access_code.failed_to_set_on_device",
         typeof(EventAccessCodeFailedToSetOnDevice)
     )]
+    [SeamUnionVariant("access_code.issued", typeof(EventAccessCodeIssued))]
+    [SeamUnionVariant("access_code.delay_in_issuing", typeof(EventAccessCodeDelayInIssuing))]
+    [SeamUnionVariant("access_code.failed_to_issue", typeof(EventAccessCodeFailedToIssue))]
+    [SeamUnionVariant("access_code.failed_to_update", typeof(EventAccessCodeFailedToUpdate))]
+    [SeamUnionVariant(
+        "access_code.failed_to_revert_external_modifications",
+        typeof(EventAccessCodeFailedToRevertExternalModifications)
+    )]
     [SeamUnionVariant("access_code.failed_to_delete", typeof(EventAccessCodeFailedToDelete))]
     [SeamUnionVariant("access_code.deleted", typeof(EventAccessCodeDeleted))]
     [SeamUnionVariant(
@@ -235,6 +243,11 @@ namespace Seam.Models
         typeof(EventThermostatTemperatureReachedSetPoint)
     )]
     [SeamUnionVariant("thermostat.temperature_changed", typeof(EventThermostatTemperatureChanged))]
+    [SeamUnionVariant(
+        "pool.temperature_reached_set_point",
+        typeof(EventPoolTemperatureReachedSetPoint)
+    )]
+    [SeamUnionVariant("pool.manually_adjusted", typeof(EventPoolManuallyAdjusted))]
     [SeamUnionVariant("device.name_changed", typeof(EventDeviceNameChanged))]
     [SeamUnionVariant("camera.activated", typeof(EventCameraActivated))]
     [SeamUnionVariant("device.doorbell_rang", typeof(EventDeviceDoorbellRang))]
@@ -729,6 +742,9 @@ namespace Seam.Models
     /// <summary>
     /// An [access code](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes) was [scheduled natively](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes#native-scheduling) on a device.
     /// </summary>
+    [Obsolete(
+        "Stops being emitted when legacy access code lifecycle retirement and the new access code lifecycle are both enabled for the workspace. Use `access_code.issued` instead."
+    )]
     public sealed record EventAccessCodeScheduledOnDevice : Event
     {
         [JsonPropertyName("event_type")]
@@ -774,6 +790,9 @@ namespace Seam.Models
     /// <summary>
     /// An [access code](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes) was set on a device.
     /// </summary>
+    [Obsolete(
+        "Stops being emitted when legacy access code lifecycle retirement and the new access code lifecycle are both enabled for the workspace. Use `access_code.issued` instead, or the change events for an update."
+    )]
     public sealed record EventAccessCodeSetOnDevice : Event
     {
         [JsonPropertyName("event_type")]
@@ -819,6 +838,9 @@ namespace Seam.Models
     /// <summary>
     /// An [access code](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes) was removed from a device.
     /// </summary>
+    [Obsolete(
+        "Stops being emitted when legacy access code lifecycle retirement and the new access code lifecycle are both enabled for the workspace. Use `access_code.deleted` to learn that the access code was deleted. A deleted access code is not always removed from the device."
+    )]
     public sealed record EventAccessCodeRemovedFromDevice : Event
     {
         [JsonPropertyName("event_type")]
@@ -858,6 +880,9 @@ namespace Seam.Models
     /// <summary>
     /// There was an unusually long delay in setting an [access code](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes) on a device.
     /// </summary>
+    [Obsolete(
+        "Stops being emitted when legacy access code lifecycle retirement and the new access code lifecycle are both enabled for the workspace. Use `access_code.delay_in_issuing` instead, or `access_code.failed_to_update` for an update."
+    )]
     public sealed record EventAccessCodeDelayInSettingOnDevice : Event
     {
         [JsonPropertyName("event_type")]
@@ -1065,6 +1090,9 @@ namespace Seam.Models
     /// <summary>
     /// An [access code](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes) failed to be set on a device.
     /// </summary>
+    [Obsolete(
+        "Stops being emitted when legacy access code lifecycle retirement and the new access code lifecycle are both enabled for the workspace. Use `access_code.failed_to_issue` instead, or `access_code.failed_to_update` for an update."
+    )]
     public sealed record EventAccessCodeFailedToSetOnDevice : Event
     {
         [JsonPropertyName("event_type")]
@@ -1267,6 +1295,946 @@ namespace Seam.Models
         /// </summary>
         [JsonPropertyName("warning_code")]
         public string WarningCode { get; init; } = default!;
+    }
+
+    /// <summary>
+    /// An [access code](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes) was issued.
+    /// </summary>
+    public sealed record EventAccessCodeIssued : Event
+    {
+        [JsonPropertyName("event_type")]
+        public override string EventType { get; } = "access_code.issued";
+
+        /// <summary>
+        /// ID of the affected access code.
+        /// </summary>
+        [JsonPropertyName("access_code_id")]
+        public string AccessCodeId { get; init; } = default!;
+
+        /// <summary>
+        /// Code for the affected access code.
+        /// </summary>
+        [JsonPropertyName("code")]
+        public string Code { get; init; } = default!;
+
+        /// <summary>
+        /// Custom metadata of the connected account, present when connected_account_id is provided.
+        /// </summary>
+        [JsonPropertyName("connected_account_custom_metadata")]
+        public object? ConnectedAccountCustomMetadata { get; init; }
+
+        /// <summary>
+        /// ID of the connected account associated with the affected access code.
+        /// </summary>
+        [JsonPropertyName("connected_account_id")]
+        public string ConnectedAccountId { get; init; } = default!;
+
+        /// <summary>
+        /// Custom metadata of the device, present when device_id is provided.
+        /// </summary>
+        [JsonPropertyName("device_custom_metadata")]
+        public object? DeviceCustomMetadata { get; init; }
+
+        /// <summary>
+        /// ID of the device associated with the affected access code.
+        /// </summary>
+        [JsonPropertyName("device_id")]
+        public string DeviceId { get; init; } = default!;
+    }
+
+    /// <summary>
+    /// Seam has not yet issued this [access code](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes), even though its start time is approaching, so access may not be ready when the recipient arrives. Seam is still attempting to issue it, and the accompanying `delay_in_issuing` warning clears automatically once issuance succeeds.
+    /// </summary>
+    public sealed record EventAccessCodeDelayInIssuing : Event
+    {
+        [JsonPropertyName("event_type")]
+        public override string EventType { get; } = "access_code.delay_in_issuing";
+
+        /// <summary>
+        /// Errors associated with the access code.
+        /// </summary>
+        [JsonPropertyName("access_code_errors")]
+        public List<EventAccessCodeDelayInIssuingAccessCodeErrors> AccessCodeErrors { get; init; } =
+            default!;
+
+        /// <summary>
+        /// ID of the affected access code.
+        /// </summary>
+        [JsonPropertyName("access_code_id")]
+        public string AccessCodeId { get; init; } = default!;
+
+        /// <summary>
+        /// Warnings associated with the access code.
+        /// </summary>
+        [JsonPropertyName("access_code_warnings")]
+        public List<EventAccessCodeDelayInIssuingAccessCodeWarnings> AccessCodeWarnings { get; init; } =
+            default!;
+
+        /// <summary>
+        /// Custom metadata of the connected account, present when connected_account_id is provided.
+        /// </summary>
+        [JsonPropertyName("connected_account_custom_metadata")]
+        public object? ConnectedAccountCustomMetadata { get; init; }
+
+        /// <summary>
+        /// Errors associated with the connected account.
+        /// </summary>
+        [JsonPropertyName("connected_account_errors")]
+        public List<EventAccessCodeDelayInIssuingConnectedAccountErrors> ConnectedAccountErrors { get; init; } =
+            default!;
+
+        /// <summary>
+        /// ID of the connected account associated with the affected access code.
+        /// </summary>
+        [JsonPropertyName("connected_account_id")]
+        public string ConnectedAccountId { get; init; } = default!;
+
+        /// <summary>
+        /// Warnings associated with the connected account.
+        /// </summary>
+        [JsonPropertyName("connected_account_warnings")]
+        public List<EventAccessCodeDelayInIssuingConnectedAccountWarnings> ConnectedAccountWarnings { get; init; } =
+            default!;
+
+        /// <summary>
+        /// Custom metadata of the device, present when device_id is provided.
+        /// </summary>
+        [JsonPropertyName("device_custom_metadata")]
+        public object? DeviceCustomMetadata { get; init; }
+
+        /// <summary>
+        /// Errors associated with the device.
+        /// </summary>
+        [JsonPropertyName("device_errors")]
+        public List<EventAccessCodeDelayInIssuingDeviceErrors> DeviceErrors { get; init; } =
+            default!;
+
+        /// <summary>
+        /// ID of the device associated with the affected access code.
+        /// </summary>
+        [JsonPropertyName("device_id")]
+        public string DeviceId { get; init; } = default!;
+
+        /// <summary>
+        /// Warnings associated with the device.
+        /// </summary>
+        [JsonPropertyName("device_warnings")]
+        public List<EventAccessCodeDelayInIssuingDeviceWarnings> DeviceWarnings { get; init; } =
+            default!;
+    }
+
+    public sealed record EventAccessCodeDelayInIssuingAccessCodeErrors
+    {
+        /// <summary>
+        /// Date and time at which Seam created the error.
+        /// </summary>
+        [JsonPropertyName("created_at")]
+        public string CreatedAt { get; init; } = default!;
+
+        /// <summary>
+        /// Unique identifier of the type of error. Enables quick recognition and categorization of the issue.
+        /// </summary>
+        [JsonPropertyName("error_code")]
+        public string ErrorCode { get; init; } = default!;
+
+        /// <summary>
+        /// Detailed description of the error. Provides insights into the issue and potentially how to rectify it.
+        /// </summary>
+        [JsonPropertyName("message")]
+        public string Message { get; init; } = default!;
+    }
+
+    public sealed record EventAccessCodeDelayInIssuingAccessCodeWarnings
+    {
+        /// <summary>
+        /// Date and time at which Seam created the warning.
+        /// </summary>
+        [JsonPropertyName("created_at")]
+        public string CreatedAt { get; init; } = default!;
+
+        /// <summary>
+        /// Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.
+        /// </summary>
+        [JsonPropertyName("message")]
+        public string Message { get; init; } = default!;
+
+        /// <summary>
+        /// Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.
+        /// </summary>
+        [JsonPropertyName("warning_code")]
+        public string WarningCode { get; init; } = default!;
+    }
+
+    public sealed record EventAccessCodeDelayInIssuingConnectedAccountErrors
+    {
+        /// <summary>
+        /// Date and time at which Seam created the error.
+        /// </summary>
+        [JsonPropertyName("created_at")]
+        public string CreatedAt { get; init; } = default!;
+
+        /// <summary>
+        /// Unique identifier of the type of error. Enables quick recognition and categorization of the issue.
+        /// </summary>
+        [JsonPropertyName("error_code")]
+        public string ErrorCode { get; init; } = default!;
+
+        /// <summary>
+        /// Detailed description of the error. Provides insights into the issue and potentially how to rectify it.
+        /// </summary>
+        [JsonPropertyName("message")]
+        public string Message { get; init; } = default!;
+    }
+
+    public sealed record EventAccessCodeDelayInIssuingConnectedAccountWarnings
+    {
+        /// <summary>
+        /// Date and time at which Seam created the warning.
+        /// </summary>
+        [JsonPropertyName("created_at")]
+        public string CreatedAt { get; init; } = default!;
+
+        /// <summary>
+        /// Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.
+        /// </summary>
+        [JsonPropertyName("message")]
+        public string Message { get; init; } = default!;
+
+        /// <summary>
+        /// Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.
+        /// </summary>
+        [JsonPropertyName("warning_code")]
+        public string WarningCode { get; init; } = default!;
+    }
+
+    public sealed record EventAccessCodeDelayInIssuingDeviceErrors
+    {
+        /// <summary>
+        /// Date and time at which Seam created the error.
+        /// </summary>
+        [JsonPropertyName("created_at")]
+        public string CreatedAt { get; init; } = default!;
+
+        /// <summary>
+        /// Unique identifier of the type of error. Enables quick recognition and categorization of the issue.
+        /// </summary>
+        [JsonPropertyName("error_code")]
+        public string ErrorCode { get; init; } = default!;
+
+        /// <summary>
+        /// Detailed description of the error. Provides insights into the issue and potentially how to rectify it.
+        /// </summary>
+        [JsonPropertyName("message")]
+        public string Message { get; init; } = default!;
+    }
+
+    public sealed record EventAccessCodeDelayInIssuingDeviceWarnings
+    {
+        /// <summary>
+        /// Date and time at which Seam created the warning.
+        /// </summary>
+        [JsonPropertyName("created_at")]
+        public string CreatedAt { get; init; } = default!;
+
+        /// <summary>
+        /// Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.
+        /// </summary>
+        [JsonPropertyName("message")]
+        public string Message { get; init; } = default!;
+
+        /// <summary>
+        /// Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.
+        /// </summary>
+        [JsonPropertyName("warning_code")]
+        public string WarningCode { get; init; } = default!;
+    }
+
+    /// <summary>
+    /// Seam was unable to issue this [access code](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes) before its start time, so the recipient may be unable to unlock the device. This usually points to a problem that needs attention, such as an offline or disconnected device. The accompanying `failed_to_issue` error clears automatically if the access code is eventually issued.
+    /// </summary>
+    public sealed record EventAccessCodeFailedToIssue : Event
+    {
+        [JsonPropertyName("event_type")]
+        public override string EventType { get; } = "access_code.failed_to_issue";
+
+        /// <summary>
+        /// Errors associated with the access code.
+        /// </summary>
+        [JsonPropertyName("access_code_errors")]
+        public List<EventAccessCodeFailedToIssueAccessCodeErrors> AccessCodeErrors { get; init; } =
+            default!;
+
+        /// <summary>
+        /// ID of the affected access code.
+        /// </summary>
+        [JsonPropertyName("access_code_id")]
+        public string AccessCodeId { get; init; } = default!;
+
+        /// <summary>
+        /// Warnings associated with the access code.
+        /// </summary>
+        [JsonPropertyName("access_code_warnings")]
+        public List<EventAccessCodeFailedToIssueAccessCodeWarnings> AccessCodeWarnings { get; init; } =
+            default!;
+
+        /// <summary>
+        /// Custom metadata of the connected account, present when connected_account_id is provided.
+        /// </summary>
+        [JsonPropertyName("connected_account_custom_metadata")]
+        public object? ConnectedAccountCustomMetadata { get; init; }
+
+        /// <summary>
+        /// Errors associated with the connected account.
+        /// </summary>
+        [JsonPropertyName("connected_account_errors")]
+        public List<EventAccessCodeFailedToIssueConnectedAccountErrors> ConnectedAccountErrors { get; init; } =
+            default!;
+
+        /// <summary>
+        /// ID of the connected account associated with the affected access code.
+        /// </summary>
+        [JsonPropertyName("connected_account_id")]
+        public string ConnectedAccountId { get; init; } = default!;
+
+        /// <summary>
+        /// Warnings associated with the connected account.
+        /// </summary>
+        [JsonPropertyName("connected_account_warnings")]
+        public List<EventAccessCodeFailedToIssueConnectedAccountWarnings> ConnectedAccountWarnings { get; init; } =
+            default!;
+
+        /// <summary>
+        /// Custom metadata of the device, present when device_id is provided.
+        /// </summary>
+        [JsonPropertyName("device_custom_metadata")]
+        public object? DeviceCustomMetadata { get; init; }
+
+        /// <summary>
+        /// Errors associated with the device.
+        /// </summary>
+        [JsonPropertyName("device_errors")]
+        public List<EventAccessCodeFailedToIssueDeviceErrors> DeviceErrors { get; init; } =
+            default!;
+
+        /// <summary>
+        /// ID of the device associated with the affected access code.
+        /// </summary>
+        [JsonPropertyName("device_id")]
+        public string DeviceId { get; init; } = default!;
+
+        /// <summary>
+        /// Warnings associated with the device.
+        /// </summary>
+        [JsonPropertyName("device_warnings")]
+        public List<EventAccessCodeFailedToIssueDeviceWarnings> DeviceWarnings { get; init; } =
+            default!;
+    }
+
+    public sealed record EventAccessCodeFailedToIssueAccessCodeErrors
+    {
+        /// <summary>
+        /// Date and time at which Seam created the error.
+        /// </summary>
+        [JsonPropertyName("created_at")]
+        public string CreatedAt { get; init; } = default!;
+
+        /// <summary>
+        /// Unique identifier of the type of error. Enables quick recognition and categorization of the issue.
+        /// </summary>
+        [JsonPropertyName("error_code")]
+        public string ErrorCode { get; init; } = default!;
+
+        /// <summary>
+        /// Detailed description of the error. Provides insights into the issue and potentially how to rectify it.
+        /// </summary>
+        [JsonPropertyName("message")]
+        public string Message { get; init; } = default!;
+    }
+
+    public sealed record EventAccessCodeFailedToIssueAccessCodeWarnings
+    {
+        /// <summary>
+        /// Date and time at which Seam created the warning.
+        /// </summary>
+        [JsonPropertyName("created_at")]
+        public string CreatedAt { get; init; } = default!;
+
+        /// <summary>
+        /// Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.
+        /// </summary>
+        [JsonPropertyName("message")]
+        public string Message { get; init; } = default!;
+
+        /// <summary>
+        /// Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.
+        /// </summary>
+        [JsonPropertyName("warning_code")]
+        public string WarningCode { get; init; } = default!;
+    }
+
+    public sealed record EventAccessCodeFailedToIssueConnectedAccountErrors
+    {
+        /// <summary>
+        /// Date and time at which Seam created the error.
+        /// </summary>
+        [JsonPropertyName("created_at")]
+        public string CreatedAt { get; init; } = default!;
+
+        /// <summary>
+        /// Unique identifier of the type of error. Enables quick recognition and categorization of the issue.
+        /// </summary>
+        [JsonPropertyName("error_code")]
+        public string ErrorCode { get; init; } = default!;
+
+        /// <summary>
+        /// Detailed description of the error. Provides insights into the issue and potentially how to rectify it.
+        /// </summary>
+        [JsonPropertyName("message")]
+        public string Message { get; init; } = default!;
+    }
+
+    public sealed record EventAccessCodeFailedToIssueConnectedAccountWarnings
+    {
+        /// <summary>
+        /// Date and time at which Seam created the warning.
+        /// </summary>
+        [JsonPropertyName("created_at")]
+        public string CreatedAt { get; init; } = default!;
+
+        /// <summary>
+        /// Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.
+        /// </summary>
+        [JsonPropertyName("message")]
+        public string Message { get; init; } = default!;
+
+        /// <summary>
+        /// Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.
+        /// </summary>
+        [JsonPropertyName("warning_code")]
+        public string WarningCode { get; init; } = default!;
+    }
+
+    public sealed record EventAccessCodeFailedToIssueDeviceErrors
+    {
+        /// <summary>
+        /// Date and time at which Seam created the error.
+        /// </summary>
+        [JsonPropertyName("created_at")]
+        public string CreatedAt { get; init; } = default!;
+
+        /// <summary>
+        /// Unique identifier of the type of error. Enables quick recognition and categorization of the issue.
+        /// </summary>
+        [JsonPropertyName("error_code")]
+        public string ErrorCode { get; init; } = default!;
+
+        /// <summary>
+        /// Detailed description of the error. Provides insights into the issue and potentially how to rectify it.
+        /// </summary>
+        [JsonPropertyName("message")]
+        public string Message { get; init; } = default!;
+    }
+
+    public sealed record EventAccessCodeFailedToIssueDeviceWarnings
+    {
+        /// <summary>
+        /// Date and time at which Seam created the warning.
+        /// </summary>
+        [JsonPropertyName("created_at")]
+        public string CreatedAt { get; init; } = default!;
+
+        /// <summary>
+        /// Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.
+        /// </summary>
+        [JsonPropertyName("message")]
+        public string Message { get; init; } = default!;
+
+        /// <summary>
+        /// Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.
+        /// </summary>
+        [JsonPropertyName("warning_code")]
+        public string WarningCode { get; init; } = default!;
+    }
+
+    /// <summary>
+    /// Seam was unable to apply this [access code](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes)&apos;s requested update to the device, so the code on the device does not match its requested state. Seam keeps retrying, and the accompanying `failed_to_update` error clears automatically once the update is applied.
+    /// </summary>
+    public sealed record EventAccessCodeFailedToUpdate : Event
+    {
+        [JsonPropertyName("event_type")]
+        public override string EventType { get; } = "access_code.failed_to_update";
+
+        /// <summary>
+        /// Errors associated with the access code.
+        /// </summary>
+        [JsonPropertyName("access_code_errors")]
+        public List<EventAccessCodeFailedToUpdateAccessCodeErrors> AccessCodeErrors { get; init; } =
+            default!;
+
+        /// <summary>
+        /// ID of the affected access code.
+        /// </summary>
+        [JsonPropertyName("access_code_id")]
+        public string AccessCodeId { get; init; } = default!;
+
+        /// <summary>
+        /// Warnings associated with the access code.
+        /// </summary>
+        [JsonPropertyName("access_code_warnings")]
+        public List<EventAccessCodeFailedToUpdateAccessCodeWarnings> AccessCodeWarnings { get; init; } =
+            default!;
+
+        /// <summary>
+        /// Custom metadata of the connected account, present when connected_account_id is provided.
+        /// </summary>
+        [JsonPropertyName("connected_account_custom_metadata")]
+        public object? ConnectedAccountCustomMetadata { get; init; }
+
+        /// <summary>
+        /// Errors associated with the connected account.
+        /// </summary>
+        [JsonPropertyName("connected_account_errors")]
+        public List<EventAccessCodeFailedToUpdateConnectedAccountErrors> ConnectedAccountErrors { get; init; } =
+            default!;
+
+        /// <summary>
+        /// ID of the connected account associated with the affected access code.
+        /// </summary>
+        [JsonPropertyName("connected_account_id")]
+        public string ConnectedAccountId { get; init; } = default!;
+
+        /// <summary>
+        /// Warnings associated with the connected account.
+        /// </summary>
+        [JsonPropertyName("connected_account_warnings")]
+        public List<EventAccessCodeFailedToUpdateConnectedAccountWarnings> ConnectedAccountWarnings { get; init; } =
+            default!;
+
+        /// <summary>
+        /// Custom metadata of the device, present when device_id is provided.
+        /// </summary>
+        [JsonPropertyName("device_custom_metadata")]
+        public object? DeviceCustomMetadata { get; init; }
+
+        /// <summary>
+        /// Errors associated with the device.
+        /// </summary>
+        [JsonPropertyName("device_errors")]
+        public List<EventAccessCodeFailedToUpdateDeviceErrors> DeviceErrors { get; init; } =
+            default!;
+
+        /// <summary>
+        /// ID of the device associated with the affected access code.
+        /// </summary>
+        [JsonPropertyName("device_id")]
+        public string DeviceId { get; init; } = default!;
+
+        /// <summary>
+        /// Warnings associated with the device.
+        /// </summary>
+        [JsonPropertyName("device_warnings")]
+        public List<EventAccessCodeFailedToUpdateDeviceWarnings> DeviceWarnings { get; init; } =
+            default!;
+    }
+
+    public sealed record EventAccessCodeFailedToUpdateAccessCodeErrors
+    {
+        /// <summary>
+        /// Date and time at which Seam created the error.
+        /// </summary>
+        [JsonPropertyName("created_at")]
+        public string CreatedAt { get; init; } = default!;
+
+        /// <summary>
+        /// Unique identifier of the type of error. Enables quick recognition and categorization of the issue.
+        /// </summary>
+        [JsonPropertyName("error_code")]
+        public string ErrorCode { get; init; } = default!;
+
+        /// <summary>
+        /// Detailed description of the error. Provides insights into the issue and potentially how to rectify it.
+        /// </summary>
+        [JsonPropertyName("message")]
+        public string Message { get; init; } = default!;
+    }
+
+    public sealed record EventAccessCodeFailedToUpdateAccessCodeWarnings
+    {
+        /// <summary>
+        /// Date and time at which Seam created the warning.
+        /// </summary>
+        [JsonPropertyName("created_at")]
+        public string CreatedAt { get; init; } = default!;
+
+        /// <summary>
+        /// Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.
+        /// </summary>
+        [JsonPropertyName("message")]
+        public string Message { get; init; } = default!;
+
+        /// <summary>
+        /// Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.
+        /// </summary>
+        [JsonPropertyName("warning_code")]
+        public string WarningCode { get; init; } = default!;
+    }
+
+    public sealed record EventAccessCodeFailedToUpdateConnectedAccountErrors
+    {
+        /// <summary>
+        /// Date and time at which Seam created the error.
+        /// </summary>
+        [JsonPropertyName("created_at")]
+        public string CreatedAt { get; init; } = default!;
+
+        /// <summary>
+        /// Unique identifier of the type of error. Enables quick recognition and categorization of the issue.
+        /// </summary>
+        [JsonPropertyName("error_code")]
+        public string ErrorCode { get; init; } = default!;
+
+        /// <summary>
+        /// Detailed description of the error. Provides insights into the issue and potentially how to rectify it.
+        /// </summary>
+        [JsonPropertyName("message")]
+        public string Message { get; init; } = default!;
+    }
+
+    public sealed record EventAccessCodeFailedToUpdateConnectedAccountWarnings
+    {
+        /// <summary>
+        /// Date and time at which Seam created the warning.
+        /// </summary>
+        [JsonPropertyName("created_at")]
+        public string CreatedAt { get; init; } = default!;
+
+        /// <summary>
+        /// Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.
+        /// </summary>
+        [JsonPropertyName("message")]
+        public string Message { get; init; } = default!;
+
+        /// <summary>
+        /// Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.
+        /// </summary>
+        [JsonPropertyName("warning_code")]
+        public string WarningCode { get; init; } = default!;
+    }
+
+    public sealed record EventAccessCodeFailedToUpdateDeviceErrors
+    {
+        /// <summary>
+        /// Date and time at which Seam created the error.
+        /// </summary>
+        [JsonPropertyName("created_at")]
+        public string CreatedAt { get; init; } = default!;
+
+        /// <summary>
+        /// Unique identifier of the type of error. Enables quick recognition and categorization of the issue.
+        /// </summary>
+        [JsonPropertyName("error_code")]
+        public string ErrorCode { get; init; } = default!;
+
+        /// <summary>
+        /// Detailed description of the error. Provides insights into the issue and potentially how to rectify it.
+        /// </summary>
+        [JsonPropertyName("message")]
+        public string Message { get; init; } = default!;
+    }
+
+    public sealed record EventAccessCodeFailedToUpdateDeviceWarnings
+    {
+        /// <summary>
+        /// Date and time at which Seam created the warning.
+        /// </summary>
+        [JsonPropertyName("created_at")]
+        public string CreatedAt { get; init; } = default!;
+
+        /// <summary>
+        /// Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.
+        /// </summary>
+        [JsonPropertyName("message")]
+        public string Message { get; init; } = default!;
+
+        /// <summary>
+        /// Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.
+        /// </summary>
+        [JsonPropertyName("warning_code")]
+        public string WarningCode { get; init; } = default!;
+    }
+
+    /// <summary>
+    /// Seam was unable to revert changes made outside Seam to an [access code](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes) that does not allow external modifications, so the code on the device does not match its requested state. Seam keeps retrying, and the accompanying `failed_to_revert_external_modifications` error clears automatically once the device matches.
+    /// </summary>
+    public sealed record EventAccessCodeFailedToRevertExternalModifications : Event
+    {
+        [JsonPropertyName("event_type")]
+        public override string EventType { get; } =
+            "access_code.failed_to_revert_external_modifications";
+
+        /// <summary>
+        /// Errors associated with the access code.
+        /// </summary>
+        [JsonPropertyName("access_code_errors")]
+        public List<EventAccessCodeFailedToRevertExternalModificationsAccessCodeErrors> AccessCodeErrors { get; init; } =
+            default!;
+
+        /// <summary>
+        /// ID of the affected access code.
+        /// </summary>
+        [JsonPropertyName("access_code_id")]
+        public string AccessCodeId { get; init; } = default!;
+
+        /// <summary>
+        /// Warnings associated with the access code.
+        /// </summary>
+        [JsonPropertyName("access_code_warnings")]
+        public List<EventAccessCodeFailedToRevertExternalModificationsAccessCodeWarnings> AccessCodeWarnings { get; init; } =
+            default!;
+
+        /// <summary>
+        /// Custom metadata of the connected account, present when connected_account_id is provided.
+        /// </summary>
+        [JsonPropertyName("connected_account_custom_metadata")]
+        public object? ConnectedAccountCustomMetadata { get; init; }
+
+        /// <summary>
+        /// Errors associated with the connected account.
+        /// </summary>
+        [JsonPropertyName("connected_account_errors")]
+        public List<EventAccessCodeFailedToRevertExternalModificationsConnectedAccountErrors> ConnectedAccountErrors { get; init; } =
+            default!;
+
+        /// <summary>
+        /// ID of the connected account associated with the affected access code.
+        /// </summary>
+        [JsonPropertyName("connected_account_id")]
+        public string ConnectedAccountId { get; init; } = default!;
+
+        /// <summary>
+        /// Warnings associated with the connected account.
+        /// </summary>
+        [JsonPropertyName("connected_account_warnings")]
+        public List<EventAccessCodeFailedToRevertExternalModificationsConnectedAccountWarnings> ConnectedAccountWarnings { get; init; } =
+            default!;
+
+        /// <summary>
+        /// Custom metadata of the device, present when device_id is provided.
+        /// </summary>
+        [JsonPropertyName("device_custom_metadata")]
+        public object? DeviceCustomMetadata { get; init; }
+
+        /// <summary>
+        /// Errors associated with the device.
+        /// </summary>
+        [JsonPropertyName("device_errors")]
+        public List<EventAccessCodeFailedToRevertExternalModificationsDeviceErrors> DeviceErrors { get; init; } =
+            default!;
+
+        /// <summary>
+        /// ID of the device associated with the affected access code.
+        /// </summary>
+        [JsonPropertyName("device_id")]
+        public string DeviceId { get; init; } = default!;
+
+        /// <summary>
+        /// Warnings associated with the device.
+        /// </summary>
+        [JsonPropertyName("device_warnings")]
+        public List<EventAccessCodeFailedToRevertExternalModificationsDeviceWarnings> DeviceWarnings { get; init; } =
+            default!;
+
+        /// <summary>
+        /// Indicates whether the access code was deactivated outside Seam. The code is still on the device but was disabled or suspended.
+        /// </summary>
+        [JsonPropertyName("is_access_code_deactivated_externally")]
+        public bool? IsAccessCodeDeactivatedExternally { get; init; }
+
+        /// <summary>
+        /// Indicates whether the access code was removed from the device outside Seam.
+        /// </summary>
+        [JsonPropertyName("is_access_code_deleted_externally")]
+        public bool? IsAccessCodeDeletedExternally { get; init; }
+
+        /// <summary>
+        /// Values Seam set for the properties that were changed outside Seam. These are the values that should be on the device.
+        /// </summary>
+        [JsonPropertyName("modified_from")]
+        public EventAccessCodeFailedToRevertExternalModificationsModifiedFrom? ModifiedFrom { get; init; }
+
+        /// <summary>
+        /// Values found on the device for the properties that were changed outside Seam.
+        /// </summary>
+        [JsonPropertyName("modified_to")]
+        public EventAccessCodeFailedToRevertExternalModificationsModifiedTo? ModifiedTo { get; init; }
+    }
+
+    public sealed record EventAccessCodeFailedToRevertExternalModificationsAccessCodeErrors
+    {
+        /// <summary>
+        /// Date and time at which Seam created the error.
+        /// </summary>
+        [JsonPropertyName("created_at")]
+        public string CreatedAt { get; init; } = default!;
+
+        /// <summary>
+        /// Unique identifier of the type of error. Enables quick recognition and categorization of the issue.
+        /// </summary>
+        [JsonPropertyName("error_code")]
+        public string ErrorCode { get; init; } = default!;
+
+        /// <summary>
+        /// Detailed description of the error. Provides insights into the issue and potentially how to rectify it.
+        /// </summary>
+        [JsonPropertyName("message")]
+        public string Message { get; init; } = default!;
+    }
+
+    public sealed record EventAccessCodeFailedToRevertExternalModificationsAccessCodeWarnings
+    {
+        /// <summary>
+        /// Date and time at which Seam created the warning.
+        /// </summary>
+        [JsonPropertyName("created_at")]
+        public string CreatedAt { get; init; } = default!;
+
+        /// <summary>
+        /// Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.
+        /// </summary>
+        [JsonPropertyName("message")]
+        public string Message { get; init; } = default!;
+
+        /// <summary>
+        /// Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.
+        /// </summary>
+        [JsonPropertyName("warning_code")]
+        public string WarningCode { get; init; } = default!;
+    }
+
+    public sealed record EventAccessCodeFailedToRevertExternalModificationsConnectedAccountErrors
+    {
+        /// <summary>
+        /// Date and time at which Seam created the error.
+        /// </summary>
+        [JsonPropertyName("created_at")]
+        public string CreatedAt { get; init; } = default!;
+
+        /// <summary>
+        /// Unique identifier of the type of error. Enables quick recognition and categorization of the issue.
+        /// </summary>
+        [JsonPropertyName("error_code")]
+        public string ErrorCode { get; init; } = default!;
+
+        /// <summary>
+        /// Detailed description of the error. Provides insights into the issue and potentially how to rectify it.
+        /// </summary>
+        [JsonPropertyName("message")]
+        public string Message { get; init; } = default!;
+    }
+
+    public sealed record EventAccessCodeFailedToRevertExternalModificationsConnectedAccountWarnings
+    {
+        /// <summary>
+        /// Date and time at which Seam created the warning.
+        /// </summary>
+        [JsonPropertyName("created_at")]
+        public string CreatedAt { get; init; } = default!;
+
+        /// <summary>
+        /// Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.
+        /// </summary>
+        [JsonPropertyName("message")]
+        public string Message { get; init; } = default!;
+
+        /// <summary>
+        /// Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.
+        /// </summary>
+        [JsonPropertyName("warning_code")]
+        public string WarningCode { get; init; } = default!;
+    }
+
+    public sealed record EventAccessCodeFailedToRevertExternalModificationsDeviceErrors
+    {
+        /// <summary>
+        /// Date and time at which Seam created the error.
+        /// </summary>
+        [JsonPropertyName("created_at")]
+        public string CreatedAt { get; init; } = default!;
+
+        /// <summary>
+        /// Unique identifier of the type of error. Enables quick recognition and categorization of the issue.
+        /// </summary>
+        [JsonPropertyName("error_code")]
+        public string ErrorCode { get; init; } = default!;
+
+        /// <summary>
+        /// Detailed description of the error. Provides insights into the issue and potentially how to rectify it.
+        /// </summary>
+        [JsonPropertyName("message")]
+        public string Message { get; init; } = default!;
+    }
+
+    public sealed record EventAccessCodeFailedToRevertExternalModificationsDeviceWarnings
+    {
+        /// <summary>
+        /// Date and time at which Seam created the warning.
+        /// </summary>
+        [JsonPropertyName("created_at")]
+        public string CreatedAt { get; init; } = default!;
+
+        /// <summary>
+        /// Detailed description of the warning. Provides insights into the issue and potentially how to rectify it.
+        /// </summary>
+        [JsonPropertyName("message")]
+        public string Message { get; init; } = default!;
+
+        /// <summary>
+        /// Unique identifier of the type of warning. Enables quick recognition and categorization of the issue.
+        /// </summary>
+        [JsonPropertyName("warning_code")]
+        public string WarningCode { get; init; } = default!;
+    }
+
+    public sealed record EventAccessCodeFailedToRevertExternalModificationsModifiedFrom
+    {
+        /// <summary>
+        /// PIN code.
+        /// </summary>
+        [JsonPropertyName("code")]
+        public string? Code { get; init; }
+
+        /// <summary>
+        /// End time.
+        /// </summary>
+        [JsonPropertyName("ends_at")]
+        public string? EndsAt { get; init; }
+
+        /// <summary>
+        /// Start time.
+        /// </summary>
+        [JsonPropertyName("starts_at")]
+        public string? StartsAt { get; init; }
+    }
+
+    public sealed record EventAccessCodeFailedToRevertExternalModificationsModifiedTo
+    {
+        /// <summary>
+        /// PIN code.
+        /// </summary>
+        [JsonPropertyName("code")]
+        public string? Code { get; init; }
+
+        /// <summary>
+        /// End time.
+        /// </summary>
+        [JsonPropertyName("ends_at")]
+        public string? EndsAt { get; init; }
+
+        /// <summary>
+        /// Start time.
+        /// </summary>
+        [JsonPropertyName("starts_at")]
+        public string? StartsAt { get; init; }
     }
 
     /// <summary>
@@ -1530,9 +2498,7 @@ namespace Seam.Models
     /// <summary>
     /// There was an unusually long delay in removing an [access code](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes) from a device.
     /// </summary>
-    [Obsolete(
-        "Seam no longer emits this event. Use `access_code.failed_to_remove_from_device` instead."
-    )]
+    [Obsolete("Seam no longer emits this event. Use `access_code.failed_to_delete` instead.")]
     public sealed record EventAccessCodeDelayInRemovingFromDevice : Event
     {
         [JsonPropertyName("event_type")]
@@ -1740,6 +2706,9 @@ namespace Seam.Models
     /// <summary>
     /// An [access code](https://www.seam.co/docs/low-level-apis/smart-locks/access-codes) failed to be removed from a device.
     /// </summary>
+    [Obsolete(
+        "Stops being emitted when legacy access code lifecycle retirement and the new access code lifecycle are both enabled for the workspace. Use `access_code.failed_to_delete` instead."
+    )]
     public sealed record EventAccessCodeFailedToRemoveFromDevice : Event
     {
         [JsonPropertyName("event_type")]
@@ -7022,6 +7991,142 @@ namespace Seam.Models
     }
 
     /// <summary>
+    /// A heated pool or spa reached its heating set point: heating is on and the water temperature is within 1 °C of the set point or above it. Fires once per heating set point. It fires again only after heating is turned off and on again, or the heating set point changes.
+    /// </summary>
+    public sealed record EventPoolTemperatureReachedSetPoint : Event
+    {
+        [JsonPropertyName("event_type")]
+        public override string EventType { get; } = "pool.temperature_reached_set_point";
+
+        /// <summary>
+        /// Custom metadata of the connected account, present when connected_account_id is provided.
+        /// </summary>
+        [JsonPropertyName("connected_account_custom_metadata")]
+        public object? ConnectedAccountCustomMetadata { get; init; }
+
+        /// <summary>
+        /// ID of the connected account associated with the event.
+        /// </summary>
+        [JsonPropertyName("connected_account_id")]
+        public string ConnectedAccountId { get; init; } = default!;
+
+        /// <summary>
+        /// The customer key associated with the device, if any.
+        /// </summary>
+        [JsonPropertyName("customer_key")]
+        public string? CustomerKey { get; init; }
+
+        /// <summary>
+        /// Desired water temperature, in °C, defined by the heating set point of the affected pool or spa.
+        /// </summary>
+        [JsonPropertyName("desired_temperature_celsius")]
+        public float DesiredTemperatureCelsius { get; init; } = default!;
+
+        /// <summary>
+        /// Desired water temperature, in °F, defined by the heating set point of the affected pool or spa.
+        /// </summary>
+        [JsonPropertyName("desired_temperature_fahrenheit")]
+        public float DesiredTemperatureFahrenheit { get; init; } = default!;
+
+        /// <summary>
+        /// Custom metadata of the device, present when device_id is provided.
+        /// </summary>
+        [JsonPropertyName("device_custom_metadata")]
+        public object? DeviceCustomMetadata { get; init; }
+
+        /// <summary>
+        /// ID of the affected device.
+        /// </summary>
+        [JsonPropertyName("device_id")]
+        public string DeviceId { get; init; } = default!;
+
+        /// <summary>
+        /// Water temperature, in °C, reported by the affected pool or spa.
+        /// </summary>
+        [JsonPropertyName("temperature_celsius")]
+        public float TemperatureCelsius { get; init; } = default!;
+
+        /// <summary>
+        /// Water temperature, in °F, reported by the affected pool or spa.
+        /// </summary>
+        [JsonPropertyName("temperature_fahrenheit")]
+        public float TemperatureFahrenheit { get; init; } = default!;
+    }
+
+    /// <summary>
+    /// The heating mode or heating set point of a pool or spa was changed outside Seam, such as in the manufacturer&apos;s app or at the controller. Changes made through `/pools/heat`, `/pools/turn_off`, or a reservation automation do not emit this event.
+    /// </summary>
+    public sealed record EventPoolManuallyAdjusted : Event
+    {
+        /// <summary>
+        /// New heating mode of the affected pool or spa. Present only if the mode changed.
+        /// </summary>
+        [JsonConverter(typeof(SeamStringEnumConverter))]
+        public enum ControllerModeEnum
+        {
+            [EnumMember(Value = "unrecognized")]
+            Unrecognized = 0,
+
+            [EnumMember(Value = "heat")]
+            Heat = 1,
+
+            [EnumMember(Value = "off")]
+            Off = 2,
+        }
+
+        [JsonPropertyName("event_type")]
+        public override string EventType { get; } = "pool.manually_adjusted";
+
+        /// <summary>
+        /// Custom metadata of the connected account, present when connected_account_id is provided.
+        /// </summary>
+        [JsonPropertyName("connected_account_custom_metadata")]
+        public object? ConnectedAccountCustomMetadata { get; init; }
+
+        /// <summary>
+        /// ID of the connected account associated with the event.
+        /// </summary>
+        [JsonPropertyName("connected_account_id")]
+        public string ConnectedAccountId { get; init; } = default!;
+
+        /// <summary>
+        /// New heating mode of the affected pool or spa. Present only if the mode changed.
+        /// </summary>
+        [JsonPropertyName("controller_mode")]
+        public EventPoolManuallyAdjusted.ControllerModeEnum? ControllerMode { get; init; }
+
+        /// <summary>
+        /// The customer key associated with the device, if any.
+        /// </summary>
+        [JsonPropertyName("customer_key")]
+        public string? CustomerKey { get; init; }
+
+        /// <summary>
+        /// Custom metadata of the device, present when device_id is provided.
+        /// </summary>
+        [JsonPropertyName("device_custom_metadata")]
+        public object? DeviceCustomMetadata { get; init; }
+
+        /// <summary>
+        /// ID of the affected device.
+        /// </summary>
+        [JsonPropertyName("device_id")]
+        public string DeviceId { get; init; } = default!;
+
+        /// <summary>
+        /// New heating set point, in °C, of the affected pool or spa. Present only if the set point changed.
+        /// </summary>
+        [JsonPropertyName("heating_set_point_celsius")]
+        public float? HeatingSetPointCelsius { get; init; }
+
+        /// <summary>
+        /// New heating set point, in °F, of the affected pool or spa. Present only if the set point changed.
+        /// </summary>
+        [JsonPropertyName("heating_set_point_fahrenheit")]
+        public float? HeatingSetPointFahrenheit { get; init; }
+    }
+
+    /// <summary>
     /// The name of a device was changed.
     /// </summary>
     public sealed record EventDeviceNameChanged : Event
@@ -7090,28 +8195,6 @@ namespace Seam.Models
             Package = 3,
         }
 
-        /// <summary>
-        /// deprecated: Use `detected_objects` for new camera activations.
-        /// </summary>
-        [JsonConverter(typeof(SeamStringEnumConverter))]
-        public enum MotionSubTypeEnum
-        {
-            [EnumMember(Value = "unrecognized")]
-            Unrecognized = 0,
-
-            [EnumMember(Value = "human")]
-            Human = 1,
-
-            [EnumMember(Value = "vehicle")]
-            Vehicle = 2,
-
-            [EnumMember(Value = "package")]
-            Package = 3,
-
-            [EnumMember(Value = "other")]
-            Other = 4,
-        }
-
         [JsonPropertyName("event_type")]
         public override string EventType { get; } = "camera.activated";
 
@@ -7168,12 +8251,6 @@ namespace Seam.Models
         /// </summary>
         [JsonPropertyName("media_ids")]
         public List<string>? MediaIds { get; init; }
-
-        /// <summary>
-        /// deprecated: Use `detected_objects` for new camera activations.
-        /// </summary>
-        [JsonPropertyName("motion_sub_type")]
-        public EventCameraActivated.MotionSubTypeEnum? MotionSubType { get; init; }
 
         /// <summary>
         /// URL to a short video clip captured at the time of activation.
