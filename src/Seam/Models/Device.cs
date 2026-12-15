@@ -201,35 +201,59 @@ namespace Seam.Models
             [EnumMember(Value = "nexia_thermostat")]
             NexiaThermostat = 49,
 
+            [EnumMember(Value = "mysa_thermostat")]
+            MysaThermostat = 50,
+
             [EnumMember(Value = "smartthings_thermostat")]
-            SmartthingsThermostat = 50,
+            SmartthingsThermostat = 51,
 
             [EnumMember(Value = "ios_phone")]
-            IosPhone = 51,
+            IosPhone = 52,
 
             [EnumMember(Value = "android_phone")]
-            AndroidPhone = 52,
+            AndroidPhone = 53,
 
             [EnumMember(Value = "ring_camera")]
-            RingCamera = 53,
+            RingCamera = 54,
 
             [EnumMember(Value = "tapo_camera")]
-            TapoCamera = 54,
+            TapoCamera = 55,
 
             [EnumMember(Value = "arlo_camera")]
-            ArloCamera = 55,
+            ArloCamera = 56,
 
             [EnumMember(Value = "reolink_camera")]
-            ReolinkCamera = 56,
+            ReolinkCamera = 57,
+
+            [EnumMember(Value = "hikvision_camera")]
+            HikvisionCamera = 58,
 
             [EnumMember(Value = "unifi_protect_camera")]
-            UnifiProtectCamera = 57,
+            UnifiProtectCamera = 59,
 
             [EnumMember(Value = "sonos_speaker")]
-            SonosSpeaker = 58,
+            SonosSpeaker = 60,
 
             [EnumMember(Value = "alertify_sensor")]
-            AlertifySensor = 59,
+            AlertifySensor = 61,
+
+            [EnumMember(Value = "hayward_pool_controller")]
+            HaywardPoolController = 62,
+
+            [EnumMember(Value = "jandy_pool_controller")]
+            JandyPoolController = 63,
+
+            [EnumMember(Value = "pentair_pool_controller")]
+            PentairPoolController = 64,
+
+            [EnumMember(Value = "hayward_pool")]
+            HaywardPool = 65,
+
+            [EnumMember(Value = "jandy_pool")]
+            JandyPool = 66,
+
+            [EnumMember(Value = "pentair_pool")]
+            PentairPool = 67,
         }
 
         [JsonConverter(typeof(SeamUnionConverter))]
@@ -569,6 +593,7 @@ namespace Seam.Models
             "hub_required_for_additional_capabilities",
             typeof(DeviceWarningsHubRequiredForAdditionalCapabilities)
         )]
+        [SeamUnionVariant("service_mode", typeof(DeviceWarningsServiceMode))]
         [SeamUnionVariant("provider_issue", typeof(DeviceWarningsProviderIssue))]
         [SeamUnionVariant(
             "keynest_unsupported_locker",
@@ -751,6 +776,12 @@ namespace Seam.Models
                 "hub_required_for_additional_capabilities";
         }
 
+        public sealed record DeviceWarningsServiceMode : DeviceWarnings
+        {
+            [JsonPropertyName("warning_code")]
+            public override string WarningCode { get; } = "service_mode";
+        }
+
         public sealed record DeviceWarningsProviderIssue : DeviceWarnings
         {
             [JsonPropertyName("warning_code")]
@@ -846,6 +877,12 @@ namespace Seam.Models
         /// </summary>
         [JsonPropertyName("can_configure_auto_lock")]
         public bool? CanConfigureAutoLock { get; init; }
+
+        /// <summary>
+        /// Indicates whether the device supports controlling its primary target temperature.
+        /// </summary>
+        [JsonPropertyName("can_control_temperature")]
+        public bool? CanControlTemperature { get; init; }
 
         /// <summary>
         /// Indicates whether the thermostat supports cooling.
@@ -975,6 +1012,12 @@ namespace Seam.Models
             default!;
 
         /// <summary>
+        /// IDs of the child devices that belong to this device. Only present when the device has at least one child.
+        /// </summary>
+        [JsonPropertyName("child_device_ids")]
+        public List<string>? ChildDeviceIds { get; init; }
+
+        /// <summary>
         /// Carbon dioxide concentration in parts per million, if the device measures it.
         /// </summary>
         [JsonPropertyName("co2_ppm")]
@@ -1083,6 +1126,18 @@ namespace Seam.Models
         public bool? IsSmokingDetected { get; init; }
 
         /// <summary>
+        /// Indicates whether the device represents spa water rather than pool water. Present only on pool and spa devices.
+        /// </summary>
+        [JsonPropertyName("is_spa")]
+        public bool? IsSpa { get; init; }
+
+        /// <summary>
+        /// Indicates whether the water is circulating. Temperature readings are only live while it is circulating. Omitted if the controller does not report it.
+        /// </summary>
+        [JsonPropertyName("is_water_circulating")]
+        public bool? IsWaterCirculating { get; init; }
+
+        /// <summary>
         /// Location information for the device.
         /// </summary>
         [JsonPropertyName("location")]
@@ -1125,6 +1180,12 @@ namespace Seam.Models
         public float? NoiseLevelNrs { get; init; }
 
         /// <summary>
+        /// ID of the parent device that this device belongs to, such as the pool controller of a pool or spa body of water. Omitted if the device does not have a parent.
+        /// </summary>
+        [JsonPropertyName("parent_device_id")]
+        public string? ParentDeviceId { get; init; }
+
+        /// <summary>
         /// Properties of the device.
         /// </summary>
         [JsonPropertyName("properties")]
@@ -1135,6 +1196,12 @@ namespace Seam.Models
         /// </summary>
         [JsonPropertyName("relative_humidity")]
         public float? RelativeHumidity { get; init; }
+
+        /// <summary>
+        /// Salt level reported by the chlorinator, in parts per million. Omitted if the system has no salt chlorinator.
+        /// </summary>
+        [JsonPropertyName("salt_ppm")]
+        public float? SaltPpm { get; init; }
 
         /// <summary>
         /// IDs of the spaces the device is in.
@@ -1153,6 +1220,12 @@ namespace Seam.Models
         /// </summary>
         [JsonPropertyName("temperature_fahrenheit")]
         public float? TemperatureFahrenheit { get; init; }
+
+        /// <summary>
+        /// Current setting of the device&apos;s primary temperature controller.
+        /// </summary>
+        [JsonPropertyName("temperature_setting")]
+        public DeviceTemperatureSetting? TemperatureSetting { get; init; }
 
         /// <summary>
         /// Array of warnings associated with the device. Each warning object within the array contains two fields: `warning_code` and `message`. `warning_code` is a string that uniquely identifies the type of warning, enabling quick recognition and categorization of the issue. `message` provides a more detailed description of the warning, offering insights into the issue and potentially how to rectify it.
@@ -1597,6 +1670,18 @@ namespace Seam.Models
         public DevicePropertiesGenieMetadata? GenieMetadata { get; init; }
 
         /// <summary>
+        /// Metadata for a Hayward OmniLogic pool controller, pool, or spa.
+        /// </summary>
+        [JsonPropertyName("hayward_omnilogic_metadata")]
+        public DevicePropertiesHaywardOmnilogicMetadata? HaywardOmnilogicMetadata { get; init; }
+
+        /// <summary>
+        /// Metadata for a Hikvision camera.
+        /// </summary>
+        [JsonPropertyName("hikvision_camera_metadata")]
+        public DevicePropertiesHikvisionCameraMetadata? HikvisionCameraMetadata { get; init; }
+
+        /// <summary>
         /// Metadata for a Honeywell Resideo device.
         /// </summary>
         [JsonPropertyName("honeywell_resideo_metadata")]
@@ -1619,6 +1704,12 @@ namespace Seam.Models
         /// </summary>
         [JsonPropertyName("igloohome_metadata")]
         public DevicePropertiesIgloohomeMetadata? IgloohomeMetadata { get; init; }
+
+        /// <summary>
+        /// Metadata for a Jandy iAquaLink pool controller, pool, or spa.
+        /// </summary>
+        [JsonPropertyName("jandy_iaqualink_metadata")]
+        public DevicePropertiesJandyIaqualinkMetadata? JandyIaqualinkMetadata { get; init; }
 
         /// <summary>
         /// Metadata for a KeyNest device.
@@ -1679,6 +1770,12 @@ namespace Seam.Models
         /// </summary>
         [JsonPropertyName("omnitec_metadata")]
         public DevicePropertiesOmnitecMetadata? OmnitecMetadata { get; init; }
+
+        /// <summary>
+        /// Metadata for a Pentair IntelliCenter pool controller, pool, or spa.
+        /// </summary>
+        [JsonPropertyName("pentair_intellicenter_metadata")]
+        public DevicePropertiesPentairIntellicenterMetadata? PentairIntellicenterMetadata { get; init; }
 
         /// <summary>
         /// Metadata for a Reolink camera.
@@ -2745,6 +2842,54 @@ namespace Seam.Models
         public string? DoorName { get; init; }
     }
 
+    public sealed record DevicePropertiesHaywardOmnilogicMetadata
+    {
+        /// <summary>
+        /// Name of the controller, as set in the Hayward OmniLogic app.
+        /// </summary>
+        [JsonPropertyName("backyard_name")]
+        public string? BackyardName { get; init; }
+
+        /// <summary>
+        /// ID of the Hayward OmniLogic controller that the device belongs to.
+        /// </summary>
+        [JsonPropertyName("msp_system_id")]
+        public string? MspSystemId { get; init; }
+
+        /// <summary>
+        /// ID of the pool or spa within its controller. Only present on a pool or spa.
+        /// </summary>
+        [JsonPropertyName("system_id")]
+        public string? SystemId { get; init; }
+
+        /// <summary>
+        /// Name of the pool or spa, as set in the Hayward OmniLogic app. Only present on a pool or spa.
+        /// </summary>
+        [JsonPropertyName("system_name")]
+        public string? SystemName { get; init; }
+    }
+
+    public sealed record DevicePropertiesHikvisionCameraMetadata
+    {
+        /// <summary>
+        /// Device name configured on the camera.
+        /// </summary>
+        [JsonPropertyName("device_name")]
+        public string? DeviceName { get; init; }
+
+        /// <summary>
+        /// Firmware version reported by the camera.
+        /// </summary>
+        [JsonPropertyName("firmware_version")]
+        public string? FirmwareVersion { get; init; }
+
+        /// <summary>
+        /// Model reported by the Hikvision camera.
+        /// </summary>
+        [JsonPropertyName("model")]
+        public string? Model { get; init; }
+    }
+
     public sealed record DevicePropertiesHoneywellResideoMetadata
     {
         /// <summary>
@@ -2845,6 +2990,21 @@ namespace Seam.Models
         /// </summary>
         [JsonPropertyName("keypad_id")]
         public string? KeypadId { get; init; }
+    }
+
+    public sealed record DevicePropertiesJandyIaqualinkMetadata
+    {
+        /// <summary>
+        /// Serial number of the Jandy iAquaLink controller that the device belongs to.
+        /// </summary>
+        [JsonPropertyName("serial_number")]
+        public string? SerialNumber { get; init; }
+
+        /// <summary>
+        /// Name of the device: the controller&apos;s name as set in the Jandy iAquaLink app (or its serial number if none is set), followed by Pool or Spa on a pool or spa.
+        /// </summary>
+        [JsonPropertyName("system_name")]
+        public string? SystemName { get; init; }
     }
 
     public sealed record DevicePropertiesKeynestMetadata
@@ -3383,6 +3543,33 @@ namespace Seam.Models
         /// </summary>
         [JsonPropertyName("timezone_raw_offset_ms")]
         public float? TimezoneRawOffsetMs { get; init; }
+    }
+
+    public sealed record DevicePropertiesPentairIntellicenterMetadata
+    {
+        /// <summary>
+        /// ID of the pool or spa within its installation. Only present on a pool or spa.
+        /// </summary>
+        [JsonPropertyName("body_id")]
+        public string? BodyId { get; init; }
+
+        /// <summary>
+        /// Name of the pool or spa, as set in the Pentair app. Only present on a pool or spa.
+        /// </summary>
+        [JsonPropertyName("body_name")]
+        public string? BodyName { get; init; }
+
+        /// <summary>
+        /// ID of the Pentair IntelliCenter installation that the device belongs to.
+        /// </summary>
+        [JsonPropertyName("installation_id")]
+        public string? InstallationId { get; init; }
+
+        /// <summary>
+        /// Name of the installation, as set in the Pentair app.
+        /// </summary>
+        [JsonPropertyName("installation_name")]
+        public string? InstallationName { get; init; }
     }
 
     public sealed record DevicePropertiesReolinkMetadata
@@ -4859,5 +5046,42 @@ namespace Seam.Models
         /// </summary>
         [JsonPropertyName("wednesday_program_id")]
         public string? WednesdayProgramId { get; init; }
+    }
+
+    public sealed record DeviceTemperatureSetting
+    {
+        /// <summary>
+        /// Operating mode requested from the device&apos;s primary temperature controller.
+        /// </summary>
+        [JsonConverter(typeof(SeamStringEnumConverter))]
+        public enum ControllerModeEnum
+        {
+            [EnumMember(Value = "unrecognized")]
+            Unrecognized = 0,
+
+            [EnumMember(Value = "heat")]
+            Heat = 1,
+
+            [EnumMember(Value = "off")]
+            Off = 2,
+        }
+
+        /// <summary>
+        /// Operating mode requested from the device&apos;s primary temperature controller.
+        /// </summary>
+        [JsonPropertyName("controller_mode")]
+        public DeviceTemperatureSetting.ControllerModeEnum ControllerMode { get; init; } = default!;
+
+        /// <summary>
+        /// Temperature to which the controller should heat, in °C. The controller can retain this value while it is off.
+        /// </summary>
+        [JsonPropertyName("heating_set_point_celsius")]
+        public float? HeatingSetPointCelsius { get; init; }
+
+        /// <summary>
+        /// Temperature to which the controller should heat, in °F. The controller can retain this value while it is off.
+        /// </summary>
+        [JsonPropertyName("heating_set_point_fahrenheit")]
+        public float? HeatingSetPointFahrenheit { get; init; }
     }
 }

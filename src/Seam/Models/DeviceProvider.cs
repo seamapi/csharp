@@ -158,128 +158,134 @@ namespace Seam.Models
             [EnumMember(Value = "american_standard_home")]
             AmericanStandardHome = 46,
 
+            [EnumMember(Value = "mysa")]
+            Mysa = 47,
+
             [EnumMember(Value = "first_alert")]
-            FirstAlert = 47,
+            FirstAlert = 48,
 
             [EnumMember(Value = "latch")]
-            Latch = 48,
+            Latch = 49,
 
             [EnumMember(Value = "akiles")]
-            Akiles = 49,
+            Akiles = 50,
 
             [EnumMember(Value = "assa_abloy_vostio")]
-            AssaAbloyVostio = 50,
+            AssaAbloyVostio = 51,
 
             [EnumMember(Value = "assa_abloy_vostio_credential_service")]
-            AssaAbloyVostioCredentialService = 51,
+            AssaAbloyVostioCredentialService = 52,
 
             [EnumMember(Value = "tado")]
-            Tado = 52,
+            Tado = 53,
 
             [EnumMember(Value = "salto_space")]
-            SaltoSpace = 53,
+            SaltoSpace = 54,
 
             [EnumMember(Value = "sensi")]
-            Sensi = 54,
+            Sensi = 55,
 
             [EnumMember(Value = "sensibo")]
-            Sensibo = 55,
+            Sensibo = 56,
 
             [EnumMember(Value = "cielo")]
-            Cielo = 56,
+            Cielo = 57,
 
             [EnumMember(Value = "keynest")]
-            Keynest = 57,
+            Keynest = 58,
 
             [EnumMember(Value = "korelock")]
-            Korelock = 58,
+            Korelock = 59,
 
             [EnumMember(Value = "keyincode")]
-            Keyincode = 59,
+            Keyincode = 60,
 
             [EnumMember(Value = "dormakaba_ambiance")]
-            DormakabaAmbiance = 60,
+            DormakabaAmbiance = 61,
 
             [EnumMember(Value = "ultraloq")]
-            Ultraloq = 61,
+            Ultraloq = 62,
 
             [EnumMember(Value = "yacan")]
-            Yacan = 62,
+            Yacan = 63,
 
             [EnumMember(Value = "dusaw")]
-            Dusaw = 63,
+            Dusaw = 64,
 
             [EnumMember(Value = "sifely")]
-            Sifely = 64,
+            Sifely = 65,
 
             [EnumMember(Value = "thirty_three_lock")]
-            ThirtyThreeLock = 65,
+            ThirtyThreeLock = 66,
 
             [EnumMember(Value = "ring")]
-            Ring = 66,
+            Ring = 67,
 
             [EnumMember(Value = "tapo")]
-            Tapo = 67,
+            Tapo = 68,
 
             [EnumMember(Value = "arlo")]
-            Arlo = 68,
+            Arlo = 69,
 
             [EnumMember(Value = "reolink")]
-            Reolink = 69,
+            Reolink = 70,
 
             [EnumMember(Value = "unifi_protect")]
-            UnifiProtect = 70,
+            UnifiProtect = 71,
 
             [EnumMember(Value = "yale_connect")]
-            YaleConnect = 71,
+            YaleConnect = 72,
 
             [EnumMember(Value = "alertify")]
-            Alertify = 72,
+            Alertify = 73,
 
             [EnumMember(Value = "ical")]
-            Ical = 73,
+            Ical = 74,
 
             [EnumMember(Value = "lodgify")]
-            Lodgify = 74,
+            Lodgify = 75,
 
             [EnumMember(Value = "hostaway")]
-            Hostaway = 75,
+            Hostaway = 76,
 
             [EnumMember(Value = "guesty")]
-            Guesty = 76,
+            Guesty = 77,
 
             [EnumMember(Value = "acuity_scheduling")]
-            AcuityScheduling = 77,
+            AcuityScheduling = 78,
 
             [EnumMember(Value = "omnitec")]
-            Omnitec = 78,
+            Omnitec = 79,
 
             [EnumMember(Value = "kisi")]
-            Kisi = 79,
+            Kisi = 80,
 
             [EnumMember(Value = "aqara")]
-            Aqara = 80,
+            Aqara = 81,
 
             [EnumMember(Value = "eufy")]
-            Eufy = 81,
+            Eufy = 82,
 
             [EnumMember(Value = "sonos")]
-            Sonos = 82,
+            Sonos = 83,
 
             [EnumMember(Value = "hayward_omnilogic")]
-            HaywardOmnilogic = 83,
+            HaywardOmnilogic = 84,
 
             [EnumMember(Value = "jandy_iaqualink")]
-            JandyIaqualink = 84,
+            JandyIaqualink = 85,
 
             [EnumMember(Value = "pentair_intellicenter")]
-            PentairIntellicenter = 85,
+            PentairIntellicenter = 86,
 
             [EnumMember(Value = "hikvision")]
-            Hikvision = 86,
+            Hikvision = 87,
+
+            [EnumMember(Value = "hikvision_camera")]
+            HikvisionCamera = 88,
 
             [EnumMember(Value = "tuya")]
-            Tuya = 87,
+            Tuya = 89,
         }
 
         /// <summary>
@@ -312,8 +318,11 @@ namespace Seam.Models
             [EnumMember(Value = "cameras")]
             Cameras = 7,
 
+            [EnumMember(Value = "pools")]
+            Pools = 8,
+
             [EnumMember(Value = "connectors")]
-            Connectors = 8,
+            Connectors = 9,
         }
 
         /// <summary>
@@ -327,6 +336,12 @@ namespace Seam.Models
         /// </summary>
         [JsonPropertyName("can_configure_auto_lock")]
         public bool? CanConfigureAutoLock { get; init; }
+
+        /// <summary>
+        /// Indicates whether the device supports controlling its primary target temperature.
+        /// </summary>
+        [JsonPropertyName("can_control_temperature")]
+        public bool? CanControlTemperature { get; init; }
 
         /// <summary>
         /// Indicates whether the thermostat supports cooling.

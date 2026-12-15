@@ -33,6 +33,10 @@ namespace Seam.Models
         "CONVERT_ACCESS_CODE_TO_MANAGED",
         typeof(ActionAttemptConvertAccessCodeToManaged)
     )]
+    [SeamUnionVariant(
+        "SET_TEMPERATURE_CONTROLLER_MODE",
+        typeof(ActionAttemptSetTemperatureControllerMode)
+    )]
     [SeamUnionVariant("SYNC_ACCESS_CODES", typeof(ActionAttemptSyncAccessCodes))]
     [SeamUnionVariant("CREATE_ACCESS_CODE", typeof(ActionAttemptCreateAccessCode))]
     [SeamUnionVariant("DELETE_ACCESS_CODE", typeof(ActionAttemptDeleteAccessCode))]
@@ -2703,6 +2707,56 @@ namespace Seam.Models
 
     public sealed record ActionAttemptConvertAccessCodeToManagedUnrecognized
         : ActionAttemptConvertAccessCodeToManaged,
+            ISeamUnrecognizedVariant
+    {
+        /// <summary>The complete raw JSON of the unrecognized payload.</summary>
+        [JsonIgnore]
+        public JsonElement RawJson { get; set; }
+    }
+
+    /// <summary>
+    /// Setting the temperature controller mode is pending. The controller has not yet reported the requested state back.
+    /// </summary>
+    [JsonConverter(typeof(SeamUnionConverter))]
+    [SeamUnion("status")]
+    [SeamUnionVariant("success", typeof(ActionAttemptSetTemperatureControllerModeSuccess))]
+    [SeamUnionVariant("pending", typeof(ActionAttemptSetTemperatureControllerModePending))]
+    [SeamUnionVariant("error", typeof(ActionAttemptSetTemperatureControllerModeError))]
+    [SeamUnionFallback(typeof(ActionAttemptSetTemperatureControllerModeUnrecognized))]
+    public abstract record ActionAttemptSetTemperatureControllerMode : ActionAttempt
+    {
+        [JsonPropertyName("action_type")]
+        public override string ActionType { get; } = "SET_TEMPERATURE_CONTROLLER_MODE";
+    }
+
+    public sealed record ActionAttemptSetTemperatureControllerModeSuccess
+        : ActionAttemptSetTemperatureControllerMode
+    {
+        /// <summary>
+        /// Result of the action.
+        /// </summary>
+        [JsonPropertyName("result")]
+        public ActionAttemptSetTemperatureControllerModeSuccessResult Result { get; init; } =
+            default!;
+    }
+
+    public sealed record ActionAttemptSetTemperatureControllerModeSuccessResult { }
+
+    public sealed record ActionAttemptSetTemperatureControllerModePending
+        : ActionAttemptSetTemperatureControllerMode { }
+
+    public sealed record ActionAttemptSetTemperatureControllerModeError
+        : ActionAttemptSetTemperatureControllerMode
+    {
+        /// <summary>
+        /// Error associated with the action.
+        /// </summary>
+        [JsonPropertyName("error")]
+        public ActionAttemptError Error { get; init; } = default!;
+    }
+
+    public sealed record ActionAttemptSetTemperatureControllerModeUnrecognized
+        : ActionAttemptSetTemperatureControllerMode,
             ISeamUnrecognizedVariant
     {
         /// <summary>The complete raw JSON of the unrecognized payload.</summary>
