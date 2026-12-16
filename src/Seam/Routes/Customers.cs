@@ -1239,6 +1239,9 @@ namespace Seam.Routes
             /// <summary>
             /// List of provider keys to allow for the connect feature. These providers will be shown when the customer tries to connect an account.
             /// </summary>
+            [Obsolete(
+                "Will be removed. Use `provider_category` to choose which providers the Connect Webview shows."
+            )]
             [JsonPropertyName("accepted_providers")]
             public List<string>? AcceptedProviders { get; init; }
 
@@ -1251,6 +1254,9 @@ namespace Seam.Routes
             /// <summary>
             /// List of provider keys to exclude from the connect feature. These providers will not be shown when the customer tries to connect an account.
             /// </summary>
+            [Obsolete(
+                "Will be removed. Use `provider_category` to choose which providers the Connect Webview shows."
+            )]
             [JsonPropertyName("excluded_providers")]
             public List<string>? ExcludedProviders { get; init; }
         }

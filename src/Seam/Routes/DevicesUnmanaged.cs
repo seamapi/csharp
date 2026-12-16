@@ -246,35 +246,59 @@ namespace Seam.Routes
                 [EnumMember(Value = "nexia_thermostat")]
                 NexiaThermostat = 49,
 
+                [EnumMember(Value = "mysa_thermostat")]
+                MysaThermostat = 50,
+
                 [EnumMember(Value = "smartthings_thermostat")]
-                SmartthingsThermostat = 50,
+                SmartthingsThermostat = 51,
 
                 [EnumMember(Value = "ios_phone")]
-                IosPhone = 51,
+                IosPhone = 52,
 
                 [EnumMember(Value = "android_phone")]
-                AndroidPhone = 52,
+                AndroidPhone = 53,
 
                 [EnumMember(Value = "ring_camera")]
-                RingCamera = 53,
+                RingCamera = 54,
 
                 [EnumMember(Value = "tapo_camera")]
-                TapoCamera = 54,
+                TapoCamera = 55,
 
                 [EnumMember(Value = "arlo_camera")]
-                ArloCamera = 55,
+                ArloCamera = 56,
 
                 [EnumMember(Value = "reolink_camera")]
-                ReolinkCamera = 56,
+                ReolinkCamera = 57,
+
+                [EnumMember(Value = "hikvision_camera")]
+                HikvisionCamera = 58,
 
                 [EnumMember(Value = "unifi_protect_camera")]
-                UnifiProtectCamera = 57,
+                UnifiProtectCamera = 59,
 
                 [EnumMember(Value = "sonos_speaker")]
-                SonosSpeaker = 58,
+                SonosSpeaker = 60,
 
                 [EnumMember(Value = "alertify_sensor")]
-                AlertifySensor = 59,
+                AlertifySensor = 61,
+
+                [EnumMember(Value = "hayward_pool_controller")]
+                HaywardPoolController = 62,
+
+                [EnumMember(Value = "jandy_pool_controller")]
+                JandyPoolController = 63,
+
+                [EnumMember(Value = "pentair_pool_controller")]
+                PentairPoolController = 64,
+
+                [EnumMember(Value = "hayward_pool")]
+                HaywardPool = 65,
+
+                [EnumMember(Value = "jandy_pool")]
+                JandyPool = 66,
+
+                [EnumMember(Value = "pentair_pool")]
+                PentairPool = 67,
             }
 
             /// <summary>
@@ -433,35 +457,59 @@ namespace Seam.Routes
                 [EnumMember(Value = "nexia_thermostat")]
                 NexiaThermostat = 49,
 
+                [EnumMember(Value = "mysa_thermostat")]
+                MysaThermostat = 50,
+
                 [EnumMember(Value = "smartthings_thermostat")]
-                SmartthingsThermostat = 50,
+                SmartthingsThermostat = 51,
 
                 [EnumMember(Value = "ios_phone")]
-                IosPhone = 51,
+                IosPhone = 52,
 
                 [EnumMember(Value = "android_phone")]
-                AndroidPhone = 52,
+                AndroidPhone = 53,
 
                 [EnumMember(Value = "ring_camera")]
-                RingCamera = 53,
+                RingCamera = 54,
 
                 [EnumMember(Value = "tapo_camera")]
-                TapoCamera = 54,
+                TapoCamera = 55,
 
                 [EnumMember(Value = "arlo_camera")]
-                ArloCamera = 55,
+                ArloCamera = 56,
 
                 [EnumMember(Value = "reolink_camera")]
-                ReolinkCamera = 56,
+                ReolinkCamera = 57,
+
+                [EnumMember(Value = "hikvision_camera")]
+                HikvisionCamera = 58,
 
                 [EnumMember(Value = "unifi_protect_camera")]
-                UnifiProtectCamera = 57,
+                UnifiProtectCamera = 59,
 
                 [EnumMember(Value = "sonos_speaker")]
-                SonosSpeaker = 58,
+                SonosSpeaker = 60,
 
                 [EnumMember(Value = "alertify_sensor")]
-                AlertifySensor = 59,
+                AlertifySensor = 61,
+
+                [EnumMember(Value = "hayward_pool_controller")]
+                HaywardPoolController = 62,
+
+                [EnumMember(Value = "jandy_pool_controller")]
+                JandyPoolController = 63,
+
+                [EnumMember(Value = "pentair_pool_controller")]
+                PentairPoolController = 64,
+
+                [EnumMember(Value = "hayward_pool")]
+                HaywardPool = 65,
+
+                [EnumMember(Value = "jandy_pool")]
+                JandyPool = 66,
+
+                [EnumMember(Value = "pentair_pool")]
+                PentairPool = 67,
             }
 
             /// <summary>
@@ -590,110 +638,116 @@ namespace Seam.Routes
                 [EnumMember(Value = "nexia")]
                 Nexia = 39,
 
+                [EnumMember(Value = "mysa")]
+                Mysa = 40,
+
                 [EnumMember(Value = "keynest")]
-                Keynest = 40,
+                Keynest = 41,
 
                 [EnumMember(Value = "korelock")]
-                Korelock = 41,
+                Korelock = 42,
 
                 [EnumMember(Value = "lockly")]
-                Lockly = 42,
+                Lockly = 43,
 
                 [EnumMember(Value = "minut")]
-                Minut = 43,
+                Minut = 44,
 
                 [EnumMember(Value = "cielo")]
-                Cielo = 44,
+                Cielo = 45,
 
                 [EnumMember(Value = "nest")]
-                Nest = 45,
+                Nest = 46,
 
                 [EnumMember(Value = "noiseaware")]
-                Noiseaware = 46,
+                Noiseaware = 47,
 
                 [EnumMember(Value = "sensi")]
-                Sensi = 47,
+                Sensi = 48,
 
                 [EnumMember(Value = "sensibo")]
-                Sensibo = 48,
+                Sensibo = 49,
 
                 [EnumMember(Value = "smartthings")]
-                Smartthings = 49,
+                Smartthings = 50,
 
                 [EnumMember(Value = "tado")]
-                Tado = 50,
+                Tado = 51,
 
                 [EnumMember(Value = "ultraloq")]
-                Ultraloq = 51,
+                Ultraloq = 52,
 
                 [EnumMember(Value = "ring")]
-                Ring = 52,
+                Ring = 53,
 
                 [EnumMember(Value = "tapo")]
-                Tapo = 53,
+                Tapo = 54,
 
                 [EnumMember(Value = "arlo")]
-                Arlo = 54,
+                Arlo = 55,
 
                 [EnumMember(Value = "reolink")]
-                Reolink = 55,
+                Reolink = 56,
 
                 [EnumMember(Value = "unifi_protect")]
-                UnifiProtect = 56,
+                UnifiProtect = 57,
 
                 [EnumMember(Value = "yale_connect")]
-                YaleConnect = 57,
+                YaleConnect = 58,
 
                 [EnumMember(Value = "alertify")]
-                Alertify = 58,
+                Alertify = 59,
 
                 [EnumMember(Value = "ical")]
-                Ical = 59,
+                Ical = 60,
 
                 [EnumMember(Value = "lodgify")]
-                Lodgify = 60,
+                Lodgify = 61,
 
                 [EnumMember(Value = "hostaway")]
-                Hostaway = 61,
+                Hostaway = 62,
 
                 [EnumMember(Value = "guesty")]
-                Guesty = 62,
+                Guesty = 63,
 
                 [EnumMember(Value = "acuity_scheduling")]
-                AcuityScheduling = 63,
+                AcuityScheduling = 64,
 
                 [EnumMember(Value = "omnitec")]
-                Omnitec = 64,
+                Omnitec = 65,
 
                 [EnumMember(Value = "dormakaba_lyazon")]
-                DormakabaLyazon = 65,
+                DormakabaLyazon = 66,
 
                 [EnumMember(Value = "kisi")]
-                Kisi = 66,
+                Kisi = 67,
 
                 [EnumMember(Value = "slack")]
-                Slack = 67,
+                Slack = 68,
 
                 [EnumMember(Value = "yacan")]
-                Yacan = 68,
+                Yacan = 69,
 
                 [EnumMember(Value = "sonos")]
-                Sonos = 69,
+                Sonos = 70,
 
                 [EnumMember(Value = "hayward_omnilogic")]
-                HaywardOmnilogic = 70,
+                HaywardOmnilogic = 71,
 
                 [EnumMember(Value = "jandy_iaqualink")]
-                JandyIaqualink = 71,
+                JandyIaqualink = 72,
 
                 [EnumMember(Value = "pentair_intellicenter")]
-                PentairIntellicenter = 72,
+                PentairIntellicenter = 73,
 
                 [EnumMember(Value = "hikvision")]
-                Hikvision = 73,
+                Hikvision = 74,
+
+                [EnumMember(Value = "hikvision_camera")]
+                HikvisionCamera = 75,
 
                 [EnumMember(Value = "tuya")]
-                Tuya = 74,
+                Tuya = 76,
             }
 
             /// <summary>

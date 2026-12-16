@@ -201,35 +201,59 @@ namespace Seam.Models
             [EnumMember(Value = "nexia_thermostat")]
             NexiaThermostat = 49,
 
+            [EnumMember(Value = "mysa_thermostat")]
+            MysaThermostat = 50,
+
             [EnumMember(Value = "smartthings_thermostat")]
-            SmartthingsThermostat = 50,
+            SmartthingsThermostat = 51,
 
             [EnumMember(Value = "ios_phone")]
-            IosPhone = 51,
+            IosPhone = 52,
 
             [EnumMember(Value = "android_phone")]
-            AndroidPhone = 52,
+            AndroidPhone = 53,
 
             [EnumMember(Value = "ring_camera")]
-            RingCamera = 53,
+            RingCamera = 54,
 
             [EnumMember(Value = "tapo_camera")]
-            TapoCamera = 54,
+            TapoCamera = 55,
 
             [EnumMember(Value = "arlo_camera")]
-            ArloCamera = 55,
+            ArloCamera = 56,
 
             [EnumMember(Value = "reolink_camera")]
-            ReolinkCamera = 56,
+            ReolinkCamera = 57,
+
+            [EnumMember(Value = "hikvision_camera")]
+            HikvisionCamera = 58,
 
             [EnumMember(Value = "unifi_protect_camera")]
-            UnifiProtectCamera = 57,
+            UnifiProtectCamera = 59,
 
             [EnumMember(Value = "sonos_speaker")]
-            SonosSpeaker = 58,
+            SonosSpeaker = 60,
 
             [EnumMember(Value = "alertify_sensor")]
-            AlertifySensor = 59,
+            AlertifySensor = 61,
+
+            [EnumMember(Value = "hayward_pool_controller")]
+            HaywardPoolController = 62,
+
+            [EnumMember(Value = "jandy_pool_controller")]
+            JandyPoolController = 63,
+
+            [EnumMember(Value = "pentair_pool_controller")]
+            PentairPoolController = 64,
+
+            [EnumMember(Value = "hayward_pool")]
+            HaywardPool = 65,
+
+            [EnumMember(Value = "jandy_pool")]
+            JandyPool = 66,
+
+            [EnumMember(Value = "pentair_pool")]
+            PentairPool = 67,
         }
 
         [JsonConverter(typeof(SeamUnionConverter))]
@@ -590,6 +614,7 @@ namespace Seam.Models
             "hub_required_for_additional_capabilities",
             typeof(UnmanagedDeviceWarningsHubRequiredForAdditionalCapabilities)
         )]
+        [SeamUnionVariant("service_mode", typeof(UnmanagedDeviceWarningsServiceMode))]
         [SeamUnionVariant("provider_issue", typeof(UnmanagedDeviceWarningsProviderIssue))]
         [SeamUnionVariant(
             "keynest_unsupported_locker",
@@ -792,6 +817,12 @@ namespace Seam.Models
                 "hub_required_for_additional_capabilities";
         }
 
+        public sealed record UnmanagedDeviceWarningsServiceMode : UnmanagedDeviceWarnings
+        {
+            [JsonPropertyName("warning_code")]
+            public override string WarningCode { get; } = "service_mode";
+        }
+
         public sealed record UnmanagedDeviceWarningsProviderIssue : UnmanagedDeviceWarnings
         {
             [JsonPropertyName("warning_code")]
@@ -888,6 +919,12 @@ namespace Seam.Models
         /// </summary>
         [JsonPropertyName("can_configure_auto_lock")]
         public bool? CanConfigureAutoLock { get; init; }
+
+        /// <summary>
+        /// Indicates whether the device supports controlling its primary target temperature.
+        /// </summary>
+        [JsonPropertyName("can_control_temperature")]
+        public bool? CanControlTemperature { get; init; }
 
         /// <summary>
         /// Indicates whether the thermostat supports cooling.

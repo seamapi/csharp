@@ -653,7 +653,7 @@ namespace Seam.Routes
             public List<string>? DeviceIds { get; init; }
 
             /// <summary>
-            /// Geographic coordinates of the space. Pass null to clear them. Seam keeps this value until the connected PMS reports different coordinates for the space.
+            /// Geographic coordinates of the space. Pass null to clear them. Seam keeps this value until a connector syncs different coordinates for the space.
             /// </summary>
             [JsonPropertyName("geolocation")]
             public Optional<UpdateRequestGeolocation> Geolocation { get; init; }

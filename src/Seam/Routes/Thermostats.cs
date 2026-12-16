@@ -614,8 +614,11 @@ namespace Seam.Routes
                 [EnumMember(Value = "nexia_thermostat")]
                 NexiaThermostat = 9,
 
+                [EnumMember(Value = "mysa_thermostat")]
+                MysaThermostat = 10,
+
                 [EnumMember(Value = "smartthings_thermostat")]
-                SmartthingsThermostat = 10,
+                SmartthingsThermostat = 11,
             }
 
             /// <summary>
@@ -654,8 +657,11 @@ namespace Seam.Routes
                 [EnumMember(Value = "nexia_thermostat")]
                 NexiaThermostat = 9,
 
+                [EnumMember(Value = "mysa_thermostat")]
+                MysaThermostat = 10,
+
                 [EnumMember(Value = "smartthings_thermostat")]
-                SmartthingsThermostat = 10,
+                SmartthingsThermostat = 11,
             }
 
             /// <summary>
@@ -685,23 +691,26 @@ namespace Seam.Routes
                 [EnumMember(Value = "nexia")]
                 Nexia = 6,
 
+                [EnumMember(Value = "mysa")]
+                Mysa = 7,
+
                 [EnumMember(Value = "cielo")]
-                Cielo = 7,
+                Cielo = 8,
 
                 [EnumMember(Value = "nest")]
-                Nest = 8,
+                Nest = 9,
 
                 [EnumMember(Value = "sensi")]
-                Sensi = 9,
+                Sensi = 10,
 
                 [EnumMember(Value = "sensibo")]
-                Sensibo = 10,
+                Sensibo = 11,
 
                 [EnumMember(Value = "smartthings")]
-                Smartthings = 11,
+                Smartthings = 12,
 
                 [EnumMember(Value = "tado")]
-                Tado = 12,
+                Tado = 13,
             }
 
             /// <summary>

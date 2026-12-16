@@ -131,8 +131,8 @@ namespace Seam.Routes
                 [EnumMember(Value = "PUSH_THERMOSTAT_PROGRAMS")]
                 PushThermostatPrograms = 14,
 
-                [EnumMember(Value = "SET_THERMOSTAT_WEEKLY_PROGRAM")]
-                SetThermostatWeeklyProgram = 15,
+                [EnumMember(Value = "REPLACE_THERMOSTAT_WEEKLY_PROGRAM")]
+                ReplaceThermostatWeeklyProgram = 15,
 
                 [EnumMember(Value = "CONFIGURE_AUTO_LOCK")]
                 ConfigureAutoLock = 16,

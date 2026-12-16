@@ -62,7 +62,7 @@ namespace Seam.Routes
             }
 
             /// <summary>
-            /// Accepted device provider keys as an alternative to `provider_category`. Use this parameter to specify accepted providers explicitly. See [Customize the Brands to Display in Your Connect Webviews](https://www.seam.co/docs/core-concepts/connect-webviews/customizing-connect-webviews#customize-the-brands-to-display-in-your-connect-webviews). To list all provider keys, use [`/devices/list_device_providers`](https://www.seam.co/docs/api/devices/list_device_providers) with no filters.
+            /// Accepted device provider keys as an alternative to `provider_category`. Use this parameter to specify accepted providers explicitly. To list all provider keys, use [`/devices/list_device_providers`](https://www.seam.co/docs/api/devices/list_device_providers) with no filters.
             /// </summary>
             [JsonConverter(typeof(SeamStringEnumConverter))]
             public enum AcceptedProvidersEnum
@@ -208,137 +208,143 @@ namespace Seam.Routes
                 [EnumMember(Value = "american_standard_home")]
                 AmericanStandardHome = 46,
 
+                [EnumMember(Value = "mysa")]
+                Mysa = 47,
+
                 [EnumMember(Value = "first_alert")]
-                FirstAlert = 47,
+                FirstAlert = 48,
 
                 [EnumMember(Value = "latch")]
-                Latch = 48,
+                Latch = 49,
 
                 [EnumMember(Value = "akiles")]
-                Akiles = 49,
+                Akiles = 50,
 
                 [EnumMember(Value = "assa_abloy_vostio")]
-                AssaAbloyVostio = 50,
+                AssaAbloyVostio = 51,
 
                 [EnumMember(Value = "assa_abloy_vostio_credential_service")]
-                AssaAbloyVostioCredentialService = 51,
+                AssaAbloyVostioCredentialService = 52,
 
                 [EnumMember(Value = "tado")]
-                Tado = 52,
+                Tado = 53,
 
                 [EnumMember(Value = "salto_space")]
-                SaltoSpace = 53,
+                SaltoSpace = 54,
 
                 [EnumMember(Value = "sensi")]
-                Sensi = 54,
+                Sensi = 55,
 
                 [EnumMember(Value = "sensibo")]
-                Sensibo = 55,
+                Sensibo = 56,
 
                 [EnumMember(Value = "cielo")]
-                Cielo = 56,
+                Cielo = 57,
 
                 [EnumMember(Value = "keynest")]
-                Keynest = 57,
+                Keynest = 58,
 
                 [EnumMember(Value = "korelock")]
-                Korelock = 58,
+                Korelock = 59,
 
                 [EnumMember(Value = "keyincode")]
-                Keyincode = 59,
+                Keyincode = 60,
 
                 [EnumMember(Value = "dormakaba_ambiance")]
-                DormakabaAmbiance = 60,
+                DormakabaAmbiance = 61,
 
                 [EnumMember(Value = "ultraloq")]
-                Ultraloq = 61,
+                Ultraloq = 62,
 
                 [EnumMember(Value = "yacan")]
-                Yacan = 62,
+                Yacan = 63,
 
                 [EnumMember(Value = "dusaw")]
-                Dusaw = 63,
+                Dusaw = 64,
 
                 [EnumMember(Value = "sifely")]
-                Sifely = 64,
+                Sifely = 65,
 
                 [EnumMember(Value = "thirty_three_lock")]
-                ThirtyThreeLock = 65,
+                ThirtyThreeLock = 66,
 
                 [EnumMember(Value = "ring")]
-                Ring = 66,
+                Ring = 67,
 
                 [EnumMember(Value = "tapo")]
-                Tapo = 67,
+                Tapo = 68,
 
                 [EnumMember(Value = "arlo")]
-                Arlo = 68,
+                Arlo = 69,
 
                 [EnumMember(Value = "reolink")]
-                Reolink = 69,
+                Reolink = 70,
 
                 [EnumMember(Value = "unifi_protect")]
-                UnifiProtect = 70,
+                UnifiProtect = 71,
 
                 [EnumMember(Value = "yale_connect")]
-                YaleConnect = 71,
+                YaleConnect = 72,
 
                 [EnumMember(Value = "alertify")]
-                Alertify = 72,
+                Alertify = 73,
 
                 [EnumMember(Value = "ical")]
-                Ical = 73,
+                Ical = 74,
 
                 [EnumMember(Value = "lodgify")]
-                Lodgify = 74,
+                Lodgify = 75,
 
                 [EnumMember(Value = "hostaway")]
-                Hostaway = 75,
+                Hostaway = 76,
 
                 [EnumMember(Value = "guesty")]
-                Guesty = 76,
+                Guesty = 77,
 
                 [EnumMember(Value = "acuity_scheduling")]
-                AcuityScheduling = 77,
+                AcuityScheduling = 78,
 
                 [EnumMember(Value = "omnitec")]
-                Omnitec = 78,
+                Omnitec = 79,
 
                 [EnumMember(Value = "kisi")]
-                Kisi = 79,
+                Kisi = 80,
 
                 [EnumMember(Value = "aqara")]
-                Aqara = 80,
+                Aqara = 81,
 
                 [EnumMember(Value = "eufy")]
-                Eufy = 81,
+                Eufy = 82,
 
                 [EnumMember(Value = "sonos")]
-                Sonos = 82,
+                Sonos = 83,
 
                 [EnumMember(Value = "hayward_omnilogic")]
-                HaywardOmnilogic = 83,
+                HaywardOmnilogic = 84,
 
                 [EnumMember(Value = "jandy_iaqualink")]
-                JandyIaqualink = 84,
+                JandyIaqualink = 85,
 
                 [EnumMember(Value = "pentair_intellicenter")]
-                PentairIntellicenter = 85,
+                PentairIntellicenter = 86,
 
                 [EnumMember(Value = "hikvision")]
-                Hikvision = 86,
+                Hikvision = 87,
+
+                [EnumMember(Value = "hikvision_camera")]
+                HikvisionCamera = 88,
 
                 [EnumMember(Value = "tuya")]
-                Tuya = 87,
+                Tuya = 89,
 
                 [EnumMember(Value = "hid_cm")]
-                HidCm = 88,
+                HidCm = 90,
 
                 [EnumMember(Value = "google_nest")]
-                GoogleNest = 89,
+                GoogleNest = 91,
 
                 [EnumMember(Value = "slack")]
-                Slack = 90,
+                Slack = 92,
             }
 
             /// <summary>
@@ -371,11 +377,14 @@ namespace Seam.Routes
                 [EnumMember(Value = "cameras")]
                 Cameras = 7,
 
+                [EnumMember(Value = "pools")]
+                Pools = 8,
+
                 [EnumMember(Value = "connectors")]
-                Connectors = 8,
+                Connectors = 9,
 
                 [EnumMember(Value = "internal_beta")]
-                InternalBeta = 9,
+                InternalBeta = 10,
             }
 
             /// <summary>
@@ -385,8 +394,11 @@ namespace Seam.Routes
             public List<CreateRequest.AcceptedCapabilitiesEnum>? AcceptedCapabilities { get; init; }
 
             /// <summary>
-            /// Accepted device provider keys as an alternative to `provider_category`. Use this parameter to specify accepted providers explicitly. See [Customize the Brands to Display in Your Connect Webviews](https://www.seam.co/docs/core-concepts/connect-webviews/customizing-connect-webviews#customize-the-brands-to-display-in-your-connect-webviews). To list all provider keys, use [`/devices/list_device_providers`](https://www.seam.co/docs/api/devices/list_device_providers) with no filters.
+            /// Accepted device provider keys as an alternative to `provider_category`. Use this parameter to specify accepted providers explicitly. To list all provider keys, use [`/devices/list_device_providers`](https://www.seam.co/docs/api/devices/list_device_providers) with no filters.
             /// </summary>
+            [Obsolete(
+                "Will be removed. Use `provider_category` to choose which providers the Connect Webview shows."
+            )]
             [JsonPropertyName("accepted_providers")]
             public List<CreateRequest.AcceptedProvidersEnum>? AcceptedProviders { get; init; }
 
@@ -423,6 +435,9 @@ namespace Seam.Routes
             /// <summary>
             /// List of provider keys to exclude from the Connect Webview. These providers will not be shown when the user tries to connect an account.
             /// </summary>
+            [Obsolete(
+                "Will be removed. Use `provider_category` to choose which providers the Connect Webview shows."
+            )]
             [JsonPropertyName("excluded_providers")]
             public List<string>? ExcludedProviders { get; init; }
 
@@ -662,6 +677,61 @@ namespace Seam.Routes
                         cancellationToken
                     )
             );
+        }
+
+        /// <summary>
+        /// Request parameters for Reconnect a Connected Account.
+        /// </summary>
+        public sealed record ReconnectRequest
+        {
+            /// <summary>
+            /// ID of the connected account that you want to reconnect.
+            /// </summary>
+            [JsonPropertyName("connected_account_id")]
+            public required string ConnectedAccountId { get; init; }
+
+            /// <summary>
+            /// Alternative URL that you want to redirect the user to on an error. If you do not set this parameter, the Connect Webview falls back to the `custom_redirect_url`.
+            /// </summary>
+            [JsonPropertyName("custom_redirect_failure_url")]
+            public string? CustomRedirectFailureUrl { get; init; }
+
+            /// <summary>
+            /// URL that you want to redirect the user to after the provider login is complete.
+            /// </summary>
+            [JsonPropertyName("custom_redirect_url")]
+            public string? CustomRedirectUrl { get; init; }
+        }
+
+        public sealed record ReconnectResponse
+        {
+            /// <summary>
+            /// OK
+            /// </summary>
+            [JsonPropertyName("connect_webview")]
+            public ConnectWebview? ConnectWebview { get; init; }
+        }
+
+        /// <summary>
+        /// Creates a new [Connect Webview](https://www.seam.co/docs/core-concepts/connect-webviews) that lets a user sign in again to the provider of an existing [connected account](https://www.seam.co/docs/core-concepts/connected-accounts), for example after the account was disconnected.
+        ///
+        /// The Connect Webview opens directly on the connected account&apos;s provider and is associated with the connected account&apos;s customer. When the user signs in to the same provider account, Seam reconnects the existing connected account instead of creating a new one.
+        /// </summary>
+        public async Task<ConnectWebview> ReconnectAsync(
+            ReconnectRequest request,
+            CancellationToken cancellationToken = default
+        )
+        {
+            var response = await _transport
+                .SendAsync<ReconnectResponse>(
+                    HttpMethod.Post,
+                    "/connect_webviews/reconnect",
+                    request,
+                    "connect_webview",
+                    cancellationToken
+                )
+                .ConfigureAwait(false);
+            return response.Read(r => r.ConnectWebview);
         }
     }
 }

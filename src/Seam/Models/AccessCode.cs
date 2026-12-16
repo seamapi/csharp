@@ -47,7 +47,13 @@ namespace Seam.Models
             "code_constraints_violated",
             typeof(AccessCodeErrorsCodeConstraintsViolated)
         )]
+        [SeamUnionVariant("failed_to_issue", typeof(AccessCodeErrorsFailedToIssue))]
+        [SeamUnionVariant("failed_to_update", typeof(AccessCodeErrorsFailedToUpdate))]
         [SeamUnionVariant("failed_to_delete", typeof(AccessCodeErrorsFailedToDelete))]
+        [SeamUnionVariant(
+            "failed_to_revert_external_modifications",
+            typeof(AccessCodeErrorsFailedToRevertExternalModifications)
+        )]
         [SeamUnionVariant("account_disconnected", typeof(AccessCodeErrorsAccountDisconnected))]
         [SeamUnionVariant(
             "salto_ks_subscription_limit_exceeded",
@@ -302,10 +308,64 @@ namespace Seam.Models
             public bool IsAccessCodeError { get; init; } = default!;
         }
 
+        public sealed record AccessCodeErrorsFailedToIssue : AccessCodeErrors
+        {
+            [JsonPropertyName("error_code")]
+            public override string ErrorCode { get; } = "failed_to_issue";
+
+            /// <summary>
+            /// Date and time at which Seam created the error.
+            /// </summary>
+            [JsonPropertyName("created_at")]
+            public string? CreatedAt { get; init; }
+
+            /// <summary>
+            /// Indicates that this is an access code error.
+            /// </summary>
+            [JsonPropertyName("is_access_code_error")]
+            public bool IsAccessCodeError { get; init; } = default!;
+        }
+
+        public sealed record AccessCodeErrorsFailedToUpdate : AccessCodeErrors
+        {
+            [JsonPropertyName("error_code")]
+            public override string ErrorCode { get; } = "failed_to_update";
+
+            /// <summary>
+            /// Date and time at which Seam created the error.
+            /// </summary>
+            [JsonPropertyName("created_at")]
+            public string? CreatedAt { get; init; }
+
+            /// <summary>
+            /// Indicates that this is an access code error.
+            /// </summary>
+            [JsonPropertyName("is_access_code_error")]
+            public bool IsAccessCodeError { get; init; } = default!;
+        }
+
         public sealed record AccessCodeErrorsFailedToDelete : AccessCodeErrors
         {
             [JsonPropertyName("error_code")]
             public override string ErrorCode { get; } = "failed_to_delete";
+
+            /// <summary>
+            /// Date and time at which Seam created the error.
+            /// </summary>
+            [JsonPropertyName("created_at")]
+            public string? CreatedAt { get; init; }
+
+            /// <summary>
+            /// Indicates that this is an access code error.
+            /// </summary>
+            [JsonPropertyName("is_access_code_error")]
+            public bool IsAccessCodeError { get; init; } = default!;
+        }
+
+        public sealed record AccessCodeErrorsFailedToRevertExternalModifications : AccessCodeErrors
+        {
+            [JsonPropertyName("error_code")]
+            public override string ErrorCode { get; } = "failed_to_revert_external_modifications";
 
             /// <summary>
             /// Date and time at which Seam created the error.
@@ -892,6 +952,7 @@ namespace Seam.Models
             "delay_in_removing_from_device",
             typeof(AccessCodeWarningsDelayInRemovingFromDevice)
         )]
+        [SeamUnionVariant("delay_in_issuing", typeof(AccessCodeWarningsDelayInIssuing))]
         [SeamUnionVariant(
             "third_party_integration_detected",
             typeof(AccessCodeWarningsThirdPartyIntegrationDetected)
@@ -1018,6 +1079,12 @@ namespace Seam.Models
         {
             [JsonPropertyName("warning_code")]
             public override string WarningCode { get; } = "delay_in_removing_from_device";
+        }
+
+        public sealed record AccessCodeWarningsDelayInIssuing : AccessCodeWarnings
+        {
+            [JsonPropertyName("warning_code")]
+            public override string WarningCode { get; } = "delay_in_issuing";
         }
 
         public sealed record AccessCodeWarningsThirdPartyIntegrationDetected : AccessCodeWarnings
@@ -1160,6 +1227,12 @@ namespace Seam.Models
         public bool? IsExternalModificationAllowed { get; init; }
 
         /// <summary>
+        /// Indicates whether the access code has been issued.
+        /// </summary>
+        [JsonPropertyName("is_issued")]
+        public bool IsIssued { get; init; } = default!;
+
+        /// <summary>
         /// Indicates whether Seam manages the access code.
         /// </summary>
         [JsonPropertyName("is_managed")]
@@ -1180,12 +1253,16 @@ namespace Seam.Models
         /// <summary>
         /// Indicates whether the code is set on the device according to a preconfigured schedule.
         /// </summary>
+        [Obsolete("Use `is_issued` instead.")]
         [JsonPropertyName("is_scheduled_on_device")]
         public bool? IsScheduledOnDevice { get; init; }
 
         /// <summary>
         /// Indicates whether the access code is waiting for a code assignment.
         /// </summary>
+        [Obsolete(
+            "Check whether `code` is `null`. Use `pending_mutations` to track outstanding changes."
+        )]
         [JsonPropertyName("is_waiting_for_code_assignment")]
         public bool? IsWaitingForCodeAssignment { get; init; }
 
@@ -1220,7 +1297,7 @@ namespace Seam.Models
             "Use `display_status` to show a person the code's state. To make decisions, read `pending_mutations`, `errors`, `warnings`, `starts_at`, and `ends_at`."
         )]
         [JsonPropertyName("status")]
-        public AccessCode.StatusEnum Status { get; init; } = default!;
+        public AccessCode.StatusEnum? Status { get; init; }
 
         /// <summary>
         /// Type of the access code. `ongoing` access codes are active continuously until deactivated manually. `time_bound` access codes have a specific duration.
