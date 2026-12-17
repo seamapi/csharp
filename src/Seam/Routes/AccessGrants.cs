@@ -124,7 +124,7 @@ namespace Seam.Routes
         public sealed record CreateRequestRequestedAccessMethods
         {
             /// <summary>
-            /// Access method mode. Supported values: `code`, `card`, `mobile_key`, `cloud_key`.
+            /// Access method mode. Supported values: `code`, `card`, `mobile_key`, `cloud_key`, `qr_code`.
             /// </summary>
             [JsonConverter(typeof(SeamStringEnumConverter))]
             public enum ModeEnum
@@ -143,6 +143,9 @@ namespace Seam.Routes
 
                 [EnumMember(Value = "cloud_key")]
                 CloudKey = 4,
+
+                [EnumMember(Value = "qr_code")]
+                QrCode = 5,
             }
 
             /// <summary>
@@ -158,7 +161,7 @@ namespace Seam.Routes
             public int? InstantKeyMaxUseCount { get; init; }
 
             /// <summary>
-            /// Access method mode. Supported values: `code`, `card`, `mobile_key`, `cloud_key`.
+            /// Access method mode. Supported values: `code`, `card`, `mobile_key`, `cloud_key`, `qr_code`.
             /// </summary>
             [JsonPropertyName("mode")]
             public CreateRequestRequestedAccessMethods.ModeEnum? Mode { get; init; }
@@ -608,7 +611,7 @@ namespace Seam.Routes
         public sealed record RequestAccessMethodsRequestRequestedAccessMethods
         {
             /// <summary>
-            /// Access method mode. Supported values: `code`, `card`, `mobile_key`, `cloud_key`.
+            /// Access method mode. Supported values: `code`, `card`, `mobile_key`, `cloud_key`, `qr_code`.
             /// </summary>
             [JsonConverter(typeof(SeamStringEnumConverter))]
             public enum ModeEnum
@@ -627,6 +630,9 @@ namespace Seam.Routes
 
                 [EnumMember(Value = "cloud_key")]
                 CloudKey = 4,
+
+                [EnumMember(Value = "qr_code")]
+                QrCode = 5,
             }
 
             /// <summary>
@@ -642,7 +648,7 @@ namespace Seam.Routes
             public int? InstantKeyMaxUseCount { get; init; }
 
             /// <summary>
-            /// Access method mode. Supported values: `code`, `card`, `mobile_key`, `cloud_key`.
+            /// Access method mode. Supported values: `code`, `card`, `mobile_key`, `cloud_key`, `qr_code`.
             /// </summary>
             [JsonPropertyName("mode")]
             public RequestAccessMethodsRequestRequestedAccessMethods.ModeEnum? Mode { get; init; }

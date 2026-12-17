@@ -558,7 +558,7 @@ namespace Seam.Models
     public sealed record AccessGrantRequestedAccessMethods
     {
         /// <summary>
-        /// Access method mode. Supported values: `code`, `card`, `mobile_key`, `cloud_key`.
+        /// Access method mode. Supported values: `code`, `card`, `mobile_key`, `cloud_key`, `qr_code`.
         /// </summary>
         [JsonConverter(typeof(SeamStringEnumConverter))]
         public enum ModeEnum
@@ -577,6 +577,9 @@ namespace Seam.Models
 
             [EnumMember(Value = "cloud_key")]
             CloudKey = 4,
+
+            [EnumMember(Value = "qr_code")]
+            QrCode = 5,
         }
 
         /// <summary>
@@ -610,7 +613,7 @@ namespace Seam.Models
         public int? InstantKeyMaxUseCount { get; init; }
 
         /// <summary>
-        /// Access method mode. Supported values: `code`, `card`, `mobile_key`, `cloud_key`.
+        /// Access method mode. Supported values: `code`, `card`, `mobile_key`, `cloud_key`, `qr_code`.
         /// </summary>
         [JsonPropertyName("mode")]
         public AccessGrantRequestedAccessMethods.ModeEnum Mode { get; init; } = default!;

@@ -25,6 +25,7 @@ namespace Seam.Routes
         /// <summary>
         /// Request parameters for Get Media.
         /// </summary>
+        [Obsolete("Use `/cameras/get_clip` or `/cameras/get_image` with `event_id` instead.")]
         public sealed record GetRequest
         {
             /// <summary>
@@ -68,6 +69,7 @@ namespace Seam.Routes
         /// <summary>
         /// Returns a specified piece of media, such as a video clip or thumbnail image captured for a camera event, with a short-lived URL from which you can download it. Camera events list their media in `media_ids`. This endpoint is in beta.
         /// </summary>
+        [Obsolete("Use `/cameras/get_clip` or `/cameras/get_image` with `event_id` instead.")]
         public async Task<Seam.Models.Media> GetAsync(
             GetRequest request,
             CancellationToken cancellationToken = default

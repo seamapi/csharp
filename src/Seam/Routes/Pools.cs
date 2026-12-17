@@ -20,7 +20,10 @@ namespace Seam.Routes
         {
             _transport = transport;
             _waitForActionAttemptDefault = waitForActionAttemptDefault;
+            Schedules = new PoolsSchedules(transport, waitForActionAttemptDefault);
         }
+
+        public PoolsSchedules Schedules { get; }
 
         /// <summary>
         /// Request parameters for Heat a Pool or Spa.
