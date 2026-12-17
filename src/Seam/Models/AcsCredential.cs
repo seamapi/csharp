@@ -21,7 +21,7 @@ namespace Seam.Models
     public sealed record AcsCredential
     {
         /// <summary>
-        /// Access method for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). Supported values: `code`, `card`, `mobile_key`, `cloud_key`.
+        /// Access method for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). Supported values: `code`, `card`, `mobile_key`, `cloud_key`, `qr_code`.
         /// </summary>
         [JsonConverter(typeof(SeamStringEnumConverter))]
         public enum AccessMethodEnum
@@ -40,6 +40,9 @@ namespace Seam.Models
 
             [EnumMember(Value = "cloud_key")]
             CloudKey = 4,
+
+            [EnumMember(Value = "qr_code")]
+            QrCode = 5,
         }
 
         /// <summary>
@@ -206,7 +209,7 @@ namespace Seam.Models
         }
 
         /// <summary>
-        /// Access method for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). Supported values: `code`, `card`, `mobile_key`, `cloud_key`.
+        /// Access method for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). Supported values: `code`, `card`, `mobile_key`, `cloud_key`, `qr_code`.
         /// </summary>
         [JsonPropertyName("access_method")]
         public AcsCredential.AccessMethodEnum AccessMethod { get; init; } = default!;

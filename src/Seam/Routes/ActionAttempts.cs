@@ -89,101 +89,107 @@ namespace Seam.Routes
                 [EnumMember(Value = "unrecognized")]
                 Unrecognized = 0,
 
+                [EnumMember(Value = "GET_CAMERA_CLIP")]
+                GetCameraClip = 1,
+
+                [EnumMember(Value = "GET_CAMERA_IMAGE")]
+                GetCameraImage = 2,
+
                 [EnumMember(Value = "LOCK_DOOR")]
-                LockDoor = 1,
+                LockDoor = 3,
 
                 [EnumMember(Value = "UNLOCK_DOOR")]
-                UnlockDoor = 2,
+                UnlockDoor = 4,
 
                 [EnumMember(Value = "SCAN_CREDENTIAL")]
-                ScanCredential = 3,
+                ScanCredential = 5,
 
                 [EnumMember(Value = "ENCODE_CREDENTIAL")]
-                EncodeCredential = 4,
+                EncodeCredential = 6,
 
                 [EnumMember(Value = "SCAN_TO_ASSIGN_CREDENTIAL")]
-                ScanToAssignCredential = 5,
+                ScanToAssignCredential = 7,
 
                 [EnumMember(Value = "ASSIGN_CREDENTIAL")]
-                AssignCredential = 6,
+                AssignCredential = 8,
 
                 [EnumMember(Value = "RESET_SANDBOX_WORKSPACE")]
-                ResetSandboxWorkspace = 7,
+                ResetSandboxWorkspace = 9,
 
                 [EnumMember(Value = "SET_FAN_MODE")]
-                SetFanMode = 8,
+                SetFanMode = 10,
 
                 [EnumMember(Value = "SET_HVAC_MODE")]
-                SetHvacMode = 9,
+                SetHvacMode = 11,
 
                 [EnumMember(Value = "ACTIVATE_CLIMATE_PRESET")]
-                ActivateClimatePreset = 10,
+                ActivateClimatePreset = 12,
 
                 [EnumMember(Value = "ACTIVATE_WEEKLY_PROGRAM")]
-                ActivateWeeklyProgram = 11,
+                ActivateWeeklyProgram = 13,
 
                 [EnumMember(Value = "SIMULATE_KEYPAD_CODE_ENTRY")]
-                SimulateKeypadCodeEntry = 12,
+                SimulateKeypadCodeEntry = 14,
 
                 [EnumMember(Value = "SIMULATE_MANUAL_LOCK_VIA_KEYPAD")]
-                SimulateManualLockViaKeypad = 13,
+                SimulateManualLockViaKeypad = 15,
 
                 [EnumMember(Value = "PUSH_THERMOSTAT_PROGRAMS")]
-                PushThermostatPrograms = 14,
+                PushThermostatPrograms = 16,
 
                 [EnumMember(Value = "REPLACE_THERMOSTAT_WEEKLY_PROGRAM")]
-                ReplaceThermostatWeeklyProgram = 15,
+                ReplaceThermostatWeeklyProgram = 17,
 
                 [EnumMember(Value = "CONFIGURE_AUTO_LOCK")]
-                ConfigureAutoLock = 16,
+                ConfigureAutoLock = 18,
 
                 [EnumMember(Value = "CONVERT_ACCESS_CODE_TO_MANAGED")]
-                ConvertAccessCodeToManaged = 17,
+                ConvertAccessCodeToManaged = 19,
 
                 [EnumMember(Value = "SET_SPEAKER_VOLUME")]
-                SetSpeakerVolume = 18,
+                SetSpeakerVolume = 20,
 
                 [EnumMember(Value = "SET_SPEAKER_MUTE")]
-                SetSpeakerMute = 19,
+                SetSpeakerMute = 21,
 
                 [EnumMember(Value = "PAUSE_SPEAKER_PLAYBACK")]
-                PauseSpeakerPlayback = 20,
+                PauseSpeakerPlayback = 22,
 
                 [EnumMember(Value = "RESUME_SPEAKER_PLAYBACK")]
-                ResumeSpeakerPlayback = 21,
+                ResumeSpeakerPlayback = 23,
 
                 [EnumMember(Value = "PLAY_SPEAKER_CHIME")]
-                PlaySpeakerChime = 22,
+                PlaySpeakerChime = 24,
 
                 [EnumMember(Value = "PLAY_SPEAKER_FAVORITE")]
-                PlaySpeakerFavorite = 23,
+                PlaySpeakerFavorite = 25,
 
                 [EnumMember(Value = "PLAY_SPEAKER_AUDIO_CLIP")]
-                PlaySpeakerAudioClip = 24,
+                PlaySpeakerAudioClip = 26,
 
                 [EnumMember(Value = "SET_TEMPERATURE_CONTROLLER_MODE")]
-                SetTemperatureControllerMode = 25,
+                SetTemperatureControllerMode = 27,
 
                 [EnumMember(Value = "SYNC_ACCESS_CODES")]
-                SyncAccessCodes = 26,
+                SyncAccessCodes = 28,
 
                 [EnumMember(Value = "CREATE_ACCESS_CODE")]
-                CreateAccessCode = 27,
+                CreateAccessCode = 29,
 
                 [EnumMember(Value = "DELETE_ACCESS_CODE")]
-                DeleteAccessCode = 28,
+                DeleteAccessCode = 30,
 
                 [EnumMember(Value = "UPDATE_ACCESS_CODE")]
-                UpdateAccessCode = 29,
+                UpdateAccessCode = 31,
 
                 [EnumMember(Value = "CREATE_NOISE_THRESHOLD")]
-                CreateNoiseThreshold = 30,
+                CreateNoiseThreshold = 32,
 
                 [EnumMember(Value = "DELETE_NOISE_THRESHOLD")]
-                DeleteNoiseThreshold = 31,
+                DeleteNoiseThreshold = 33,
 
                 [EnumMember(Value = "UPDATE_NOISE_THRESHOLD")]
-                UpdateNoiseThreshold = 32,
+                UpdateNoiseThreshold = 34,
             }
 
             /// <summary>

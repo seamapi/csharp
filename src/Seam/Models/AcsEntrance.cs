@@ -199,6 +199,12 @@ namespace Seam.Models
         public bool? CanUnlockWithMobileKey { get; init; }
 
         /// <summary>
+        /// Indicates whether the ACS entrance can be unlocked with QR code credentials.
+        /// </summary>
+        [JsonPropertyName("can_unlock_with_qr_code")]
+        public bool? CanUnlockWithQrCode { get; init; }
+
+        /// <summary>
         /// ID of the [connected account](https://www.seam.co/docs/low-level-apis/access-systems/retrieving-entrance-details) associated with the [entrance](https://www.seam.co/docs/low-level-apis/access-systems/retrieving-entrance-details).
         /// </summary>
         [JsonPropertyName("connected_account_id")]
