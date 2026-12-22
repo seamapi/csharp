@@ -328,8 +328,8 @@ namespace Seam.Routes
                 [EnumMember(Value = "pentair_intellicenter")]
                 PentairIntellicenter = 86,
 
-                [EnumMember(Value = "hikvision")]
-                Hikvision = 87,
+                [EnumMember(Value = "hikvision_terminal")]
+                HikvisionTerminal = 87,
 
                 [EnumMember(Value = "hikvision_camera")]
                 HikvisionCamera = 88,
@@ -343,8 +343,11 @@ namespace Seam.Routes
                 [EnumMember(Value = "google_nest")]
                 GoogleNest = 91,
 
+                [EnumMember(Value = "hikvision")]
+                Hikvision = 92,
+
                 [EnumMember(Value = "slack")]
-                Slack = 92,
+                Slack = 93,
             }
 
             /// <summary>

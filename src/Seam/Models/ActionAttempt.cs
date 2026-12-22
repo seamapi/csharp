@@ -11,12 +11,15 @@ namespace Seam.Models
 {
     [JsonConverter(typeof(SeamUnionConverter))]
     [SeamUnion("action_type")]
+    [SeamUnionVariant("GET_CAMERA_CLIP", typeof(ActionAttemptGetCameraClip))]
+    [SeamUnionVariant("GET_CAMERA_IMAGE", typeof(ActionAttemptGetCameraImage))]
     [SeamUnionVariant("LOCK_DOOR", typeof(ActionAttemptLockDoor))]
     [SeamUnionVariant("UNLOCK_DOOR", typeof(ActionAttemptUnlockDoor))]
     [SeamUnionVariant("SCAN_CREDENTIAL", typeof(ActionAttemptScanCredential))]
     [SeamUnionVariant("ENCODE_CREDENTIAL", typeof(ActionAttemptEncodeCredential))]
     [SeamUnionVariant("SCAN_TO_ASSIGN_CREDENTIAL", typeof(ActionAttemptScanToAssignCredential))]
     [SeamUnionVariant("ASSIGN_CREDENTIAL", typeof(ActionAttemptAssignCredential))]
+    [SeamUnionVariant("GET_QR_CODE", typeof(ActionAttemptGetQrCode))]
     [SeamUnionVariant("RESET_SANDBOX_WORKSPACE", typeof(ActionAttemptResetSandboxWorkspace))]
     [SeamUnionVariant("SET_FAN_MODE", typeof(ActionAttemptSetFanMode))]
     [SeamUnionVariant("SET_HVAC_MODE", typeof(ActionAttemptSetHvacMode))]
@@ -67,6 +70,118 @@ namespace Seam.Models
         /// </summary>
         [JsonPropertyName("status")]
         public ActionAttemptStatus Status { get; init; }
+    }
+
+    [JsonConverter(typeof(SeamUnionConverter))]
+    [SeamUnion("status")]
+    [SeamUnionVariant("success", typeof(ActionAttemptGetCameraClipSuccess))]
+    [SeamUnionVariant("pending", typeof(ActionAttemptGetCameraClipPending))]
+    [SeamUnionVariant("error", typeof(ActionAttemptGetCameraClipError))]
+    [SeamUnionFallback(typeof(ActionAttemptGetCameraClipUnrecognized))]
+    public abstract record ActionAttemptGetCameraClip : ActionAttempt
+    {
+        [JsonPropertyName("action_type")]
+        public override string ActionType { get; } = "GET_CAMERA_CLIP";
+    }
+
+    public sealed record ActionAttemptGetCameraClipSuccess : ActionAttemptGetCameraClip
+    {
+        [JsonPropertyName("result")]
+        public ActionAttemptGetCameraClipSuccessResult Result { get; init; } = default!;
+    }
+
+    public sealed record ActionAttemptGetCameraClipSuccessResult
+    {
+        /// <summary>
+        /// When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown.
+        /// </summary>
+        [JsonPropertyName("expires_at")]
+        public string? ExpiresAt { get; init; }
+
+        /// <summary>
+        /// MIME type of the clip, when known.
+        /// </summary>
+        [JsonPropertyName("mime_type")]
+        public string? MimeType { get; init; }
+
+        /// <summary>
+        /// Short-lived download URL for the clip.
+        /// </summary>
+        [JsonPropertyName("url")]
+        public string Url { get; init; } = default!;
+    }
+
+    public sealed record ActionAttemptGetCameraClipPending : ActionAttemptGetCameraClip { }
+
+    public sealed record ActionAttemptGetCameraClipError : ActionAttemptGetCameraClip
+    {
+        [JsonPropertyName("error")]
+        public ActionAttemptError Error { get; init; } = default!;
+    }
+
+    public sealed record ActionAttemptGetCameraClipUnrecognized
+        : ActionAttemptGetCameraClip,
+            ISeamUnrecognizedVariant
+    {
+        /// <summary>The complete raw JSON of the unrecognized payload.</summary>
+        [JsonIgnore]
+        public JsonElement RawJson { get; set; }
+    }
+
+    [JsonConverter(typeof(SeamUnionConverter))]
+    [SeamUnion("status")]
+    [SeamUnionVariant("success", typeof(ActionAttemptGetCameraImageSuccess))]
+    [SeamUnionVariant("pending", typeof(ActionAttemptGetCameraImagePending))]
+    [SeamUnionVariant("error", typeof(ActionAttemptGetCameraImageError))]
+    [SeamUnionFallback(typeof(ActionAttemptGetCameraImageUnrecognized))]
+    public abstract record ActionAttemptGetCameraImage : ActionAttempt
+    {
+        [JsonPropertyName("action_type")]
+        public override string ActionType { get; } = "GET_CAMERA_IMAGE";
+    }
+
+    public sealed record ActionAttemptGetCameraImageSuccess : ActionAttemptGetCameraImage
+    {
+        [JsonPropertyName("result")]
+        public ActionAttemptGetCameraImageSuccessResult Result { get; init; } = default!;
+    }
+
+    public sealed record ActionAttemptGetCameraImageSuccessResult
+    {
+        /// <summary>
+        /// When the download URL expires. Seam-signed URLs expire after about five minutes. Omitted when the expiry is unknown.
+        /// </summary>
+        [JsonPropertyName("expires_at")]
+        public string? ExpiresAt { get; init; }
+
+        /// <summary>
+        /// MIME type of the image, when known.
+        /// </summary>
+        [JsonPropertyName("mime_type")]
+        public string? MimeType { get; init; }
+
+        /// <summary>
+        /// Short-lived download URL for the image.
+        /// </summary>
+        [JsonPropertyName("url")]
+        public string Url { get; init; } = default!;
+    }
+
+    public sealed record ActionAttemptGetCameraImagePending : ActionAttemptGetCameraImage { }
+
+    public sealed record ActionAttemptGetCameraImageError : ActionAttemptGetCameraImage
+    {
+        [JsonPropertyName("error")]
+        public ActionAttemptError Error { get; init; } = default!;
+    }
+
+    public sealed record ActionAttemptGetCameraImageUnrecognized
+        : ActionAttemptGetCameraImage,
+            ISeamUnrecognizedVariant
+    {
+        /// <summary>The complete raw JSON of the unrecognized payload.</summary>
+        [JsonIgnore]
+        public JsonElement RawJson { get; set; }
     }
 
     /// <summary>
@@ -366,7 +481,7 @@ namespace Seam.Models
     public sealed record ActionAttemptScanCredentialSuccessResultAcsCredentialOnSeam
     {
         /// <summary>
-        /// Access method for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). Supported values: `code`, `card`, `mobile_key`, `cloud_key`.
+        /// Access method for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). Supported values: `code`, `card`, `mobile_key`, `cloud_key`, `qr_code`.
         /// </summary>
         [JsonConverter(typeof(SeamStringEnumConverter))]
         public enum AccessMethodEnum
@@ -385,6 +500,9 @@ namespace Seam.Models
 
             [EnumMember(Value = "cloud_key")]
             CloudKey = 4,
+
+            [EnumMember(Value = "qr_code")]
+            QrCode = 5,
         }
 
         /// <summary>
@@ -440,7 +558,7 @@ namespace Seam.Models
         }
 
         /// <summary>
-        /// Access method for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). Supported values: `code`, `card`, `mobile_key`, `cloud_key`.
+        /// Access method for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). Supported values: `code`, `card`, `mobile_key`, `cloud_key`, `qr_code`.
         /// </summary>
         [JsonPropertyName("access_method")]
         public ActionAttemptScanCredentialSuccessResultAcsCredentialOnSeam.AccessMethodEnum AccessMethod { get; init; } =
@@ -888,7 +1006,7 @@ namespace Seam.Models
     public sealed record ActionAttemptEncodeCredentialSuccessResult
     {
         /// <summary>
-        /// Access method for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). Supported values: `code`, `card`, `mobile_key`, `cloud_key`.
+        /// Access method for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). Supported values: `code`, `card`, `mobile_key`, `cloud_key`, `qr_code`.
         /// </summary>
         [JsonConverter(typeof(SeamStringEnumConverter))]
         public enum AccessMethodEnum
@@ -907,6 +1025,9 @@ namespace Seam.Models
 
             [EnumMember(Value = "cloud_key")]
             CloudKey = 4,
+
+            [EnumMember(Value = "qr_code")]
+            QrCode = 5,
         }
 
         /// <summary>
@@ -962,7 +1083,7 @@ namespace Seam.Models
         }
 
         /// <summary>
-        /// Access method for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). Supported values: `code`, `card`, `mobile_key`, `cloud_key`.
+        /// Access method for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). Supported values: `code`, `card`, `mobile_key`, `cloud_key`, `qr_code`.
         /// </summary>
         [JsonPropertyName("access_method")]
         public ActionAttemptEncodeCredentialSuccessResult.AccessMethodEnum AccessMethod { get; init; } =
@@ -1379,7 +1500,7 @@ namespace Seam.Models
     public sealed record ActionAttemptScanToAssignCredentialSuccessResult
     {
         /// <summary>
-        /// Access method for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). Supported values: `code`, `card`, `mobile_key`, `cloud_key`.
+        /// Access method for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). Supported values: `code`, `card`, `mobile_key`, `cloud_key`, `qr_code`.
         /// </summary>
         [JsonConverter(typeof(SeamStringEnumConverter))]
         public enum AccessMethodEnum
@@ -1398,6 +1519,9 @@ namespace Seam.Models
 
             [EnumMember(Value = "cloud_key")]
             CloudKey = 4,
+
+            [EnumMember(Value = "qr_code")]
+            QrCode = 5,
         }
 
         /// <summary>
@@ -1453,7 +1577,7 @@ namespace Seam.Models
         }
 
         /// <summary>
-        /// Access method for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). Supported values: `code`, `card`, `mobile_key`, `cloud_key`.
+        /// Access method for the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials). Supported values: `code`, `card`, `mobile_key`, `cloud_key`, `qr_code`.
         /// </summary>
         [JsonPropertyName("access_method")]
         public ActionAttemptScanToAssignCredentialSuccessResult.AccessMethodEnum AccessMethod { get; init; } =
@@ -1874,7 +1998,7 @@ namespace Seam.Models
     public sealed record ActionAttemptAssignCredentialSuccessResult
     {
         /// <summary>
-        /// Access method mode. Supported values: `code`, `card`, `mobile_key`, `cloud_key`.
+        /// Access method mode. Supported values: `code`, `card`, `mobile_key`, `cloud_key`, `qr_code`.
         /// </summary>
         [JsonConverter(typeof(SeamStringEnumConverter))]
         public enum ModeEnum
@@ -1893,6 +2017,9 @@ namespace Seam.Models
 
             [EnumMember(Value = "cloud_key")]
             CloudKey = 4,
+
+            [EnumMember(Value = "qr_code")]
+            QrCode = 5,
         }
 
         /// <summary>
@@ -1908,7 +2035,7 @@ namespace Seam.Models
         public string? ClientSessionToken { get; init; }
 
         /// <summary>
-        /// The actual PIN code for code access methods.
+        /// The PIN code for code access methods. Can be null until the access method is first issued. The PIN can change after that, for example when the access method is reissued on a new device, and the `access_method.reissued` event carries the new PIN.
         /// </summary>
         [JsonPropertyName("code")]
         public string? Code { get; init; }
@@ -1987,7 +2114,7 @@ namespace Seam.Models
         public string? IssuedAt { get; init; }
 
         /// <summary>
-        /// Access method mode. Supported values: `code`, `card`, `mobile_key`, `cloud_key`.
+        /// Access method mode. Supported values: `code`, `card`, `mobile_key`, `cloud_key`, `qr_code`.
         /// </summary>
         [JsonPropertyName("mode")]
         public ActionAttemptAssignCredentialSuccessResult.ModeEnum Mode { get; init; } = default!;
@@ -2224,6 +2351,68 @@ namespace Seam.Models
 
     public sealed record ActionAttemptAssignCredentialUnrecognized
         : ActionAttemptAssignCredential,
+            ISeamUnrecognizedVariant
+    {
+        /// <summary>The complete raw JSON of the unrecognized payload.</summary>
+        [JsonIgnore]
+        public JsonElement RawJson { get; set; }
+    }
+
+    /// <summary>
+    /// Getting the QR code of an access method is pending.
+    /// </summary>
+    [JsonConverter(typeof(SeamUnionConverter))]
+    [SeamUnion("status")]
+    [SeamUnionVariant("success", typeof(ActionAttemptGetQrCodeSuccess))]
+    [SeamUnionVariant("pending", typeof(ActionAttemptGetQrCodePending))]
+    [SeamUnionVariant("error", typeof(ActionAttemptGetQrCodeError))]
+    [SeamUnionFallback(typeof(ActionAttemptGetQrCodeUnrecognized))]
+    public abstract record ActionAttemptGetQrCode : ActionAttempt
+    {
+        [JsonPropertyName("action_type")]
+        public override string ActionType { get; } = "GET_QR_CODE";
+    }
+
+    public sealed record ActionAttemptGetQrCodeSuccess : ActionAttemptGetQrCode
+    {
+        /// <summary>
+        /// Result of getting the QR code of an access method.
+        /// </summary>
+        [JsonPropertyName("result")]
+        public ActionAttemptGetQrCodeSuccessResult Result { get; init; } = default!;
+    }
+
+    public sealed record ActionAttemptGetQrCodeSuccessResult
+    {
+        /// <summary>
+        /// ID of the access method that the QR code belongs to.
+        /// </summary>
+        [JsonPropertyName("access_method_id")]
+        public string AccessMethodId { get; init; } = default!;
+
+        /// <summary>
+        /// Date and time at which the QR code stops working. Request a new QR code shortly before then. Omitted when the QR code does not change, in which case you can print or email it.
+        /// </summary>
+        [JsonPropertyName("expires_at")]
+        public string? ExpiresAt { get; init; }
+
+        /// <summary>
+        /// QR code as SVG markup, black on white, with a logo in the middle. Anyone who has it can open the door. Returned when you get the action attempt, for at most 10 minutes after it succeeds. Omitted when you list action attempts.
+        /// </summary>
+        [JsonPropertyName("svg")]
+        public string? Svg { get; init; }
+    }
+
+    public sealed record ActionAttemptGetQrCodePending : ActionAttemptGetQrCode { }
+
+    public sealed record ActionAttemptGetQrCodeError : ActionAttemptGetQrCode
+    {
+        [JsonPropertyName("error")]
+        public ActionAttemptError Error { get; init; } = default!;
+    }
+
+    public sealed record ActionAttemptGetQrCodeUnrecognized
+        : ActionAttemptGetQrCode,
             ISeamUnrecognizedVariant
     {
         /// <summary>The complete raw JSON of the unrecognized payload.</summary>

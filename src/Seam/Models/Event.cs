@@ -3521,7 +3521,7 @@ namespace Seam.Models
     public sealed record EventAccessMethodIssued : Event
     {
         /// <summary>
-        /// Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.
+        /// Mode of the affected access method: `code`, `card`, `mobile_key`, `cloud_key`, or `qr_code`.
         /// </summary>
         [JsonConverter(typeof(SeamStringEnumConverter))]
         public enum ModeEnum
@@ -3540,6 +3540,9 @@ namespace Seam.Models
 
             [EnumMember(Value = "cloud_key")]
             CloudKey = 4,
+
+            [EnumMember(Value = "qr_code")]
+            QrCode = 5,
         }
 
         [JsonPropertyName("event_type")]
@@ -3576,7 +3579,7 @@ namespace Seam.Models
         public bool? IsBackupCode { get; init; }
 
         /// <summary>
-        /// Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.
+        /// Mode of the affected access method: `code`, `card`, `mobile_key`, `cloud_key`, or `qr_code`.
         /// </summary>
         [JsonPropertyName("mode")]
         public EventAccessMethodIssued.ModeEnum? Mode { get; init; }
@@ -3588,7 +3591,7 @@ namespace Seam.Models
     public sealed record EventAccessMethodRevoked : Event
     {
         /// <summary>
-        /// Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.
+        /// Mode of the affected access method: `code`, `card`, `mobile_key`, `cloud_key`, or `qr_code`.
         /// </summary>
         [JsonConverter(typeof(SeamStringEnumConverter))]
         public enum ModeEnum
@@ -3607,6 +3610,9 @@ namespace Seam.Models
 
             [EnumMember(Value = "cloud_key")]
             CloudKey = 4,
+
+            [EnumMember(Value = "qr_code")]
+            QrCode = 5,
         }
 
         [JsonPropertyName("event_type")]
@@ -3631,7 +3637,7 @@ namespace Seam.Models
         public string AccessMethodId { get; init; } = default!;
 
         /// <summary>
-        /// Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.
+        /// Mode of the affected access method: `code`, `card`, `mobile_key`, `cloud_key`, or `qr_code`.
         /// </summary>
         [JsonPropertyName("mode")]
         public EventAccessMethodRevoked.ModeEnum? Mode { get; init; }
@@ -3643,7 +3649,7 @@ namespace Seam.Models
     public sealed record EventAccessMethodCardEncodingRequired : Event
     {
         /// <summary>
-        /// Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.
+        /// Mode of the affected access method: `code`, `card`, `mobile_key`, `cloud_key`, or `qr_code`.
         /// </summary>
         [JsonConverter(typeof(SeamStringEnumConverter))]
         public enum ModeEnum
@@ -3662,6 +3668,9 @@ namespace Seam.Models
 
             [EnumMember(Value = "cloud_key")]
             CloudKey = 4,
+
+            [EnumMember(Value = "qr_code")]
+            QrCode = 5,
         }
 
         [JsonPropertyName("event_type")]
@@ -3686,7 +3695,7 @@ namespace Seam.Models
         public string AccessMethodId { get; init; } = default!;
 
         /// <summary>
-        /// Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.
+        /// Mode of the affected access method: `code`, `card`, `mobile_key`, `cloud_key`, or `qr_code`.
         /// </summary>
         [JsonPropertyName("mode")]
         public EventAccessMethodCardEncodingRequired.ModeEnum? Mode { get; init; }
@@ -3698,7 +3707,7 @@ namespace Seam.Models
     public sealed record EventAccessMethodDeleted : Event
     {
         /// <summary>
-        /// Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.
+        /// Mode of the affected access method: `code`, `card`, `mobile_key`, `cloud_key`, or `qr_code`.
         /// </summary>
         [JsonConverter(typeof(SeamStringEnumConverter))]
         public enum ModeEnum
@@ -3717,6 +3726,9 @@ namespace Seam.Models
 
             [EnumMember(Value = "cloud_key")]
             CloudKey = 4,
+
+            [EnumMember(Value = "qr_code")]
+            QrCode = 5,
         }
 
         [JsonPropertyName("event_type")]
@@ -3747,7 +3759,7 @@ namespace Seam.Models
         public List<string>? FailedToDeleteAccessCodeIds { get; init; }
 
         /// <summary>
-        /// Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.
+        /// Mode of the affected access method: `code`, `card`, `mobile_key`, `cloud_key`, or `qr_code`.
         /// </summary>
         [JsonPropertyName("mode")]
         public EventAccessMethodDeleted.ModeEnum? Mode { get; init; }
@@ -3759,7 +3771,7 @@ namespace Seam.Models
     public sealed record EventAccessMethodReissued : Event
     {
         /// <summary>
-        /// Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.
+        /// Mode of the affected access method: `code`, `card`, `mobile_key`, `cloud_key`, or `qr_code`.
         /// </summary>
         [JsonConverter(typeof(SeamStringEnumConverter))]
         public enum ModeEnum
@@ -3778,6 +3790,9 @@ namespace Seam.Models
 
             [EnumMember(Value = "cloud_key")]
             CloudKey = 4,
+
+            [EnumMember(Value = "qr_code")]
+            QrCode = 5,
         }
 
         [JsonPropertyName("event_type")]
@@ -3814,7 +3829,7 @@ namespace Seam.Models
         public bool? IsBackupCode { get; init; }
 
         /// <summary>
-        /// Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.
+        /// Mode of the affected access method: `code`, `card`, `mobile_key`, `cloud_key`, or `qr_code`.
         /// </summary>
         [JsonPropertyName("mode")]
         public EventAccessMethodReissued.ModeEnum? Mode { get; init; }
@@ -3826,7 +3841,7 @@ namespace Seam.Models
     public sealed record EventAccessMethodCreated : Event
     {
         /// <summary>
-        /// Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.
+        /// Mode of the affected access method: `code`, `card`, `mobile_key`, `cloud_key`, or `qr_code`.
         /// </summary>
         [JsonConverter(typeof(SeamStringEnumConverter))]
         public enum ModeEnum
@@ -3845,6 +3860,9 @@ namespace Seam.Models
 
             [EnumMember(Value = "cloud_key")]
             CloudKey = 4,
+
+            [EnumMember(Value = "qr_code")]
+            QrCode = 5,
         }
 
         [JsonPropertyName("event_type")]
@@ -3869,7 +3887,7 @@ namespace Seam.Models
         public string AccessMethodId { get; init; } = default!;
 
         /// <summary>
-        /// Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.
+        /// Mode of the affected access method: `code`, `card`, `mobile_key`, `cloud_key`, or `qr_code`.
         /// </summary>
         [JsonPropertyName("mode")]
         public EventAccessMethodCreated.ModeEnum? Mode { get; init; }
@@ -3881,7 +3899,7 @@ namespace Seam.Models
     public sealed record EventAccessMethodDelayInIssuing : Event
     {
         /// <summary>
-        /// Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.
+        /// Mode of the affected access method: `code`, `card`, `mobile_key`, `cloud_key`, or `qr_code`.
         /// </summary>
         [JsonConverter(typeof(SeamStringEnumConverter))]
         public enum ModeEnum
@@ -3900,6 +3918,9 @@ namespace Seam.Models
 
             [EnumMember(Value = "cloud_key")]
             CloudKey = 4,
+
+            [EnumMember(Value = "qr_code")]
+            QrCode = 5,
         }
 
         [JsonPropertyName("event_type")]
@@ -3924,7 +3945,7 @@ namespace Seam.Models
         public string AccessMethodId { get; init; } = default!;
 
         /// <summary>
-        /// Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.
+        /// Mode of the affected access method: `code`, `card`, `mobile_key`, `cloud_key`, or `qr_code`.
         /// </summary>
         [JsonPropertyName("mode")]
         public EventAccessMethodDelayInIssuing.ModeEnum? Mode { get; init; }
@@ -3936,7 +3957,7 @@ namespace Seam.Models
     public sealed record EventAccessMethodFailedToIssue : Event
     {
         /// <summary>
-        /// Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.
+        /// Mode of the affected access method: `code`, `card`, `mobile_key`, `cloud_key`, or `qr_code`.
         /// </summary>
         [JsonConverter(typeof(SeamStringEnumConverter))]
         public enum ModeEnum
@@ -3955,6 +3976,9 @@ namespace Seam.Models
 
             [EnumMember(Value = "cloud_key")]
             CloudKey = 4,
+
+            [EnumMember(Value = "qr_code")]
+            QrCode = 5,
         }
 
         [JsonPropertyName("event_type")]
@@ -3979,7 +4003,7 @@ namespace Seam.Models
         public string AccessMethodId { get; init; } = default!;
 
         /// <summary>
-        /// Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.
+        /// Mode of the affected access method: `code`, `card`, `mobile_key`, `cloud_key`, or `qr_code`.
         /// </summary>
         [JsonPropertyName("mode")]
         public EventAccessMethodFailedToIssue.ModeEnum? Mode { get; init; }
@@ -3991,7 +4015,7 @@ namespace Seam.Models
     public sealed record EventAccessMethodFailedToDelete : Event
     {
         /// <summary>
-        /// Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.
+        /// Mode of the affected access method: `code`, `card`, `mobile_key`, `cloud_key`, or `qr_code`.
         /// </summary>
         [JsonConverter(typeof(SeamStringEnumConverter))]
         public enum ModeEnum
@@ -4010,6 +4034,9 @@ namespace Seam.Models
 
             [EnumMember(Value = "cloud_key")]
             CloudKey = 4,
+
+            [EnumMember(Value = "qr_code")]
+            QrCode = 5,
         }
 
         [JsonPropertyName("event_type")]
@@ -4034,7 +4061,7 @@ namespace Seam.Models
         public string AccessMethodId { get; init; } = default!;
 
         /// <summary>
-        /// Mode of the affected access method: `code`, `card`, `mobile_key`, or `cloud_key`.
+        /// Mode of the affected access method: `code`, `card`, `mobile_key`, `cloud_key`, or `qr_code`.
         /// </summary>
         [JsonPropertyName("mode")]
         public EventAccessMethodFailedToDelete.ModeEnum? Mode { get; init; }
@@ -8199,6 +8226,18 @@ namespace Seam.Models
         public override string EventType { get; } = "camera.activated";
 
         /// <summary>
+        /// Whether a video clip was expected to be retrievable when the event occurred. False when clips are normally supported but known to be unavailable; omitted when unsupported or not expected.
+        /// </summary>
+        [JsonPropertyName("can_get_clip")]
+        public bool? CanGetClip { get; init; }
+
+        /// <summary>
+        /// Whether a representative still image was expected to be retrievable when the event occurred. False when images are normally supported but known to be unavailable; omitted when unsupported or not expected.
+        /// </summary>
+        [JsonPropertyName("can_get_image")]
+        public bool? CanGetImage { get; init; }
+
+        /// <summary>
         /// Custom metadata of the connected account, present when connected_account_id is provided.
         /// </summary>
         [JsonPropertyName("connected_account_custom_metadata")]
@@ -8237,6 +8276,7 @@ namespace Seam.Models
         /// <summary>
         /// URL to a thumbnail image captured at the time of activation.
         /// </summary>
+        [Obsolete("Use `/cameras/get_image` with `event_id` instead.")]
         [JsonPropertyName("image_url")]
         public string? ImageUrl { get; init; }
 
@@ -8249,12 +8289,14 @@ namespace Seam.Models
         /// <summary>
         /// IDs of the media, such as a video clip and a thumbnail image, captured for this activation. Use `/media/get` to retrieve each one.
         /// </summary>
+        [Obsolete("Use `/cameras/get_image` or `/cameras/get_clip` with `event_id` instead.")]
         [JsonPropertyName("media_ids")]
         public List<string>? MediaIds { get; init; }
 
         /// <summary>
         /// URL to a short video clip captured at the time of activation.
         /// </summary>
+        [Obsolete("Use `/cameras/get_clip` with `event_id` instead.")]
         [JsonPropertyName("video_url")]
         public string? VideoUrl { get; init; }
     }
@@ -8266,6 +8308,18 @@ namespace Seam.Models
     {
         [JsonPropertyName("event_type")]
         public override string EventType { get; } = "device.doorbell_rang";
+
+        /// <summary>
+        /// Whether a video clip was expected to be retrievable when the event occurred. False when clips are normally supported but known to be unavailable; omitted when unsupported or not expected.
+        /// </summary>
+        [JsonPropertyName("can_get_clip")]
+        public bool? CanGetClip { get; init; }
+
+        /// <summary>
+        /// Whether a representative still image was expected to be retrievable when the event occurred. False when images are normally supported but known to be unavailable; omitted when unsupported or not expected.
+        /// </summary>
+        [JsonPropertyName("can_get_image")]
+        public bool? CanGetImage { get; init; }
 
         /// <summary>
         /// Custom metadata of the connected account, present when connected_account_id is provided.
@@ -8300,18 +8354,21 @@ namespace Seam.Models
         /// <summary>
         /// URL to a thumbnail image captured at the time the doorbell was pressed.
         /// </summary>
+        [Obsolete("Use `/cameras/get_image` with `event_id` instead.")]
         [JsonPropertyName("image_url")]
         public string? ImageUrl { get; init; }
 
         /// <summary>
         /// IDs of the media, such as a video clip and a thumbnail image, captured when the doorbell was pressed. Use `/media/get` to retrieve each one.
         /// </summary>
+        [Obsolete("Use `/cameras/get_image` or `/cameras/get_clip` with `event_id` instead.")]
         [JsonPropertyName("media_ids")]
         public List<string>? MediaIds { get; init; }
 
         /// <summary>
         /// URL to a short video clip captured at the time the doorbell was pressed.
         /// </summary>
+        [Obsolete("Use `/cameras/get_clip` with `event_id` instead.")]
         [JsonPropertyName("video_url")]
         public string? VideoUrl { get; init; }
     }

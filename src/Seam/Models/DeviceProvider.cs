@@ -278,8 +278,8 @@ namespace Seam.Models
             [EnumMember(Value = "pentair_intellicenter")]
             PentairIntellicenter = 86,
 
-            [EnumMember(Value = "hikvision")]
-            Hikvision = 87,
+            [EnumMember(Value = "hikvision_terminal")]
+            HikvisionTerminal = 87,
 
             [EnumMember(Value = "hikvision_camera")]
             HikvisionCamera = 88,
