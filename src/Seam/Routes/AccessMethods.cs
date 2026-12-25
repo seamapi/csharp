@@ -234,6 +234,56 @@ namespace Seam.Routes
         }
 
         /// <summary>
+        /// Request parameters for Get the QR Code of an Access Method.
+        /// </summary>
+        public sealed record GetQrCodeRequest
+        {
+            /// <summary>
+            /// ID of the `qr_code` access method whose QR code to get.
+            /// </summary>
+            [JsonPropertyName("access_method_id")]
+            public required string AccessMethodId { get; init; }
+        }
+
+        public sealed record GetQrCodeResponse
+        {
+            /// <summary>
+            /// OK
+            /// </summary>
+            [JsonPropertyName("action_attempt")]
+            public ActionAttempt? ActionAttempt { get; init; }
+        }
+
+        /// <summary>
+        /// Gets the current QR code of a specified `qr_code` access method. Returns an [action attempt](https://www.seam.co/docs/core-concepts/action-attempts) whose result contains the QR code as an SVG image.
+        /// </summary>
+        public async Task<ActionAttempt> GetQrCodeAsync(
+            GetQrCodeRequest request,
+            ActionAttemptWait? waitForActionAttempt = null,
+            CancellationToken cancellationToken = default
+        )
+        {
+            var response = await _transport
+                .SendAsync<GetQrCodeResponse>(
+                    HttpMethod.Post,
+                    "/access_methods/get_qr_code",
+                    request,
+                    "action_attempt",
+                    cancellationToken
+                )
+                .ConfigureAwait(false);
+            var actionAttempt = response.Read(r => r.ActionAttempt);
+            return await ActionAttemptResolver
+                .ResolveAsync(
+                    actionAttempt,
+                    _transport,
+                    waitForActionAttempt ?? _waitForActionAttemptDefault,
+                    cancellationToken
+                )
+                .ConfigureAwait(false);
+        }
+
+        /// <summary>
         /// Request parameters for Get related Access Method resources.
         /// </summary>
         public sealed record GetRelatedRequest

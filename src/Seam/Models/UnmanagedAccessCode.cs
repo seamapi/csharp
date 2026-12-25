@@ -774,10 +774,6 @@ namespace Seam.Models
             typeof(UnmanagedAccessCodeWarningsTimeFrameAdjustedForUnknownTimeZone)
         )]
         [SeamUnionVariant(
-            "external_modification_in_effect",
-            typeof(UnmanagedAccessCodeWarningsExternalModificationInEffect)
-        )]
-        [SeamUnionVariant(
             "delay_in_setting_on_device",
             typeof(UnmanagedAccessCodeWarningsDelayInSettingOnDevice)
         )]
@@ -843,65 +839,6 @@ namespace Seam.Models
             [JsonPropertyName("warning_code")]
             public override string WarningCode { get; } =
                 "time_frame_adjusted_for_unknown_time_zone";
-        }
-
-        public sealed record UnmanagedAccessCodeWarningsExternalModificationInEffect
-            : UnmanagedAccessCodeWarnings
-        {
-            /// <summary>
-            /// Indicates the type of external modification. `modified` means the code&apos;s PIN or schedule was changed. `removed` means the code was deleted from the device. `deactivated` means the code is still on the device but was disabled or suspended.
-            /// </summary>
-            [JsonConverter(typeof(SeamStringEnumConverter))]
-            public enum ChangeTypeEnum
-            {
-                [EnumMember(Value = "unrecognized")]
-                Unrecognized = 0,
-
-                [EnumMember(Value = "modified")]
-                Modified = 1,
-
-                [EnumMember(Value = "removed")]
-                Removed = 2,
-
-                [EnumMember(Value = "deactivated")]
-                Deactivated = 3,
-            }
-
-            [JsonPropertyName("warning_code")]
-            public override string WarningCode { get; } = "external_modification_in_effect";
-
-            /// <summary>
-            /// Indicates the type of external modification. `modified` means the code&apos;s PIN or schedule was changed. `removed` means the code was deleted from the device. `deactivated` means the code is still on the device but was disabled or suspended.
-            /// </summary>
-            [JsonPropertyName("change_type")]
-            public UnmanagedAccessCodeWarningsExternalModificationInEffect.ChangeTypeEnum? ChangeType { get; init; }
-
-            /// <summary>
-            /// List of fields that were changed externally, with their previous and new values.
-            /// </summary>
-            [JsonPropertyName("modified_fields")]
-            public List<UnmanagedAccessCodeWarningsExternalModificationInEffectModifiedFields>? ModifiedFields { get; init; }
-        }
-
-        public sealed record UnmanagedAccessCodeWarningsExternalModificationInEffectModifiedFields
-        {
-            /// <summary>
-            /// The name of the field that was changed (e.g. `code`, `starts_at`, `ends_at`).
-            /// </summary>
-            [JsonPropertyName("field")]
-            public string Field { get; init; } = default!;
-
-            /// <summary>
-            /// The previous value of the field.
-            /// </summary>
-            [JsonPropertyName("from")]
-            public string? From { get; init; }
-
-            /// <summary>
-            /// The new value of the field.
-            /// </summary>
-            [JsonPropertyName("to")]
-            public string? To { get; init; }
         }
 
         public sealed record UnmanagedAccessCodeWarningsDelayInSettingOnDevice

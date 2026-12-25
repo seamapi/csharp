@@ -119,6 +119,8 @@ namespace Seam.Routes
         /// Camera live view is in public beta and enabled by default in production and sandbox workspaces. Authenticate with the client session token used to create the live view session.
         ///
         /// Returns a 422 error when the camera&apos;s media settings prevent browser playback. Retrying does not help until the camera&apos;s settings change. The error type is `camera_has_no_supported_video_codec` when the camera has no H.264 video stream, or `camera_audio_codec_unsupported` when you requested audio and the camera&apos;s audio codec cannot be played in a browser. In the second case, you can create a new live view session without audio.
+        ///
+        /// Also returns a 422 error with the type `camera_stream_login_rejected` when the camera rejects the username and password for its video stream. The camera may be temporarily blocking logins after failed attempts, or its RTSP authentication settings or stream password may need to be updated.
         /// </summary>
         public async Task<CameraLiveViewAnswer> OfferAsync(
             OfferRequest request,

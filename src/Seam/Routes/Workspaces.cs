@@ -305,6 +305,12 @@ namespace Seam.Routes
             }
 
             /// <summary>
+            /// URL of the inviter logo for [Connect Webviews](https://www.seam.co/docs/core-concepts/connect-webviews) in the workspace. Pass `null` to remove it. See also [Customize the Look and Feel of Your Connect Webviews](https://www.seam.co/docs/core-concepts/connect-webviews/customizing-connect-webviews#customize-the-look-and-feel-of-your-connect-webviews).
+            /// </summary>
+            [JsonPropertyName("inviter_logo_url")]
+            public Optional<string> InviterLogoUrl { get; init; }
+
+            /// <summary>
             /// Logo shape for [Connect Webviews](https://www.seam.co/docs/core-concepts/connect-webviews) in the workspace. See also [Customize the Look and Feel of Your Connect Webviews](https://www.seam.co/docs/core-concepts/connect-webviews/customizing-connect-webviews#customize-the-look-and-feel-of-your-connect-webviews).
             /// </summary>
             [JsonPropertyName("logo_shape")]

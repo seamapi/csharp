@@ -24,5 +24,105 @@ namespace Seam.Routes
         }
 
         public CamerasLiveViews LiveViews { get; }
+
+        /// <summary>
+        /// Request parameters for Get a Camera Clip.
+        /// </summary>
+        public sealed record GetClipRequest
+        {
+            /// <summary>
+            /// ID of the camera event whose clip you want to retrieve.
+            /// </summary>
+            [JsonPropertyName("event_id")]
+            public required string EventId { get; init; }
+        }
+
+        public sealed record GetClipResponse
+        {
+            /// <summary>
+            /// OK
+            /// </summary>
+            [JsonPropertyName("action_attempt")]
+            public ActionAttempt? ActionAttempt { get; init; }
+        }
+
+        /// <summary>
+        /// Retrieves a short video clip captured for a camera event. Use the returned action attempt to track provider-hosted media retrieval.
+        /// </summary>
+        public async Task<ActionAttempt> GetClipAsync(
+            GetClipRequest request,
+            ActionAttemptWait? waitForActionAttempt = null,
+            CancellationToken cancellationToken = default
+        )
+        {
+            var response = await _transport
+                .SendAsync<GetClipResponse>(
+                    HttpMethod.Post,
+                    "/cameras/get_clip",
+                    request,
+                    "action_attempt",
+                    cancellationToken
+                )
+                .ConfigureAwait(false);
+            var actionAttempt = response.Read(r => r.ActionAttempt);
+            return await ActionAttemptResolver
+                .ResolveAsync(
+                    actionAttempt,
+                    _transport,
+                    waitForActionAttempt ?? _waitForActionAttemptDefault,
+                    cancellationToken
+                )
+                .ConfigureAwait(false);
+        }
+
+        /// <summary>
+        /// Request parameters for Get a Camera Image.
+        /// </summary>
+        public sealed record GetImageRequest
+        {
+            /// <summary>
+            /// ID of the camera event whose image you want to retrieve.
+            /// </summary>
+            [JsonPropertyName("event_id")]
+            public required string EventId { get; init; }
+        }
+
+        public sealed record GetImageResponse
+        {
+            /// <summary>
+            /// OK
+            /// </summary>
+            [JsonPropertyName("action_attempt")]
+            public ActionAttempt? ActionAttempt { get; init; }
+        }
+
+        /// <summary>
+        /// Retrieves a representative still image captured for a camera event. Use the returned action attempt to track provider-hosted media retrieval.
+        /// </summary>
+        public async Task<ActionAttempt> GetImageAsync(
+            GetImageRequest request,
+            ActionAttemptWait? waitForActionAttempt = null,
+            CancellationToken cancellationToken = default
+        )
+        {
+            var response = await _transport
+                .SendAsync<GetImageResponse>(
+                    HttpMethod.Post,
+                    "/cameras/get_image",
+                    request,
+                    "action_attempt",
+                    cancellationToken
+                )
+                .ConfigureAwait(false);
+            var actionAttempt = response.Read(r => r.ActionAttempt);
+            return await ActionAttemptResolver
+                .ResolveAsync(
+                    actionAttempt,
+                    _transport,
+                    waitForActionAttempt ?? _waitForActionAttemptDefault,
+                    cancellationToken
+                )
+                .ConfigureAwait(false);
+        }
     }
 }

@@ -763,143 +763,146 @@ namespace Seam.Routes
                 [EnumMember(Value = "american_standard")]
                 AmericanStandard = 30,
 
+                [EnumMember(Value = "hikvision")]
+                Hikvision = 31,
+
                 [EnumMember(Value = "akiles")]
-                Akiles = 31,
+                Akiles = 32,
 
                 [EnumMember(Value = "aqara")]
-                Aqara = 32,
+                Aqara = 33,
 
                 [EnumMember(Value = "ecobee")]
-                Ecobee = 33,
+                Ecobee = 34,
 
                 [EnumMember(Value = "eufy")]
-                Eufy = 34,
+                Eufy = 35,
 
                 [EnumMember(Value = "dormakaba_oracode")]
-                DormakabaOracode = 35,
+                DormakabaOracode = 36,
 
                 [EnumMember(Value = "dormakaba_oracode_iho")]
-                DormakabaOracodeIho = 36,
+                DormakabaOracodeIho = 37,
 
                 [EnumMember(Value = "honeywell_resideo")]
-                HoneywellResideo = 37,
+                HoneywellResideo = 38,
 
                 [EnumMember(Value = "honeywell_tcc")]
-                HoneywellTcc = 38,
+                HoneywellTcc = 39,
 
                 [EnumMember(Value = "nexia")]
-                Nexia = 39,
+                Nexia = 40,
 
                 [EnumMember(Value = "mysa")]
-                Mysa = 40,
+                Mysa = 41,
 
                 [EnumMember(Value = "keynest")]
-                Keynest = 41,
+                Keynest = 42,
 
                 [EnumMember(Value = "korelock")]
-                Korelock = 42,
+                Korelock = 43,
 
                 [EnumMember(Value = "lockly")]
-                Lockly = 43,
+                Lockly = 44,
 
                 [EnumMember(Value = "minut")]
-                Minut = 44,
+                Minut = 45,
 
                 [EnumMember(Value = "cielo")]
-                Cielo = 45,
+                Cielo = 46,
 
                 [EnumMember(Value = "nest")]
-                Nest = 46,
+                Nest = 47,
 
                 [EnumMember(Value = "noiseaware")]
-                Noiseaware = 47,
+                Noiseaware = 48,
 
                 [EnumMember(Value = "sensi")]
-                Sensi = 48,
+                Sensi = 49,
 
                 [EnumMember(Value = "sensibo")]
-                Sensibo = 49,
+                Sensibo = 50,
 
                 [EnumMember(Value = "smartthings")]
-                Smartthings = 50,
+                Smartthings = 51,
 
                 [EnumMember(Value = "tado")]
-                Tado = 51,
+                Tado = 52,
 
                 [EnumMember(Value = "ultraloq")]
-                Ultraloq = 52,
+                Ultraloq = 53,
 
                 [EnumMember(Value = "ring")]
-                Ring = 53,
+                Ring = 54,
 
                 [EnumMember(Value = "tapo")]
-                Tapo = 54,
+                Tapo = 55,
 
                 [EnumMember(Value = "arlo")]
-                Arlo = 55,
+                Arlo = 56,
 
                 [EnumMember(Value = "reolink")]
-                Reolink = 56,
+                Reolink = 57,
 
                 [EnumMember(Value = "unifi_protect")]
-                UnifiProtect = 57,
+                UnifiProtect = 58,
 
                 [EnumMember(Value = "yale_connect")]
-                YaleConnect = 58,
+                YaleConnect = 59,
 
                 [EnumMember(Value = "alertify")]
-                Alertify = 59,
+                Alertify = 60,
 
                 [EnumMember(Value = "ical")]
-                Ical = 60,
+                Ical = 61,
 
                 [EnumMember(Value = "lodgify")]
-                Lodgify = 61,
+                Lodgify = 62,
 
                 [EnumMember(Value = "hostaway")]
-                Hostaway = 62,
+                Hostaway = 63,
 
                 [EnumMember(Value = "guesty")]
-                Guesty = 63,
+                Guesty = 64,
 
                 [EnumMember(Value = "acuity_scheduling")]
-                AcuityScheduling = 64,
+                AcuityScheduling = 65,
 
                 [EnumMember(Value = "omnitec")]
-                Omnitec = 65,
+                Omnitec = 66,
 
                 [EnumMember(Value = "dormakaba_lyazon")]
-                DormakabaLyazon = 66,
+                DormakabaLyazon = 67,
 
                 [EnumMember(Value = "kisi")]
-                Kisi = 67,
+                Kisi = 68,
 
                 [EnumMember(Value = "slack")]
-                Slack = 68,
+                Slack = 69,
 
                 [EnumMember(Value = "yacan")]
-                Yacan = 69,
+                Yacan = 70,
 
                 [EnumMember(Value = "sonos")]
-                Sonos = 70,
+                Sonos = 71,
 
                 [EnumMember(Value = "hayward_omnilogic")]
-                HaywardOmnilogic = 71,
+                HaywardOmnilogic = 72,
 
                 [EnumMember(Value = "jandy_iaqualink")]
-                JandyIaqualink = 72,
+                JandyIaqualink = 73,
 
                 [EnumMember(Value = "pentair_intellicenter")]
-                PentairIntellicenter = 73,
+                PentairIntellicenter = 74,
 
-                [EnumMember(Value = "hikvision")]
-                Hikvision = 74,
+                [EnumMember(Value = "hikvision_terminal")]
+                HikvisionTerminal = 75,
 
                 [EnumMember(Value = "hikvision_camera")]
-                HikvisionCamera = 75,
+                HikvisionCamera = 76,
 
                 [EnumMember(Value = "tuya")]
-                Tuya = 76,
+                Tuya = 77,
             }
 
             /// <summary>

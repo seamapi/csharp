@@ -2872,6 +2872,12 @@ namespace Seam.Models
     public sealed record DevicePropertiesHikvisionCameraMetadata
     {
         /// <summary>
+        /// Name given to the camera when it was connected to Seam.
+        /// </summary>
+        [JsonPropertyName("camera_name")]
+        public string? CameraName { get; init; }
+
+        /// <summary>
         /// Device name configured on the camera.
         /// </summary>
         [JsonPropertyName("device_name")]

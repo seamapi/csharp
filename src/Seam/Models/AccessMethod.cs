@@ -69,7 +69,7 @@ namespace Seam.Models
         }
 
         /// <summary>
-        /// Access method mode. Supported values: `code`, `card`, `mobile_key`, `cloud_key`.
+        /// Access method mode. Supported values: `code`, `card`, `mobile_key`, `cloud_key`, `qr_code`.
         /// </summary>
         [JsonConverter(typeof(SeamStringEnumConverter))]
         public enum ModeEnum
@@ -88,6 +88,9 @@ namespace Seam.Models
 
             [EnumMember(Value = "cloud_key")]
             CloudKey = 4,
+
+            [EnumMember(Value = "qr_code")]
+            QrCode = 5,
         }
 
         [JsonConverter(typeof(SeamUnionConverter))]
@@ -402,7 +405,7 @@ namespace Seam.Models
         public string? ClientSessionToken { get; init; }
 
         /// <summary>
-        /// The actual PIN code for code access methods.
+        /// The PIN code for code access methods. Can be null until the access method is first issued. The PIN can change after that, for example when the access method is reissued on a new device, and the `access_method.reissued` event carries the new PIN.
         /// </summary>
         [JsonPropertyName("code")]
         public string? Code { get; init; }
@@ -480,7 +483,7 @@ namespace Seam.Models
         public string? IssuedAt { get; init; }
 
         /// <summary>
-        /// Access method mode. Supported values: `code`, `card`, `mobile_key`, `cloud_key`.
+        /// Access method mode. Supported values: `code`, `card`, `mobile_key`, `cloud_key`, `qr_code`.
         /// </summary>
         [JsonPropertyName("mode")]
         public AccessMethod.ModeEnum Mode { get; init; } = default!;
