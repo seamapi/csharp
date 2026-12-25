@@ -365,6 +365,7 @@ namespace Seam.Models
             typeof(PhoneWarningsHubRequiredForAdditionalCapabilities)
         )]
         [SeamUnionVariant("service_mode", typeof(PhoneWarningsServiceMode))]
+        [SeamUnionVariant("water_not_circulating", typeof(PhoneWarningsWaterNotCirculating))]
         [SeamUnionVariant("provider_issue", typeof(PhoneWarningsProviderIssue))]
         [SeamUnionVariant(
             "keynest_unsupported_locker",
@@ -551,6 +552,12 @@ namespace Seam.Models
         {
             [JsonPropertyName("warning_code")]
             public override string WarningCode { get; } = "service_mode";
+        }
+
+        public sealed record PhoneWarningsWaterNotCirculating : PhoneWarnings
+        {
+            [JsonPropertyName("warning_code")]
+            public override string WarningCode { get; } = "water_not_circulating";
         }
 
         public sealed record PhoneWarningsProviderIssue : PhoneWarnings

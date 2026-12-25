@@ -232,6 +232,10 @@ namespace Seam.Models
         )]
         [SeamUnionVariant("access_revoked", typeof(AccessGrantWarningsAccessRevoked))]
         [SeamUnionVariant("mobile_key_withheld", typeof(AccessGrantWarningsMobileKeyWithheld))]
+        [SeamUnionVariant(
+            "credential_capacity_reached",
+            typeof(AccessGrantWarningsCredentialCapacityReached)
+        )]
         [SeamUnionFallback(typeof(AccessGrantWarningsUnrecognized))]
         public abstract record AccessGrantWarnings
         {
@@ -419,6 +423,18 @@ namespace Seam.Models
         {
             [JsonPropertyName("warning_code")]
             public override string WarningCode { get; } = "mobile_key_withheld";
+        }
+
+        public sealed record AccessGrantWarningsCredentialCapacityReached : AccessGrantWarnings
+        {
+            [JsonPropertyName("warning_code")]
+            public override string WarningCode { get; } = "credential_capacity_reached";
+
+            /// <summary>
+            /// ID of the access method that Seam cannot issue.
+            /// </summary>
+            [JsonPropertyName("access_method_id")]
+            public string AccessMethodId { get; init; } = default!;
         }
 
         public sealed record AccessGrantWarningsUnrecognized

@@ -334,20 +334,23 @@ namespace Seam.Routes
                 [EnumMember(Value = "hikvision_camera")]
                 HikvisionCamera = 88,
 
+                [EnumMember(Value = "hikvision_nvr")]
+                HikvisionNvr = 89,
+
                 [EnumMember(Value = "tuya")]
-                Tuya = 89,
+                Tuya = 90,
 
                 [EnumMember(Value = "hid_cm")]
-                HidCm = 90,
+                HidCm = 91,
 
                 [EnumMember(Value = "google_nest")]
-                GoogleNest = 91,
+                GoogleNest = 92,
 
                 [EnumMember(Value = "hikvision")]
-                Hikvision = 92,
+                Hikvision = 93,
 
                 [EnumMember(Value = "slack")]
-                Slack = 93,
+                Slack = 94,
             }
 
             /// <summary>

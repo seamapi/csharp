@@ -228,32 +228,35 @@ namespace Seam.Models
             [EnumMember(Value = "hikvision_camera")]
             HikvisionCamera = 58,
 
+            [EnumMember(Value = "hikvision_nvr_camera")]
+            HikvisionNvrCamera = 59,
+
             [EnumMember(Value = "unifi_protect_camera")]
-            UnifiProtectCamera = 59,
+            UnifiProtectCamera = 60,
 
             [EnumMember(Value = "sonos_speaker")]
-            SonosSpeaker = 60,
+            SonosSpeaker = 61,
 
             [EnumMember(Value = "alertify_sensor")]
-            AlertifySensor = 61,
+            AlertifySensor = 62,
 
             [EnumMember(Value = "hayward_pool_controller")]
-            HaywardPoolController = 62,
+            HaywardPoolController = 63,
 
             [EnumMember(Value = "jandy_pool_controller")]
-            JandyPoolController = 63,
+            JandyPoolController = 64,
 
             [EnumMember(Value = "pentair_pool_controller")]
-            PentairPoolController = 64,
+            PentairPoolController = 65,
 
             [EnumMember(Value = "hayward_pool")]
-            HaywardPool = 65,
+            HaywardPool = 66,
 
             [EnumMember(Value = "jandy_pool")]
-            JandyPool = 66,
+            JandyPool = 67,
 
             [EnumMember(Value = "pentair_pool")]
-            PentairPool = 67,
+            PentairPool = 68,
         }
 
         [JsonConverter(typeof(SeamUnionConverter))]
@@ -594,6 +597,7 @@ namespace Seam.Models
             typeof(DeviceWarningsHubRequiredForAdditionalCapabilities)
         )]
         [SeamUnionVariant("service_mode", typeof(DeviceWarningsServiceMode))]
+        [SeamUnionVariant("water_not_circulating", typeof(DeviceWarningsWaterNotCirculating))]
         [SeamUnionVariant("provider_issue", typeof(DeviceWarningsProviderIssue))]
         [SeamUnionVariant(
             "keynest_unsupported_locker",
@@ -780,6 +784,12 @@ namespace Seam.Models
         {
             [JsonPropertyName("warning_code")]
             public override string WarningCode { get; } = "service_mode";
+        }
+
+        public sealed record DeviceWarningsWaterNotCirculating : DeviceWarnings
+        {
+            [JsonPropertyName("warning_code")]
+            public override string WarningCode { get; } = "water_not_circulating";
         }
 
         public sealed record DeviceWarningsProviderIssue : DeviceWarnings
@@ -1680,6 +1690,12 @@ namespace Seam.Models
         /// </summary>
         [JsonPropertyName("hikvision_camera_metadata")]
         public DevicePropertiesHikvisionCameraMetadata? HikvisionCameraMetadata { get; init; }
+
+        /// <summary>
+        /// Metadata for a camera recorded by a Hikvision NVR.
+        /// </summary>
+        [JsonPropertyName("hikvision_nvr_metadata")]
+        public DevicePropertiesHikvisionNvrMetadata? HikvisionNvrMetadata { get; init; }
 
         /// <summary>
         /// Metadata for a Honeywell Resideo device.
@@ -2894,6 +2910,57 @@ namespace Seam.Models
         /// </summary>
         [JsonPropertyName("model")]
         public string? Model { get; init; }
+    }
+
+    public sealed record DevicePropertiesHikvisionNvrMetadata
+    {
+        /// <summary>
+        /// IP address of the camera on this channel, as reported by the NVR.
+        /// </summary>
+        [JsonPropertyName("camera_ip_address")]
+        public string? CameraIpAddress { get; init; }
+
+        /// <summary>
+        /// Model of the camera on this channel, as reported by the NVR.
+        /// </summary>
+        [JsonPropertyName("camera_model")]
+        public string? CameraModel { get; init; }
+
+        /// <summary>
+        /// Serial number of the camera on this channel, as reported by the NVR.
+        /// </summary>
+        [JsonPropertyName("camera_serial_number")]
+        public string? CameraSerialNumber { get; init; }
+
+        /// <summary>
+        /// ID of the NVR video channel this camera is on.
+        /// </summary>
+        [JsonPropertyName("channel_id")]
+        public string? ChannelId { get; init; }
+
+        /// <summary>
+        /// Name of the video channel configured on the NVR.
+        /// </summary>
+        [JsonPropertyName("channel_name")]
+        public string? ChannelName { get; init; }
+
+        /// <summary>
+        /// Model of the Hikvision NVR.
+        /// </summary>
+        [JsonPropertyName("nvr_model")]
+        public string? NvrModel { get; init; }
+
+        /// <summary>
+        /// Name given to the NVR when it was connected to Seam.
+        /// </summary>
+        [JsonPropertyName("nvr_name")]
+        public string? NvrName { get; init; }
+
+        /// <summary>
+        /// Serial number of the Hikvision NVR that records this camera.
+        /// </summary>
+        [JsonPropertyName("nvr_serial_number")]
+        public string? NvrSerialNumber { get; init; }
     }
 
     public sealed record DevicePropertiesHoneywellResideoMetadata
