@@ -228,32 +228,35 @@ namespace Seam.Models
             [EnumMember(Value = "hikvision_camera")]
             HikvisionCamera = 58,
 
+            [EnumMember(Value = "hikvision_nvr_camera")]
+            HikvisionNvrCamera = 59,
+
             [EnumMember(Value = "unifi_protect_camera")]
-            UnifiProtectCamera = 59,
+            UnifiProtectCamera = 60,
 
             [EnumMember(Value = "sonos_speaker")]
-            SonosSpeaker = 60,
+            SonosSpeaker = 61,
 
             [EnumMember(Value = "alertify_sensor")]
-            AlertifySensor = 61,
+            AlertifySensor = 62,
 
             [EnumMember(Value = "hayward_pool_controller")]
-            HaywardPoolController = 62,
+            HaywardPoolController = 63,
 
             [EnumMember(Value = "jandy_pool_controller")]
-            JandyPoolController = 63,
+            JandyPoolController = 64,
 
             [EnumMember(Value = "pentair_pool_controller")]
-            PentairPoolController = 64,
+            PentairPoolController = 65,
 
             [EnumMember(Value = "hayward_pool")]
-            HaywardPool = 65,
+            HaywardPool = 66,
 
             [EnumMember(Value = "jandy_pool")]
-            JandyPool = 66,
+            JandyPool = 67,
 
             [EnumMember(Value = "pentair_pool")]
-            PentairPool = 67,
+            PentairPool = 68,
         }
 
         [JsonConverter(typeof(SeamUnionConverter))]
@@ -615,6 +618,10 @@ namespace Seam.Models
             typeof(UnmanagedDeviceWarningsHubRequiredForAdditionalCapabilities)
         )]
         [SeamUnionVariant("service_mode", typeof(UnmanagedDeviceWarningsServiceMode))]
+        [SeamUnionVariant(
+            "water_not_circulating",
+            typeof(UnmanagedDeviceWarningsWaterNotCirculating)
+        )]
         [SeamUnionVariant("provider_issue", typeof(UnmanagedDeviceWarningsProviderIssue))]
         [SeamUnionVariant(
             "keynest_unsupported_locker",
@@ -821,6 +828,12 @@ namespace Seam.Models
         {
             [JsonPropertyName("warning_code")]
             public override string WarningCode { get; } = "service_mode";
+        }
+
+        public sealed record UnmanagedDeviceWarningsWaterNotCirculating : UnmanagedDeviceWarnings
+        {
+            [JsonPropertyName("warning_code")]
+            public override string WarningCode { get; } = "water_not_circulating";
         }
 
         public sealed record UnmanagedDeviceWarningsProviderIssue : UnmanagedDeviceWarnings

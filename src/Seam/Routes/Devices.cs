@@ -274,32 +274,35 @@ namespace Seam.Routes
                 [EnumMember(Value = "hikvision_camera")]
                 HikvisionCamera = 58,
 
+                [EnumMember(Value = "hikvision_nvr_camera")]
+                HikvisionNvrCamera = 59,
+
                 [EnumMember(Value = "unifi_protect_camera")]
-                UnifiProtectCamera = 59,
+                UnifiProtectCamera = 60,
 
                 [EnumMember(Value = "sonos_speaker")]
-                SonosSpeaker = 60,
+                SonosSpeaker = 61,
 
                 [EnumMember(Value = "alertify_sensor")]
-                AlertifySensor = 61,
+                AlertifySensor = 62,
 
                 [EnumMember(Value = "hayward_pool_controller")]
-                HaywardPoolController = 62,
+                HaywardPoolController = 63,
 
                 [EnumMember(Value = "jandy_pool_controller")]
-                JandyPoolController = 63,
+                JandyPoolController = 64,
 
                 [EnumMember(Value = "pentair_pool_controller")]
-                PentairPoolController = 64,
+                PentairPoolController = 65,
 
                 [EnumMember(Value = "hayward_pool")]
-                HaywardPool = 65,
+                HaywardPool = 66,
 
                 [EnumMember(Value = "jandy_pool")]
-                JandyPool = 66,
+                JandyPool = 67,
 
                 [EnumMember(Value = "pentair_pool")]
-                PentairPool = 67,
+                PentairPool = 68,
             }
 
             /// <summary>
@@ -485,32 +488,35 @@ namespace Seam.Routes
                 [EnumMember(Value = "hikvision_camera")]
                 HikvisionCamera = 58,
 
+                [EnumMember(Value = "hikvision_nvr_camera")]
+                HikvisionNvrCamera = 59,
+
                 [EnumMember(Value = "unifi_protect_camera")]
-                UnifiProtectCamera = 59,
+                UnifiProtectCamera = 60,
 
                 [EnumMember(Value = "sonos_speaker")]
-                SonosSpeaker = 60,
+                SonosSpeaker = 61,
 
                 [EnumMember(Value = "alertify_sensor")]
-                AlertifySensor = 61,
+                AlertifySensor = 62,
 
                 [EnumMember(Value = "hayward_pool_controller")]
-                HaywardPoolController = 62,
+                HaywardPoolController = 63,
 
                 [EnumMember(Value = "jandy_pool_controller")]
-                JandyPoolController = 63,
+                JandyPoolController = 64,
 
                 [EnumMember(Value = "pentair_pool_controller")]
-                PentairPoolController = 64,
+                PentairPoolController = 65,
 
                 [EnumMember(Value = "hayward_pool")]
-                HaywardPool = 65,
+                HaywardPool = 66,
 
                 [EnumMember(Value = "jandy_pool")]
-                JandyPool = 66,
+                JandyPool = 67,
 
                 [EnumMember(Value = "pentair_pool")]
-                PentairPool = 67,
+                PentairPool = 68,
             }
 
             /// <summary>
@@ -639,29 +645,32 @@ namespace Seam.Routes
                 [EnumMember(Value = "service_mode")]
                 ServiceMode = 39,
 
+                [EnumMember(Value = "water_not_circulating")]
+                WaterNotCirculating = 40,
+
                 [EnumMember(Value = "provider_issue")]
-                ProviderIssue = 40,
+                ProviderIssue = 41,
 
                 [EnumMember(Value = "keynest_unsupported_locker")]
-                KeynestUnsupportedLocker = 41,
+                KeynestUnsupportedLocker = 42,
 
                 [EnumMember(Value = "accessory_keypad_setup_required")]
-                AccessoryKeypadSetupRequired = 42,
+                AccessoryKeypadSetupRequired = 43,
 
                 [EnumMember(Value = "accessory_keypad_low_battery")]
-                AccessoryKeypadLowBattery = 43,
+                AccessoryKeypadLowBattery = 44,
 
                 [EnumMember(Value = "battery_replacement_recommended")]
-                BatteryReplacementRecommended = 44,
+                BatteryReplacementRecommended = 45,
 
                 [EnumMember(Value = "unreliable_online_status")]
-                UnreliableOnlineStatus = 45,
+                UnreliableOnlineStatus = 46,
 
                 [EnumMember(Value = "max_access_codes_reached")]
-                MaxAccessCodesReached = 46,
+                MaxAccessCodesReached = 47,
 
                 [EnumMember(Value = "subscription_required_for_additional_capabilities")]
-                SubscriptionRequiredForAdditionalCapabilities = 47,
+                SubscriptionRequiredForAdditionalCapabilities = 48,
             }
 
             /// <summary>
@@ -901,8 +910,11 @@ namespace Seam.Routes
                 [EnumMember(Value = "hikvision_camera")]
                 HikvisionCamera = 76,
 
+                [EnumMember(Value = "hikvision_nvr")]
+                HikvisionNvr = 77,
+
                 [EnumMember(Value = "tuya")]
-                Tuya = 77,
+                Tuya = 78,
             }
 
             /// <summary>

@@ -273,32 +273,35 @@ namespace Seam.Routes
                 [EnumMember(Value = "hikvision_camera")]
                 HikvisionCamera = 58,
 
+                [EnumMember(Value = "hikvision_nvr_camera")]
+                HikvisionNvrCamera = 59,
+
                 [EnumMember(Value = "unifi_protect_camera")]
-                UnifiProtectCamera = 59,
+                UnifiProtectCamera = 60,
 
                 [EnumMember(Value = "sonos_speaker")]
-                SonosSpeaker = 60,
+                SonosSpeaker = 61,
 
                 [EnumMember(Value = "alertify_sensor")]
-                AlertifySensor = 61,
+                AlertifySensor = 62,
 
                 [EnumMember(Value = "hayward_pool_controller")]
-                HaywardPoolController = 62,
+                HaywardPoolController = 63,
 
                 [EnumMember(Value = "jandy_pool_controller")]
-                JandyPoolController = 63,
+                JandyPoolController = 64,
 
                 [EnumMember(Value = "pentair_pool_controller")]
-                PentairPoolController = 64,
+                PentairPoolController = 65,
 
                 [EnumMember(Value = "hayward_pool")]
-                HaywardPool = 65,
+                HaywardPool = 66,
 
                 [EnumMember(Value = "jandy_pool")]
-                JandyPool = 66,
+                JandyPool = 67,
 
                 [EnumMember(Value = "pentair_pool")]
-                PentairPool = 67,
+                PentairPool = 68,
             }
 
             /// <summary>
@@ -484,32 +487,35 @@ namespace Seam.Routes
                 [EnumMember(Value = "hikvision_camera")]
                 HikvisionCamera = 58,
 
+                [EnumMember(Value = "hikvision_nvr_camera")]
+                HikvisionNvrCamera = 59,
+
                 [EnumMember(Value = "unifi_protect_camera")]
-                UnifiProtectCamera = 59,
+                UnifiProtectCamera = 60,
 
                 [EnumMember(Value = "sonos_speaker")]
-                SonosSpeaker = 60,
+                SonosSpeaker = 61,
 
                 [EnumMember(Value = "alertify_sensor")]
-                AlertifySensor = 61,
+                AlertifySensor = 62,
 
                 [EnumMember(Value = "hayward_pool_controller")]
-                HaywardPoolController = 62,
+                HaywardPoolController = 63,
 
                 [EnumMember(Value = "jandy_pool_controller")]
-                JandyPoolController = 63,
+                JandyPoolController = 64,
 
                 [EnumMember(Value = "pentair_pool_controller")]
-                PentairPoolController = 64,
+                PentairPoolController = 65,
 
                 [EnumMember(Value = "hayward_pool")]
-                HaywardPool = 65,
+                HaywardPool = 66,
 
                 [EnumMember(Value = "jandy_pool")]
-                JandyPool = 66,
+                JandyPool = 67,
 
                 [EnumMember(Value = "pentair_pool")]
-                PentairPool = 67,
+                PentairPool = 68,
             }
 
             /// <summary>
@@ -749,8 +755,11 @@ namespace Seam.Routes
                 [EnumMember(Value = "hikvision_camera")]
                 HikvisionCamera = 76,
 
+                [EnumMember(Value = "hikvision_nvr")]
+                HikvisionNvr = 77,
+
                 [EnumMember(Value = "tuya")]
-                Tuya = 77,
+                Tuya = 78,
             }
 
             /// <summary>

@@ -47,6 +47,12 @@ namespace Seam.Routes
             /// </summary>
             [JsonPropertyName("heating_set_point_fahrenheit")]
             public float? HeatingSetPointFahrenheit { get; init; }
+
+            /// <summary>
+            /// Indicates whether Seam starts water circulation if the water is not circulating when heating is requested. A heater only heats water that is flowing through it. Seam asks the pool controller to stop the circulation that it started once the water reaches the set point, heating is turned off, or 72 hours pass, and never stops circulation that it did not start. If the controller is offline, Seam sends the stop when it reconnects. Seam starts circulation only when it handles this request; if circulation stops later, Seam does not start it again. Not every pool or spa supports this: the request fails with `start_circulation_not_supported` if Seam cannot start circulation for the water.
+            /// </summary>
+            [JsonPropertyName("will_start_circulation")]
+            public bool? WillStartCirculation { get; init; }
         }
 
         public sealed record HeatResponse
@@ -59,7 +65,7 @@ namespace Seam.Routes
         }
 
         /// <summary>
-        /// Requests heating of specified pool or spa water to a set point. The set point must be within the range reported by the device&apos;s `properties.min_heating_set_point_*` and `properties.max_heating_set_point_*` fields. The returned action attempt stays `pending` until the pool controller reports the requested state back, and fails with `temperature_setting_not_confirmed` if it never does. To check whether the water supports temperature control, use `device.can_control_temperature`.
+        /// Requests heating of specified pool or spa water to a set point. The set point must be within the range reported by the device&apos;s `properties.min_heating_set_point_*` and `properties.max_heating_set_point_*` fields. The returned action attempt stays `pending` until the pool controller reports the requested state back, and fails with `temperature_setting_not_confirmed` if it never does. To check whether the water supports temperature control, use `device.can_control_temperature`. While heating is on and the water is not circulating, the device carries a `water_not_circulating` warning, because the heater cannot heat water that is not flowing through it.
         /// </summary>
         public async Task<ActionAttempt> HeatAsync(
             HeatRequest request,

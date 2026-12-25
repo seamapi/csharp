@@ -284,8 +284,11 @@ namespace Seam.Models
             [EnumMember(Value = "hikvision_camera")]
             HikvisionCamera = 88,
 
+            [EnumMember(Value = "hikvision_nvr")]
+            HikvisionNvr = 89,
+
             [EnumMember(Value = "tuya")]
-            Tuya = 89,
+            Tuya = 90,
         }
 
         /// <summary>
