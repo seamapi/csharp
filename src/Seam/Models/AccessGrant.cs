@@ -217,7 +217,6 @@ namespace Seam.Models
             "overprovisioned_access",
             typeof(AccessGrantWarningsOverprovisionedAccess)
         )]
-        [SeamUnionVariant("updating_access_times", typeof(AccessGrantWarningsUpdatingAccessTimes))]
         [SeamUnionVariant(
             "requested_code_unavailable",
             typeof(AccessGrantWarningsRequestedCodeUnavailable)
@@ -232,6 +231,10 @@ namespace Seam.Models
         )]
         [SeamUnionVariant("access_revoked", typeof(AccessGrantWarningsAccessRevoked))]
         [SeamUnionVariant("mobile_key_withheld", typeof(AccessGrantWarningsMobileKeyWithheld))]
+        [SeamUnionVariant(
+            "credential_capacity_reached",
+            typeof(AccessGrantWarningsCredentialCapacityReached)
+        )]
         [SeamUnionFallback(typeof(AccessGrantWarningsUnrecognized))]
         public abstract record AccessGrantWarnings
         {
@@ -308,18 +311,6 @@ namespace Seam.Models
             /// </summary>
             [JsonPropertyName("message")]
             public string Message { get; init; } = default!;
-        }
-
-        public sealed record AccessGrantWarningsUpdatingAccessTimes : AccessGrantWarnings
-        {
-            [JsonPropertyName("warning_code")]
-            public override string WarningCode { get; } = "updating_access_times";
-
-            /// <summary>
-            /// IDs of the access methods being updated.
-            /// </summary>
-            [JsonPropertyName("access_method_ids")]
-            public List<string> AccessMethodIds { get; init; } = default!;
         }
 
         public sealed record AccessGrantWarningsRequestedCodeUnavailable : AccessGrantWarnings
@@ -419,6 +410,18 @@ namespace Seam.Models
         {
             [JsonPropertyName("warning_code")]
             public override string WarningCode { get; } = "mobile_key_withheld";
+        }
+
+        public sealed record AccessGrantWarningsCredentialCapacityReached : AccessGrantWarnings
+        {
+            [JsonPropertyName("warning_code")]
+            public override string WarningCode { get; } = "credential_capacity_reached";
+
+            /// <summary>
+            /// ID of the access method that Seam cannot issue.
+            /// </summary>
+            [JsonPropertyName("access_method_id")]
+            public string AccessMethodId { get; init; } = default!;
         }
 
         public sealed record AccessGrantWarningsUnrecognized

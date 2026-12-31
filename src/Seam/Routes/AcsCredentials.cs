@@ -132,7 +132,7 @@ namespace Seam.Routes
             public string? CredentialManagerAcsSystemId { get; init; }
 
             /// <summary>
-            /// Date and time at which the validity of the new credential ends, in [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format. Must be a time in the future and after `starts_at`.
+            /// Date and time at which the validity of the new credential ends, in [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format. Must be a time in the future and after `starts_at`. Not supported on access systems that enforce no time window on the credential itself: to set when access starts and ends there, use an access grant.
             /// </summary>
             [JsonPropertyName("ends_at")]
             public string? EndsAt { get; init; }
@@ -150,7 +150,7 @@ namespace Seam.Routes
             public CreateRequestSaltoSpaceMetadata? SaltoSpaceMetadata { get; init; }
 
             /// <summary>
-            /// Date and time at which the validity of the new credential starts, in [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format.
+            /// Date and time at which the validity of the new credential starts, in [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format. Not supported on access systems that enforce no time window on the credential itself: to set when access starts and ends there, use an access grant.
             /// </summary>
             [JsonPropertyName("starts_at")]
             public string? StartsAt { get; init; }

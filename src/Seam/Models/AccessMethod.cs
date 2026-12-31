@@ -274,7 +274,6 @@ namespace Seam.Models
         [JsonConverter(typeof(SeamUnionConverter))]
         [SeamUnion("warning_code")]
         [SeamUnionVariant("being_deleted", typeof(AccessMethodWarningsBeingDeleted))]
-        [SeamUnionVariant("updating_access_times", typeof(AccessMethodWarningsUpdatingAccessTimes))]
         [SeamUnionVariant(
             "pulled_backup_access_code",
             typeof(AccessMethodWarningsPulledBackupAccessCode)
@@ -316,12 +315,6 @@ namespace Seam.Models
         {
             [JsonPropertyName("warning_code")]
             public override string WarningCode { get; } = "being_deleted";
-        }
-
-        public sealed record AccessMethodWarningsUpdatingAccessTimes : AccessMethodWarnings
-        {
-            [JsonPropertyName("warning_code")]
-            public override string WarningCode { get; } = "updating_access_times";
         }
 
         public sealed record AccessMethodWarningsPulledBackupAccessCode : AccessMethodWarnings

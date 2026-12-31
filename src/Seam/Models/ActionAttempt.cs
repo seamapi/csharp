@@ -631,7 +631,7 @@ namespace Seam.Models
         public string DisplayName { get; init; } = default!;
 
         /// <summary>
-        /// Date and time at which the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) validity ends, in [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format. Must be a time in the future and after `starts_at`.
+        /// Date and time at which the access system stops honoring the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials), in [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format. Omitted when the access system enforces no end time on the credential itself. For a credential that belongs to an access grant, the access grant&apos;s `starts_at` and `ends_at` decide when access starts and ends.
         /// </summary>
         [JsonPropertyName("ends_at")]
         public string? EndsAt { get; init; }
@@ -701,7 +701,7 @@ namespace Seam.Models
         public string? ParentAcsCredentialId { get; init; }
 
         /// <summary>
-        /// Date and time at which the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) validity starts, in [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format.
+        /// Date and time at which the access system starts honoring the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials), in [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format. Omitted when the access system enforces no start time on the credential itself. For a credential that belongs to an access grant, the access grant&apos;s `starts_at` and `ends_at` decide when access starts and ends.
         /// </summary>
         [JsonPropertyName("starts_at")]
         public string? StartsAt { get; init; }
@@ -1156,7 +1156,7 @@ namespace Seam.Models
         public string DisplayName { get; init; } = default!;
 
         /// <summary>
-        /// Date and time at which the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) validity ends, in [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format. Must be a time in the future and after `starts_at`.
+        /// Date and time at which the access system stops honoring the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials), in [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format. Omitted when the access system enforces no end time on the credential itself. For a credential that belongs to an access grant, the access grant&apos;s `starts_at` and `ends_at` decide when access starts and ends.
         /// </summary>
         [JsonPropertyName("ends_at")]
         public string? EndsAt { get; init; }
@@ -1226,7 +1226,7 @@ namespace Seam.Models
         public string? ParentAcsCredentialId { get; init; }
 
         /// <summary>
-        /// Date and time at which the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) validity starts, in [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format.
+        /// Date and time at which the access system starts honoring the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials), in [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format. Omitted when the access system enforces no start time on the credential itself. For a credential that belongs to an access grant, the access grant&apos;s `starts_at` and `ends_at` decide when access starts and ends.
         /// </summary>
         [JsonPropertyName("starts_at")]
         public string? StartsAt { get; init; }
@@ -1650,7 +1650,7 @@ namespace Seam.Models
         public string DisplayName { get; init; } = default!;
 
         /// <summary>
-        /// Date and time at which the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) validity ends, in [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format. Must be a time in the future and after `starts_at`.
+        /// Date and time at which the access system stops honoring the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials), in [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format. Omitted when the access system enforces no end time on the credential itself. For a credential that belongs to an access grant, the access grant&apos;s `starts_at` and `ends_at` decide when access starts and ends.
         /// </summary>
         [JsonPropertyName("ends_at")]
         public string? EndsAt { get; init; }
@@ -1723,7 +1723,7 @@ namespace Seam.Models
         public string? ParentAcsCredentialId { get; init; }
 
         /// <summary>
-        /// Date and time at which the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials) validity starts, in [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format.
+        /// Date and time at which the access system starts honoring the [credential](https://www.seam.co/docs/low-level-apis/access-systems/managing-credentials), in [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) format. Omitted when the access system enforces no start time on the credential itself. For a credential that belongs to an access grant, the access grant&apos;s `starts_at` and `ends_at` decide when access starts and ends.
         /// </summary>
         [JsonPropertyName("starts_at")]
         public string? StartsAt { get; init; }
@@ -2281,26 +2281,23 @@ namespace Seam.Models
             [EnumMember(Value = "being_deleted")]
             BeingDeleted = 1,
 
-            [EnumMember(Value = "updating_access_times")]
-            UpdatingAccessTimes = 2,
-
             [EnumMember(Value = "pulled_backup_access_code")]
-            PulledBackupAccessCode = 3,
+            PulledBackupAccessCode = 2,
 
             [EnumMember(Value = "delay_in_issuing")]
-            DelayInIssuing = 4,
+            DelayInIssuing = 3,
 
             [EnumMember(Value = "user_identity_missing_email_address")]
-            UserIdentityMissingEmailAddress = 5,
+            UserIdentityMissingEmailAddress = 4,
 
             [EnumMember(Value = "user_identity_missing_phone_number")]
-            UserIdentityMissingPhoneNumber = 6,
+            UserIdentityMissingPhoneNumber = 5,
 
             [EnumMember(Value = "requested_code_unavailable")]
-            RequestedCodeUnavailable = 7,
+            RequestedCodeUnavailable = 6,
 
             [EnumMember(Value = "schedule_rounded_up")]
-            ScheduleRoundedUp = 8,
+            ScheduleRoundedUp = 7,
         }
 
         /// <summary>
