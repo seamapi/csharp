@@ -619,6 +619,9 @@ namespace Seam.Routes
 
                 [EnumMember(Value = "smartthings_thermostat")]
                 SmartthingsThermostat = 11,
+
+                [EnumMember(Value = "tuya_thermostat")]
+                TuyaThermostat = 12,
             }
 
             /// <summary>
@@ -662,6 +665,9 @@ namespace Seam.Routes
 
                 [EnumMember(Value = "smartthings_thermostat")]
                 SmartthingsThermostat = 11,
+
+                [EnumMember(Value = "tuya_thermostat")]
+                TuyaThermostat = 12,
             }
 
             /// <summary>
@@ -711,6 +717,9 @@ namespace Seam.Routes
 
                 [EnumMember(Value = "tado")]
                 Tado = 13,
+
+                [EnumMember(Value = "tuya")]
+                Tuya = 14,
             }
 
             /// <summary>
