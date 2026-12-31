@@ -67,48 +67,6 @@ namespace Seam.Routes
         }
 
         /// <summary>
-        /// Request parameters for Grant an ACS User Access to an Entrance.
-        /// </summary>
-        public sealed record GrantAccessRequest
-        {
-            /// <summary>
-            /// ID of the entrance to which you want to grant an access system user access.
-            /// </summary>
-            [JsonPropertyName("acs_entrance_id")]
-            public required string AcsEntranceId { get; init; }
-
-            /// <summary>
-            /// ID of the access system user to whom you want to grant access to an entrance. You can only provide one of acs_user_id or user_identity_id.
-            /// </summary>
-            [JsonPropertyName("acs_user_id")]
-            public string? AcsUserId { get; init; }
-
-            /// <summary>
-            /// ID of the user identity to whom you want to grant access to an entrance. You can only provide one of acs_user_id or user_identity_id. If the ACS system contains an ACS user with the same `email_address` or `phone_number` as the user identity that you specify, they are linked, and the access group membership belongs to the ACS user. If the ACS system does not have a corresponding ACS user, one is created.
-            /// </summary>
-            [JsonPropertyName("user_identity_id")]
-            public string? UserIdentityId { get; init; }
-        }
-
-        /// <summary>
-        /// Grants a specified [access system user](https://www.seam.co/docs/low-level-apis/access-systems/user-management) access to a specified [access system entrance](https://www.seam.co/docs/low-level-apis/access-systems/retrieving-entrance-details).
-        /// </summary>
-        public async Task GrantAccessAsync(
-            GrantAccessRequest request,
-            CancellationToken cancellationToken = default
-        )
-        {
-            await _transport
-                .SendAsync(
-                    HttpMethod.Post,
-                    "/acs/entrances/grant_access",
-                    request,
-                    cancellationToken
-                )
-                .ConfigureAwait(false);
-        }
-
-        /// <summary>
         /// Request parameters for List Entrances.
         /// </summary>
         public sealed record ListRequest

@@ -493,57 +493,6 @@ namespace Seam.Routes
         }
 
         /// <summary>
-        /// Request parameters for Revoke ACS User Access to All Entrances.
-        /// </summary>
-        public sealed record RevokeAccessToAllEntrancesRequest
-        {
-            /// <summary>
-            /// ID of the access system for which you want to revoke access. You can only provide acs_system_id with user_identity_id.
-            /// </summary>
-            [JsonPropertyName("acs_system_id")]
-            public string? AcsSystemId { get; init; }
-
-            /// <summary>
-            /// ID of the access system user for whom you want to revoke access. You can only provide acs_user_id or user_identity_id.
-            /// </summary>
-            [JsonPropertyName("acs_user_id")]
-            public string? AcsUserId { get; init; }
-
-            /// <summary>
-            /// ID of the user identity for whom you want to revoke access. You can only provide acs_user_id or user_identity_id.
-            /// </summary>
-            [JsonPropertyName("user_identity_id")]
-            public string? UserIdentityId { get; init; }
-
-            internal void Validate()
-            {
-                RequestParameters.RequireAtLeastOne(
-                    "/acs/users/revoke_access_to_all_entrances",
-                    !(AcsSystemId == null && AcsUserId == null && UserIdentityId == null)
-                );
-            }
-        }
-
-        /// <summary>
-        /// Revokes access to all [entrances](https://www.seam.co/docs/api/acs/entrances/object) for a specified [access system user](https://www.seam.co/docs/low-level-apis/access-systems/user-management).
-        /// </summary>
-        public async Task RevokeAccessToAllEntrancesAsync(
-            RevokeAccessToAllEntrancesRequest request,
-            CancellationToken cancellationToken = default
-        )
-        {
-            request.Validate();
-            await _transport
-                .SendAsync(
-                    HttpMethod.Post,
-                    "/acs/users/revoke_access_to_all_entrances",
-                    request,
-                    cancellationToken
-                )
-                .ConfigureAwait(false);
-        }
-
-        /// <summary>
         /// Request parameters for Suspend an ACS User.
         /// </summary>
         public sealed record SuspendRequest
